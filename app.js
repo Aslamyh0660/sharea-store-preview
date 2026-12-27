@@ -100,12 +100,19 @@ function shell(){
  </div>
 </aside>`);
  document.body.insertAdjacentHTML('beforeend',`
-<footer><div class="wrap"><div class="cols">
- <div>${lockup()}<div class="slog">هدايا قم الأصيلة</div><p style="margin:4px 0 0;color:var(--on-sv);font-size:14px">سوغات فاخرة مختارة بعناية، تصلك إلى فندقك في قم.</p></div>
- <div><h4>المتجر</h4><ul><li><a href="shop.html">كل المنتجات</a></li><li><a href="shop.html?c=saffron">الزعفران</a></li><li><a href="shop.html?c=sohan">السوهان والگز</a></li><li><a href="shop.html?c=gift">علب الهدايا</a></li></ul></div>
- <div><h4>المساعدة</h4><ul><li><a href="support.html">الدعم المباشر</a></li><li><a href="support.html#faq">الأسئلة الشائعة</a></li><li><a href="about.html">من نحن</a></li><li><a href="${BOT}" dir="ltr" style="text-align:right">@Sharea_qombot</a></li></ul></div>
- <div><h4>الدفع الآمن</h4><div class="badges"><span>نماد<br>إلكتروني</span><span>زرين‌پال</span></div></div>
-</div><div class="copy"><span>© الشارع ٢٠٢٧</span><span>نسخة تجريبية للتصميم</span></div></div></footer>
+<footer><div class="wrap">
+ <div class="f-top">${lockup()}<span class="slog">هدايا قم الأصيلة</span></div>
+ <nav class="f-links" aria-label="روابط">
+  <a href="shop.html">المتجر</a><a href="shop.html?c=saffron">الزعفران</a><a href="shop.html?c=sohan">السوهان</a><a href="shop.html?c=gift">علب الهدايا</a><a href="services.html">الخدمات</a><a href="support.html">الدعم</a><a href="support.html#faq">الأسئلة الشائعة</a><a href="about.html">من نحن</a>
+ </nav>
+ <div class="f-contact">
+  <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%A7%D9%85%DB%8C%D9%86%20%DA%A9%D9%88%DA%86%D9%87%20%DB%B1%DB%B0%20%D9%82%D9%85" target="_blank" rel="noopener"><span class="ms">location_on</span>قم، بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦</a>
+  <a href="tel:+989112197022"><span class="ms">call</span><span dir="ltr">0911 219 7022</span></a>
+  <span><span class="ms">markunread_mailbox</span><span dir="ltr">3716633479</span></span>
+  <a href="${BOT}" target="_blank" rel="noopener"><span class="ms">send</span><span dir="ltr">@Sharea_qombot</span></a>
+ </div>
+ <div class="f-bottom"><div class="badges"><span>نماد<br>إلكتروني</span><span>زرين‌پال</span></div><div class="copy"><span>© الشارع ٢٠٢٧</span><span>نسخة تجريبية للتصميم</span></div></div>
+</div></footer>
 <a class="chat" href="support.html" aria-label="الدعم المباشر"><span class="ms fill">chat</span><span class="dot"></span></a>
 <div class="chat-pop" id="chatPop">مرحباً بك في الشارع 🌹 كيف نقدر نساعدك؟</div>
 <nav class="navpill" id="nav" aria-label="التنقل"><span class="ind" id="ind" style="transform:translateX(${-Math.max(i,0)*100}%);${i<0?'opacity:0':''}"></span>

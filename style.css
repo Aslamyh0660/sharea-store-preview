@@ -423,3 +423,19 @@ body.pdp .navpill,body.pdp .chat{display:none}
   .page-head{padding-top:110px}
   .toolbar{top:64px}
 }
+
+/* compact footer */
+footer{padding:22px 0 130px}
+footer .f-top{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+footer .f-top .slog{margin:0;font-size:17px}
+footer .f-links{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 10px}
+footer .f-links a{height:32px;display:inline-flex;align-items:center;padding-inline:12px;border-radius:var(--r-full);background:var(--s-low);font-family:var(--ff-ar);font-size:12.5px;color:var(--on-s)}
+footer .f-contact{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;color:var(--on-sv);padding:10px 0;border-top:1px solid var(--outline-v);border-bottom:1px solid var(--outline-v)}
+footer .f-contact>*{display:inline-flex;align-items:center;gap:4px;min-height:30px}
+footer .f-contact .ms{font-size:16px;color:var(--gold)}
+.dark footer .f-contact .ms{color:var(--gold-hi)}
+footer .f-bottom{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+footer .f-bottom .badges{display:flex;gap:6px;margin:0}
+footer .f-bottom .badges span{width:46px;height:46px;font-size:9.5px;line-height:1.3}
+footer .f-bottom .copy{margin:0;padding:0;border:0;display:flex;flex-direction:column;align-items:flex-end;gap:0;font-size:11.5px}
+@media (min-width:900px){footer{padding:28px 0 40px}footer .f-links{margin:16px 0 12px}}
