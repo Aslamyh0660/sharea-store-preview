@@ -11,32 +11,70 @@ const CATS=[
  {id:'religious',n:'هدايا دينية',img:'p_religious'},
  {id:'gift',n:'علب الهدايا',img:'p_giftbox'}
 ];
-/* placeholder catalogue — replaced step by step with the real products */
+/* Placeholder catalogue, shaped like a WooCommerce product so it maps 1:1 when the theme moves to WordPress:
+   id            -> product slug
+   sku           -> SKU
+   n             -> Product name
+   c             -> Product category (slug)
+   p             -> Regular price (toman)
+   sale          -> Sale price (optional)
+   img           -> Product image (+ gallery later)
+   t             -> Product tag shown as badge (e.g. الأكثر طلباً / جديد)
+   best          -> "Featured" product
+   short         -> Short description (under the price)
+   desc          -> Description (the الوصف tab)
+   attrs         -> Attributes (Additional information tab); the 'الوزن' attribute is used for variations
+   m             -> card subtitle = default variation label
+   Shipping text is one global text in the theme (same for every product), not a product field. */
 const PRODUCTS=[
- {id:'saffron-sargol',c:'saffron',n:'زعفران سرغول ممتاز',m:'٤٫٦ غرام · علبة كريستال',p:1450000,img:'p_saffron',t:'الأكثر طلباً',best:1,
-  d:'زعفران إيراني أصيل من خراسان، خيوط حمراء خالصة برائحة قوية ولون عميق. هدية مثالية للأهل.',opts:['٢٫٣ غرام','٤٫٦ غرام','١٠ غرام']},
- {id:'sohan-pistachio',c:'sohan',n:'سوهان قم بالفستق',m:'٥٠٠ غرام · علبة معدنية',p:650000,img:'p_sohan',t:'من قم',best:1,
-  d:'الحلوى الأشهر في قم، مقرمشة بالزعفران والفستق واللوز، في علبة معدنية مزخرفة تصلح هدية.',opts:['٢٥٠ غرام','٥٠٠ غرام','١ كيلو']},
- {id:'dates-mazafati',c:'dates',n:'تمر مضافتي محشو بالفستق',m:'١ كيلو',p:420000,img:'p_dates',best:1,
-  d:'تمر مضافتي طري من بم، محشو بالفستق الإيراني، يقدَّم مع الشاي.',opts:['٥٠٠ غرام','١ كيلو']},
- {id:'rosewater-qamsar',c:'rose',n:'ماء الورد القمصري',m:'١ لتر + عطر صغير',p:180000,img:'p_rosewater',best:1,
-  d:'ماء ورد أصيل من قمصر كاشان، مع قارورة عطر ورد صغيرة هدية.',opts:['١ لتر','٢ لتر']},
- {id:'tasbih-set',c:'religious',n:'مسبحة فيروز وسجادة صلاة',m:'طقم هدية',p:890000,img:'p_religious',t:'جديد',best:1,
-  d:'مسبحة من حجر الفيروز مع سجادة صلاة مخملية مطرزة، في علبة هدية.',opts:['طقم كامل']},
- {id:'sharea-box',c:'gift',n:'علبة الشارع الفاخرة',m:'٤ أصناف مختارة',p:2350000,img:'p_giftbox',best:1,
-  d:'علبة فاخرة بأربعة أصناف: زعفران، تمر، سوهان، وماء ورد. نغلفها ونوصلها إلى فندقك.',opts:['٤ أصناف','٦ أصناف']},
- {id:'silk-rug-mina',c:'crafts',n:'سجادة حرير صغيرة وطبق مينا',m:'صناعة يدوية',p:3900000,img:'p_crafts',best:1,
-  d:'سجادة حرير صغيرة منسوجة يدوياً مع طبق مينا أصفهاني مزخرف.',opts:['قطعة واحدة']},
- {id:'saffron-negin',c:'saffron',n:'زعفران نگين',m:'٢٫٣ غرام',p:780000,img:'p_saffron',best:1,
-  d:'زعفران نگين بخيوط طويلة متناسقة، علبة صغيرة أنيقة.',opts:['٢٫٣ غرام','٤٫٦ غرام']},
- {id:'gaz-esfahan',c:'sohan',n:'گز أصفهان بالفستق',m:'٤٠٠ غرام',p:540000,img:'p_sohan',
-  d:'گز طري بالفستق والسكر، من أشهر حلويات إيران.',opts:['٤٠٠ غرام','٨٠٠ غرام']},
- {id:'attar-rose',c:'rose',n:'عطر ورد محمدي',m:'١٢ مل',p:320000,img:'p_rosewater',
-  d:'عطر زيتي مركّز من الورد المحمدي.',opts:['١٢ مل']},
- {id:'mina-plate',c:'crafts',n:'طبق مينا كاري',m:'٢٠ سم',p:1250000,img:'p_crafts',
-  d:'طبق نحاسي مطلي بالمينا الفيروزية، صناعة أصفهان.',opts:['٢٠ سم','٣٠ سم']},
- {id:'dates-box',c:'dates',n:'علبة تمور فاخرة',m:'٢٤ حبة',p:610000,img:'p_dates',
-  d:'تمور مختارة في علبة فاخرة مقسمة.',opts:['٢٤ حبة']}
+ {id:'saffron-sargol',sku:'SH-001',c:'saffron',n:'زعفران سرغول ممتاز',m:'٤٫٦ غرام · علبة كريستال',p:1450000,img:'p_saffron',t:'الأكثر طلباً',best:1,
+  short:'زعفران إيراني أصيل من خراسان، خيوط حمراء خالصة برائحة قوية ولون عميق. هدية مثالية للأهل.',
+  desc:'زعفران إيراني أصيل من خراسان، خيوط حمراء خالصة برائحة قوية ولون عميق. هدية مثالية للأهل. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٢٫٣ غرام','٤٫٦ غرام','١٠ غرام'],'بلد المنشأ':['خراسان، إيران']}},
+ {id:'sohan-pistachio',sku:'SH-002',c:'sohan',n:'سوهان قم بالفستق',m:'٥٠٠ غرام · علبة معدنية',p:650000,img:'p_sohan',t:'من قم',best:1,
+  short:'الحلوى الأشهر في قم، مقرمشة بالزعفران والفستق واللوز، في علبة معدنية مزخرفة تصلح هدية.',
+  desc:'الحلوى الأشهر في قم، مقرمشة بالزعفران والفستق واللوز، في علبة معدنية مزخرفة تصلح هدية. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٢٥٠ غرام','٥٠٠ غرام','١ كيلو'],'بلد المنشأ':['قم، إيران']}},
+ {id:'dates-mazafati',sku:'SH-003',c:'dates',n:'تمر مضافتي محشو بالفستق',m:'١ كيلو',p:420000,img:'p_dates',best:1,
+  short:'تمر مضافتي طري من بم، محشو بالفستق الإيراني، يقدَّم مع الشاي.',
+  desc:'تمر مضافتي طري من بم، محشو بالفستق الإيراني، يقدَّم مع الشاي. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٥٠٠ غرام','١ كيلو'],'بلد المنشأ':['بم، إيران']}},
+ {id:'rosewater-qamsar',sku:'SH-004',c:'rose',n:'ماء الورد القمصري',m:'١ لتر + عطر صغير',p:180000,img:'p_rosewater',best:1,
+  short:'ماء ورد أصيل من قمصر كاشان، مع قارورة عطر ورد صغيرة هدية.',
+  desc:'ماء ورد أصيل من قمصر كاشان، مع قارورة عطر ورد صغيرة هدية. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['١ لتر','٢ لتر'],'بلد المنشأ':['قمصر كاشان، إيران']}},
+ {id:'tasbih-set',sku:'SH-005',c:'religious',n:'مسبحة فيروز وسجادة صلاة',m:'طقم هدية',p:890000,img:'p_religious',t:'جديد',best:1,
+  short:'مسبحة من حجر الفيروز مع سجادة صلاة مخملية مطرزة، في علبة هدية.',
+  desc:'مسبحة من حجر الفيروز مع سجادة صلاة مخملية مطرزة، في علبة هدية. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['طقم كامل'],'بلد المنشأ':['إيران']}},
+ {id:'sharea-box',sku:'SH-006',c:'gift',n:'علبة الشارع الفاخرة',m:'٤ أصناف مختارة',p:2350000,img:'p_giftbox',best:1,
+  short:'علبة فاخرة بأربعة أصناف: زعفران، تمر، سوهان، وماء ورد. نغلفها ونوصلها إلى فندقك.',
+  desc:'علبة فاخرة بأربعة أصناف: زعفران، تمر، سوهان، وماء ورد. نغلفها ونوصلها إلى فندقك. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٤ أصناف','٦ أصناف'],'بلد المنشأ':['قم، إيران']}},
+ {id:'silk-rug-mina',sku:'SH-007',c:'crafts',n:'سجادة حرير صغيرة وطبق مينا',m:'صناعة يدوية',p:3900000,img:'p_crafts',best:1,
+  short:'سجادة حرير صغيرة منسوجة يدوياً مع طبق مينا أصفهاني مزخرف.',
+  desc:'سجادة حرير صغيرة منسوجة يدوياً مع طبق مينا أصفهاني مزخرف. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['قطعة واحدة'],'بلد المنشأ':['أصفهان، إيران']}},
+ {id:'saffron-negin',sku:'SH-008',c:'saffron',n:'زعفران نگين',m:'٢٫٣ غرام',p:780000,img:'p_saffron',best:1,
+  short:'زعفران نگين بخيوط طويلة متناسقة، علبة صغيرة أنيقة.',
+  desc:'زعفران نگين بخيوط طويلة متناسقة، علبة صغيرة أنيقة. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٢٫٣ غرام','٤٫٦ غرام'],'بلد المنشأ':['خراسان، إيران']}},
+ {id:'gaz-esfahan',sku:'SH-009',c:'sohan',n:'گز أصفهان بالفستق',m:'٤٠٠ غرام',p:540000,img:'p_sohan',
+  short:'گز طري بالفستق والسكر، من أشهر حلويات إيران.',
+  desc:'گز طري بالفستق والسكر، من أشهر حلويات إيران. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٤٠٠ غرام','٨٠٠ غرام'],'بلد المنشأ':['قم، إيران']}},
+ {id:'attar-rose',sku:'SH-010',c:'rose',n:'عطر ورد محمدي',m:'١٢ مل',p:320000,img:'p_rosewater',
+  short:'عطر زيتي مركّز من الورد المحمدي.',
+  desc:'عطر زيتي مركّز من الورد المحمدي. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['١٢ مل'],'بلد المنشأ':['قمصر كاشان، إيران']}},
+ {id:'mina-plate',sku:'SH-011',c:'crafts',n:'طبق مينا كاري',m:'٢٠ سم',p:1250000,img:'p_crafts',
+  short:'طبق نحاسي مطلي بالمينا الفيروزية، صناعة أصفهان.',
+  desc:'طبق نحاسي مطلي بالمينا الفيروزية، صناعة أصفهان. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٢٠ سم','٣٠ سم'],'بلد المنشأ':['أصفهان، إيران']}},
+ {id:'dates-box',sku:'SH-012',c:'dates',n:'علبة تمور فاخرة',m:'٢٤ حبة',p:610000,img:'p_dates',
+  short:'تمور مختارة في علبة فاخرة مقسمة.',
+  desc:'تمور مختارة في علبة فاخرة مقسمة. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
+  attrs:{'الوزن / الحجم':['٢٤ حبة'],'بلد المنشأ':['بم، إيران']}},
 ];
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const byId=id=>PRODUCTS.find(p=>p.id===id);
@@ -108,14 +146,13 @@ function shell(){
  <div class="f-contact">
   <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%A7%D9%85%DB%8C%D9%86%20%DA%A9%D9%88%DA%86%D9%87%20%DB%B1%DB%B0%20%D9%82%D9%85" target="_blank" rel="noopener"><span class="ms">location_on</span>قم، بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦</a>
   <a href="tel:+989112197022"><span class="ms">call</span><span dir="ltr">0911 219 7022</span></a>
-  <span><span class="ms">markunread_mailbox</span><span dir="ltr">3716633479</span></span>
   <a href="${BOT}" target="_blank" rel="noopener"><span class="ms">send</span><span dir="ltr">@Sharea_qombot</span></a>
  </div>
  <div class="f-bottom"><div class="badges"><span>نماد<br>إلكتروني</span><span>زرين‌پال</span></div><div class="copy"><span>© الشارع ٢٠٢٧</span><span>نسخة تجريبية للتصميم</span></div></div>
 </div></footer>
 <a class="chat" href="support.html" aria-label="الدعم المباشر"><span class="ms fill">chat</span><span class="dot"></span></a>
 <div class="chat-pop" id="chatPop">مرحباً بك في الشارع 🌹 كيف نقدر نساعدك؟</div>
-<nav class="navpill" id="nav" aria-label="التنقل"><span class="ind" id="ind" style="transform:translateX(${-Math.max(i,0)*100}%);${i<0?'opacity:0':''}"></span>
+<nav class="navpill" id="nav" aria-label="التنقل"><span class="ind" id="ind" style="--i:${Math.max(i,0)};${i<0?'opacity:0':''}"></span>
  ${NAV.map((n,k)=>`<a href="${n[1]}" class="${k===i?'on':''}" data-i="${k}"><span class="ms ${k===i?'fill':''}">${n[2]}</span><span class="lbl">${n[3]}</span>${n[0]==='cart'?'<span class="badge cartCount"></span>':''}</a>`).join('')}
 </nav>
 <div class="toast" id="toast"></div>`);
@@ -149,7 +186,7 @@ document.addEventListener('DOMContentLoaded',()=>{
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
-  ev.preventDefault();nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;nav.classList.add('morph');ind.style.transform=`translateX(${-a.dataset.i*100}%)`;setTimeout(()=>location.href=a.href,260)}));
+  ev.preventDefault();nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i);setTimeout(()=>location.href=a.href,300)}));
  // scroll behaviour
  const tb=document.getElementById('topbar'),bg=document.getElementById('heroBg');let ly=0;
  const onS=()=>{const y=scrollY;tb.classList.toggle('scrolled',y>40||document.body.classList.contains('sub'));const down=y>ly&&y>200;tb.classList.toggle('hide',down&&!document.querySelector('.toolbar'));nav.classList.toggle('mini',down);if(bg&&y<innerHeight)bg.style.transform=`translateY(${y*.35}px) scale(${1+y/4000})`;ly=y};
