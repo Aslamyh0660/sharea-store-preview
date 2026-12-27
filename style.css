@@ -466,7 +466,7 @@ body>main{flex:1 0 auto}
 .navpill .ind{transform:translateX(calc(var(--i,0) * -100%));transition:transform .38s cubic-bezier(.3,.7,.2,1),opacity .2s;border-radius:var(--r-full)}
 /* desktop: bottom bar becomes a vertical rail on the left side */
 @media (min-width:900px){
-  .wrap{padding-inline-end:max(32px, calc(128px - (100vw - 1160px) / 2))}
+  .wrap{padding-inline-end:max(32px, calc(128px - max(0px, (100vw - 1160px) / 2)))}
   .narrow{justify-items:start}
   .narrow>*{width:100%;max-width:720px}
   .pd .buybar{position:sticky;bottom:24px;inset:auto;margin:6px 0 0;max-width:none;width:100%}
@@ -479,3 +479,24 @@ body>main{flex:1 0 auto}
   .buybar{bottom:24px}
   footer{padding:28px 0 32px}
 }
+/* desktop / "desktop site" on phones: hero never taller than a normal screen */
+@media (min-width:900px){
+  .hero{min-height:min(100svh,780px)}
+  .hero .bg{background-position:center 60%}
+}
+/* hero fade blends exactly into the page background (no thin seam) */
+.hero,html:not(.dark) .hero{--hero-fade:var(--bg)}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:140px;background:linear-gradient(180deg,transparent,var(--bg) 92%);z-index:-1;pointer-events:none}
+.hero+.sec{margin-top:-1px}
+/* chat button follows the theme */
+html:not(.dark) .chat{background:#fff;color:var(--gold);box-shadow:0 6px 20px rgba(20,30,60,.14)}
+html:not(.dark) .chat-pop{background:#fff}
+@media (min-width:900px){
+  /* header spans the full width: logo at the right edge, icons at the left edge */
+  .topbar .wrap.in{max-width:none;padding-inline:36px}
+  .desk-links{justify-content:center}
+  /* chat button sits right under the side rail */
+  .chat{left:36px;bottom:auto;top:calc(50% + 190px)}
+  .chat-pop{left:110px;bottom:auto;top:calc(50% + 190px);border-radius:18px 18px 18px 4px}
+}
+.hero{background:linear-gradient(180deg,#060f1f 60%,var(--bg))}
