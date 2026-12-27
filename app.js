@@ -5,7 +5,9 @@ if(document.documentElement.lang==='fa')document.write('<link rel="stylesheet" h
 const BOT='https://t.me/sharea_qombot';
 const CHANNEL='https://t.me/sharea_org';
 const PHONE='09112197022',TEL='tel:+989112197022';
-const WHATSAPP='https://wa.me/989112197022'; /* placeholder: WhatsApp number not confirmed yet */
+const WHATSAPP='https://wa.me/989112197022';
+const INSTAGRAM='https://instagram.com/sharea_org';
+const ADDRESS='قم، بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦'; /* placeholder: WhatsApp number not confirmed yet */
 const CATS=[
  {id:'food',n:'مأكولات',ic:'restaurant'},
  {id:'souvenir',n:'تذكارات',ic:'redeem'},
@@ -107,7 +109,7 @@ function card(x){return `<article class="card rv">
  <button type="button" class="add" aria-label="أضف إلى السلة" data-id="${x.id}"><span class="ms">add_shopping_cart</span></button></div></div></article>`}
 
 /* ---- shell ---- */
-const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة'],['account','account.html','person','حسابي']];
+const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة']];
 const DESK=[['home','index.html','الرئيسية'],['shop','shop.html','المتجر'],['services','services.html','الخدمات'],['support','support.html','الدعم'],['faq','support.html#faq','الأسئلة الشائعة']];
 const LEGAL=[['rules.html','القوانين والشروط'],['privacy.html','سياسة الخصوصية'],['shipping.html','سياسة الشحن'],['returns.html','الإلغاء والإرجاع'],['contact.html','اتصل بنا'],['guide.html','دليل الشراء']];
 const SVG_IG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
@@ -130,37 +132,33 @@ function shell(){
  </nav>
  <div class="tb-end">
   <button type="button" class="icon-btn" id="searchBtn" aria-label="بحث" aria-expanded="false" aria-controls="searchPanel"><span class="ms">search</span></button>
-  <a class="icon-btn desk-only" href="account.html" aria-label="حسابي"><span class="ms">person</span></a>
   <a class="icon-btn desk-only" href="cart.html" aria-label="السلة"><span class="ms">shopping_bag</span><span class="badge cartCount"></span></a>
  </div>
 </div></header>
 <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="بحث" hidden>
  <div class="sp-in wrap">
   <form class="sp-form" action="shop.html" role="search"><span class="ms">search</span><input name="q" id="spInput" type="search" placeholder="ابحث في المتجر…" autocomplete="off" aria-label="ابحث في المتجر"><button type="button" class="icon-btn" id="spClose" aria-label="إغلاق البحث"><span class="ms">close</span></button></form>
-  <div class="sp-chips">${CATS.map(c=>`<a class="chip" href="shop.html?c=${c.id}"><span class="ms">${c.ic}</span>${c.n}</a>`).join('')}</div>
+  <div class="sp-chips">${CATS.map(c=>`<a class="chip sp-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a>`).join('')}</div>
  </div>
 </div>`);
  document.body.insertAdjacentHTML('beforeend',`
 <footer><div class="wrap">
  <div class="f-top">${lockup()}<span class="slog">كل احتياجاتك في مكان واحد</span></div>
- <nav class="f-links" aria-label="روابط المتجر">${LEGAL.map(l=>`<a href="${l[0]}" ${l[0]===here?'aria-current="page"':''}>${l[1]}</a>`).join('')}</nav>
+ <nav class="f-links" aria-label="الصفحات القانونية">${LEGAL.map(l=>`<a href="${l[0]}" ${l[0]===here?'aria-current="page"':''}>${l[1]}</a>`).join('')}</nav>
  <div class="f-social">
-  <span class="soc soc-ph" role="img" aria-label="إنستغرام (يُضاف الحساب لاحقاً)" title="يُضاف الحساب لاحقاً">${SVG_IG}</span>
+  <a class="soc" href="${INSTAGRAM}" target="_blank" rel="noopener" aria-label="إنستغرام الشارع">${SVG_IG}</a>
   <a class="soc" href="${CHANNEL}" target="_blank" rel="noopener" aria-label="قناة الشارع على تلغرام">${SVG_TG}</a>
-  <a class="soc" href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="واتساب">${SVG_WA}</a>
-  <a class="soc" href="${BOT}" target="_blank" rel="noopener" aria-label="بوت الشارع على تلغرام"><span class="ms">smart_toy</span></a>
+  <a class="soc" href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="واتساب الشارع">${SVG_WA}</a>
  </div>
  <div class="f-contact">
-  <a href="${TEL}"><span class="ms">call</span><span dir="ltr">${PHONE}</span></a>
-  <span><span class="ms">location_on</span>[العنوان]</span>
-  <a href="${BOT}" target="_blank" rel="noopener"><span class="ms">send</span><span dir="ltr">@Sharea_qombot</span></a>
+  <a href="${TEL}"><span class="ms" aria-hidden="true">call</span><span dir="ltr">${PHONE}</span></a>
+  <span><span class="ms" aria-hidden="true">location_on</span>${ADDRESS}</span>
+  <a href="${BOT}" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">send</span><span dir="ltr">@Sharea_qombot</span></a>
  </div>
  <div class="f-bottom">
-  <div class="badges"><span class="ph-box">نماد إلكتروني · مكان محجوز</span><span class="ph-box">زرين‌پال · مكان محجوز</span></div>
-  <div class="f-meta">
-   <div class="seg lang" role="group" aria-label="اللغة"><button type="button" class="on" aria-pressed="true">العربية</button><button type="button" aria-pressed="false" lang="fa">فارسی</button></div>
-   <span class="copy">© الشارع ${new Date().getFullYear().toLocaleString('ar-EG',{useGrouping:false})}</span>
-  </div>
+  <div class="badges"><span class="ph-box" role="img" aria-label="مكان محجوز"></span><span class="ph-box" role="img" aria-label="مكان محجوز"></span></div>
+  <div class="seg lang" role="group" aria-label="اللغة"><button type="button" class="on" aria-pressed="true">العربية</button><button type="button" aria-pressed="false" lang="fa">فارسی</button></div>
+  <span class="copy">© الشارع ٢٠٢٦</span>
  </div>
 </div></footer>
 <div class="fab" id="fab">
@@ -192,7 +190,7 @@ function popup(panel,btn,onOpen){
 /* ---- behaviours ---- */
 function toast(t,html){const e=document.getElementById('toast');if(html)e.innerHTML=t;else e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
 function flyToCart(img){
- const cand=[document.querySelector('.navpill a[data-i="3"]'),document.querySelector('.tb-end a[href="cart.html"]')],target=cand.find(el=>el&&el.offsetParent!==null&&getComputedStyle(el).display!=='none');
+ const cand=[document.querySelector('.navpill a[href="cart.html"]'),document.querySelector('.tb-end a[href="cart.html"]')],target=cand.find(el=>el&&el.offsetParent!==null&&getComputedStyle(el).display!=='none');
  if(!img||!target||getComputedStyle(target).display==='none'){Cart.badge(true);return}
  const r=img.getBoundingClientRect(),t=target.getBoundingClientRect(),f=img.cloneNode();
  f.className='fly';f.style.left=r.left+r.width/2-28+'px';f.style.top=r.top+r.height/2-28+'px';document.body.appendChild(f);

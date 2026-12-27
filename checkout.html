@@ -36,8 +36,14 @@
    <div class="row2"><label class="field"><span>المحافظة</span><input required name="province" placeholder="مثال: طهران" autocomplete="address-level1"></label><label class="field"><span>المدينة</span><input required name="city" placeholder="مثال: طهران" autocomplete="address-level2"></label></div>
    <label class="field"><span>العنوان الكامل</span><textarea required name="address" rows="2" placeholder="الشارع، الزقاق، رقم المبنى" autocomplete="street-address"></textarea></label>
    <label class="field"><span>ملاحظات (اختياري)</span><textarea rows="2" name="note" placeholder="مثلاً: تغليف هدية مع بطاقة"></textarea></label>
-   <button type="submit" class="btn btn-gold"><span class="ms" aria-hidden="true">arrow_back</span>متابعة إلى الدفع</button>
+   <button type="submit" class="btn btn-gold"><span class="ms" aria-hidden="true">check</span>تسجيل الطلب</button>
   </form>
+  <div class="sum co-done" id="coDone" tabindex="-1" role="status" hidden>
+   <div class="ok-ic"><span class="ms" aria-hidden="true">check</span></div>
+   <b>يُسجَّل طلبك الآن</b>
+   <p class="muted">يتم الدفع عبر بوابة الدفع في ووكومرس. (معاينة تصميم)</p>
+   <a class="btn btn-line" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>متابعة التسوق</a>
+  </div>
  </div>
  <div><div class="sec-head" style="margin:22px 0 10px"><h2>ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms" aria-hidden="true">visibility</span>معاينة تصميم</p></div>
 </section>
@@ -46,6 +52,6 @@
 function seed(){if(!Cart.count())Cart.set([{k:'saffron-sargol|',id:'saffron-sargol',q:1},{k:'sohan-pistachio|',id:'sohan-pistachio',q:1}])}
 window.PAGE=()=>{seed();mini();const f=document.getElementById('coForm'),ph=document.getElementById('coPh'),er=document.getElementById('coErr');
  ph.addEventListener('input',()=>{ph.value=ph.value.replace(/\D/g,'').slice(0,11);er.hidden=true});
- f.onsubmit=e=>{e.preventDefault();if(!/^09\d{9}$/.test(ph.value)){er.hidden=false;ph.setAttribute('aria-invalid','true');ph.focus();return}if(!f.checkValidity()){f.reportValidity();return}location.href='pay.html'}};</script>
+ f.onsubmit=e=>{e.preventDefault();if(!/^09\d{9}$/.test(ph.value)){er.hidden=false;ph.setAttribute('aria-invalid','true');ph.focus();return}if(!f.checkValidity()){f.reportValidity();return}f.hidden=true;const d=document.getElementById('coDone');d.hidden=false;d.focus();document.querySelectorAll('.flow-steps li').forEach((li,k)=>{li.classList.add('on');li.classList.toggle('cur',k===2);if(k<2)li.querySelector('span').textContent='✓'})}};</script>
 </body>
 </html>
