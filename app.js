@@ -207,6 +207,8 @@ document.addEventListener('DOMContentLoaded',()=>{
  popup(document.getElementById('searchPanel'),document.getElementById('searchBtn'),()=>setTimeout(()=>document.getElementById('spInput').focus(),50));
  document.getElementById('spClose').addEventListener('click',()=>document.getElementById('searchBtn').click());
  popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'));
+ (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let tm;
+  addEventListener('scroll',()=>{if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');return}f.classList.remove('menu-open');f.classList.add('is-scrolling');clearTimeout(tm);tm=setTimeout(()=>f.classList.remove('is-scrolling'),700)},{passive:true});})();
  // add-to-cart buttons on cards
  document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(!b)return;e.preventDefault();
   Cart.add(b.dataset.id,1);flyToCart(b.closest('.card')?.querySelector('img'));

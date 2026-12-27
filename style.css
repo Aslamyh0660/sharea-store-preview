@@ -63,7 +63,7 @@ h1,h2,h3{font-family:var(--ff-ar);margin:0;line-height:1.35}
 .desk-links{display:none}
 
 /* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;color:var(--hero-ink);background:#060f1f;isolation:isolate}
+.hero{position:relative;min-height:clamp(440px,60svh,580px);display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;color:var(--hero-ink);background:#060f1f;isolation:isolate}
 .hero .bg{position:absolute;inset:0;background:#091423 url(hero-gifts.webp) center bottom/cover no-repeat;z-index:-3}
 .hero::before{content:none}
 .hero .content::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 32%,rgba(6,15,31,.55),transparent 70%);pointer-events:none}
@@ -380,7 +380,7 @@ body>main{flex:1 0 auto}
 }
 /* hero fade blends exactly into the page background (no thin seam) */
 .hero{--hero-fade:var(--bg)}
-.hero::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:32px;background:linear-gradient(180deg,transparent,var(--bg));z-index:-1;pointer-events:none}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:120px;background:linear-gradient(180deg,rgba(9,20,35,0) 0%,color-mix(in srgb,var(--bg) 55%,transparent) 55%,var(--bg) 100%);z-index:-1;pointer-events:none}
 .hero+.sec{margin-top:-1px}
 /* chat button follows the theme */
 @media (min-width:900px){
@@ -594,15 +594,30 @@ footer .copy{font-size:13px;color:#cfd9ea}
 
 /* ===================== v4 ===================== */
 @media (max-width:899px){
-  .hero{min-height:auto}
+  .hero{min-height:clamp(440px,60svh,580px)}
   .hero .content{padding-bottom:40vw}
   .hero .bg{background-size:118% auto}
 }
-.cat-strip{padding-top:12px}
-.brand-intro+.cat-strip{margin-top:0}
+.brand-intro{padding:var(--s2) var(--s3)}
+.cat-strip{padding-top:0;margin-top:var(--s2)}
+.brand-intro+.cat-strip{margin-top:var(--s2)}
 /* static perks (replaces the moving ribbon) */
 .perks{display:flex;flex-wrap:wrap;gap:var(--s1)}
-.perks span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px 16px;border-radius:var(--r-full);border:1px solid var(--outline-v);background:var(--s-low);font-family:var(--ff-ar);font-size:14px;font-weight:500}
+.perks > span{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding-inline:14px 16px;border-radius:var(--r-full);border:1px solid var(--outline-v);background:var(--s-low);font-family:var(--ff-ar);font-size:14px;font-weight:500}
 .perks .ms{font-size:20px;color:var(--gold-hi)}
 .sup-flow{display:flex;gap:var(--s1);align-items:flex-start;margin:var(--s2) 0 0;padding:12px var(--s2);border-radius:var(--r-l);background:var(--s-low);border:1px solid var(--outline-v);color:var(--on-sv);font-size:13.5px;line-height:1.7}
 .sup-flow .ms{color:var(--gold-hi);font-size:20px;flex:none}
+
+/* ===================== v5 ===================== */
+/* search panel: never overflow the screen edge in RTL mobile */
+.search-panel{overflow:hidden;box-sizing:border-box;max-width:100vw}
+.search-panel *,.search-panel *::before,.search-panel *::after{box-sizing:border-box}
+.sp-in,.sp-form{min-width:0;max-width:100%}
+.sp-form input{min-width:0;width:100%}
+.sp-form>button,.sp-form>a{flex:none}
+.sp-chips{display:flex;flex-wrap:wrap;gap:8px;min-width:0;max-width:100%}
+/* FAB: hides while scrolling on phones so it never sits on links */
+@media (max-width:899px){
+  .fab{left:12px;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .fab.is-scrolling:not(.menu-open){opacity:0;transform:translateY(12px);pointer-events:none}
+}
