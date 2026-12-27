@@ -556,3 +556,6 @@ html:not(.dark) .chat-pop{background:#fff}
 .ok-ic .ms{font-size:46px}
 @keyframes pop{from{transform:scale(.4);opacity:0}}
 [hidden]{display:none!important}
+/* top bar: icon group always in the last column (it slipped into the middle column on phones) */
+.tb-start{grid-column:1}
+.tb-end{grid-column:3}
