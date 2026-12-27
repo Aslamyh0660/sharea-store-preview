@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدعم المباشر | الشارع</title>
+<meta name="description" content="تواصل مع فريق الشارع بالعربية.">
+<meta name="theme-color" content="#091423">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script src="app.js"></script>
+</head>
+<body data-page="support">
+<main>
+<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" style="font-size:18px">chevron_left</span><span>الدعم</span></div><h1>الدعم المباشر</h1><p>فريقنا يجيبك بالعربية، كل يوم من ٩ صباحاً حتى ١١ مساءً.</p></section>
+<section class="wrap two" style="padding-bottom:40px">
+ <div>
+  <div class="channels">
+   <a class="channel rv" href="#" onclick="toast('المحادثة المباشرة تُفعَّل عند إطلاق المتجر');return false"><span class="ic"><span class="ms fill">chat</span></span><span><b>محادثة مباشرة</b><small>رد خلال دقائق</small></span><span class="ms go flip">chevron_left</span></a>
+   <a class="channel rv" href="https://t.me/sharea_qombot" target="_blank" rel="noopener"><span class="ic"><span class="ms">send</span></span><span><b>بوت الشارع</b><small dir="ltr" style="text-align:right">@Sharea_qombot</small></span><span class="ms go flip">chevron_left</span></a>
+   <a class="channel rv" href="#" onclick="toast('رقم الواتساب قريباً');return false"><span class="ic"><span class="ms">call</span></span><span><b>واتساب</b><small>قريباً</small></span><span class="ms go flip">chevron_left</span></a>
+   <a class="channel rv" href="#" onclick="toast('رقم الهاتف قريباً');return false"><span class="ic"><span class="ms">phone_in_talk</span></span><span><b>اتصال هاتفي</b><small>قريباً</small></span><span class="ms go flip">chevron_left</span></a>
+  </div>
+  <div class="sec-head" style="margin-top:32px" id="faq"><h2>الأسئلة الشائعة</h2></div>
+  <div class="acc">
+   <details><summary>هل المنتجات أصلية؟<span class="ms">expand_more</span></summary><p>نعم، نختار كل منتج بأنفسنا من مصادر موثوقة في قم ومدن إيران.</p></details>
+   <details><summary>كم يستغرق التوصيل إلى الفندق؟<span class="ms">expand_more</span></summary><p>عادةً خلال ٢٤ ساعة داخل مدينة قم.</p></details>
+   <details><summary>كيف أدفع؟<span class="ms">expand_more</span></summary><p>بالبطاقة البنكية الإيرانية عبر بوابة دفع آمنة.</p></details>
+   <details><summary>هل يمكن تغليف الطلب كهدية؟<span class="ms">expand_more</span></summary><p>نعم، التغليف الفاخر مجاني لكل الطلبات.</p></details>
+  </div>
+ </div>
+ <div>
+  <div class="sec-head" style="margin-top:28px"><h2>أرسل طلبك</h2></div>
+  <form class="form sum" onsubmit="event.preventDefault();toast('<span class=&quot;ms&quot;>check_circle</span> وصل طلبك، سيتواصل معك فريقنا قريباً');this.reset()">
+   <label class="field"><span>الاسم</span><input required placeholder="اسمك"></label>
+   <label class="field"><span>رقم الجوال أو واتساب</span><input required inputmode="tel" dir="ltr" placeholder="+964 …"></label>
+   <label class="field"><span>الموضوع</span><select id="subj"><option>سؤال عن منتج</option><option>طلب هدية خاصة</option><option>حجز الفنادق</option><option>تاكسي وسيارة</option><option>خدمات الطلاب</option><option>السياحة والعلاج</option><option>تحويل العملات</option><option>دليل قم</option></select></label>
+   <label class="field"><span>رسالتك</span><textarea rows="4" placeholder="اكتب ما تحتاجه…"></textarea></label>
+   <button class="btn btn-gold"><span class="ms">send</span>إرسال</button>
+  </form>
+ </div>
+</section>
+</main>
+<script>window.PAGE=()=>{const u=new URLSearchParams(location.search),m={hotel:2,taxi:3,students:4,medical:5,exchange:6,guide:7,car:3};const s=document.getElementById('subj');if(u.get('s')&&m[u.get('s')]!=null)s.selectedIndex=m[u.get('s')];if(u.get('p')){s.selectedIndex=0;const p=byId(u.get('p'));if(p)document.querySelector('textarea').value='سؤال عن: '+p.n}};</script>
+</body>
+</html>

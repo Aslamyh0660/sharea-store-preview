@@ -3,413 +3,60 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الشارع | هدايا قم وخدمات الزوار</title>
-<meta name="description" content="الشارع: هدايا مختارة بعناية من قم وخدمات تحتاجها أثناء زيارتك. كُلُّ احتياجاتِكَ في مكانٍ واحد.">
+<title>الشارع | هدايا قم الأصيلة</title>
+<meta name="description" content="متجر الشارع: هدايا تذكارية فاخرة من قم، زعفران وسوهان وتمور وماء ورد، توصيل إلى فندقك.">
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<script>
-  (function(){var t=localStorage.getItem('sharea-theme');if(t==='light'||(!t&&matchMedia('(prefers-color-scheme: light)').matches)){document.documentElement.classList.remove('dark')}})();
-</script>
-<style>
-/* ---------- Sharea M3 tokens (from theme-sharea.css: navy seed #0F2A4A, gold tertiary #D4A24C) ---------- */
-:root{
-  --bg:#f9f9ff; --on-bg:#111c2b;
-  --s-lowest:#ffffff; --s-low:#f0f3ff; --s:#e6eeff; --s-high:#dee9fe; --s-highest:#d8e3f8;
-  --on-s:#111c2b; --on-sv:#39475e; --outline:#697890; --outline-v:#b8c7e2;
-  --primary:#3c6090; --on-primary:#fff; --primary-c:#d4e3ff; --on-primary-c:#224876;
-  --gold:#7e5700; --on-gold:#fff; --gold-c:#ffdeac; --on-gold-c:#604100;
-  --gold-flat:#C9A24B; --gold-hi:#E3C36F; --gold-sh:#8A6A2A;
-  --cream:#F5EEDC; --navy:#0B1630;
-  --hero-ink:#F5EEDC;
-  --r-s:12px; --r-m:16px; --r-l:24px; --r-xl:28px; --r-full:999px;
-  --spring:cubic-bezier(.34,1.56,.64,1); --emph:cubic-bezier(.2,0,0,1);
-  --ff-ar:"Noto Kufi Arabic","IBM Plex Sans Arabic",system-ui,sans-serif;
-  --ff-body:"IBM Plex Sans Arabic","Noto Kufi Arabic",system-ui,sans-serif;
-  --ff-latin:"Cormorant Garamond",serif;
-}
-.dark{
-  --bg:#091423; --on-bg:#d8e3f8;
-  --s-lowest:#040e1d; --s-low:#111c2b; --s:#16202f; --s-high:#202a3a; --s-highest:#2b3545;
-  --on-s:#F5EEDC; --on-sv:#b8c7e2; --outline:#8391ab; --outline-v:#39475e;
-  --primary:#a5c8ff; --on-primary:#00315e; --primary-c:#224876; --on-primary-c:#d4e3ff;
-  --gold:#ffd189; --on-gold:#432c00; --gold-c:#604100; --on-gold-c:#ffdeac;
-}
-*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--on-s);font-family:var(--ff-body);font-size:16px;line-height:1.7;overflow-x:hidden;transition:background .4s var(--emph),color .4s var(--emph)}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.ms{font-family:"Material Symbols Rounded";font-weight:normal;font-style:normal;font-size:24px;line-height:1;display:inline-block;white-space:nowrap;direction:ltr;-webkit-font-smoothing:antialiased;font-variation-settings:"FILL" 0,"wght" 500,"opsz" 24}
-.ms.fill{font-variation-settings:"FILL" 1,"wght" 500,"opsz" 24}
-.flip{transform:scaleX(-1)}
-.wrap{max-width:1160px;margin-inline:auto;padding-inline:20px}
-h1,h2,h3{font-family:var(--ff-ar);margin:0;line-height:1.35}
-.sec{padding-block:44px}
-.sec-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:18px}
-.sec-head h2{font-size:clamp(22px,5.4vw,30px);font-weight:700}
-.sec-head .fa{display:block;font-size:13px;color:var(--on-sv);font-weight:400;font-family:var(--ff-body)}
-.link-more{display:inline-flex;align-items:center;gap:2px;color:var(--gold);font-weight:600;font-size:14px;white-space:nowrap}
-
-/* ---------- buttons ---------- */
-.btn{position:relative;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:52px;padding-inline:26px;border-radius:var(--r-full);font-family:var(--ff-ar);font-weight:600;font-size:15px;transition:border-radius .35s var(--spring),transform .35s var(--spring),background .3s}
-.btn:active{border-radius:14px;transform:scale(.97)}
-.btn-gold{background:var(--gold-flat);color:#1d1400}
-.btn-gold:hover{background:var(--gold-hi)}
-.btn-out{border:1.5px solid color-mix(in srgb,var(--hero-ink) 55%,transparent);color:var(--hero-ink)}
-.btn-tonal{background:var(--gold-c);color:var(--on-gold-c)}
-.ripple{position:absolute;border-radius:50%;transform:scale(0);background:currentColor;opacity:.22;animation:rip .6s var(--emph) forwards;pointer-events:none}
-@keyframes rip{to{transform:scale(4);opacity:0}}
-
-/* ---------- top app bar ---------- */
-.topbar{position:fixed;inset-inline:0;top:0;z-index:40;transition:transform .4s var(--emph),background .3s,backdrop-filter .3s}
-.topbar .in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:64px}
-.topbar.scrolled{background:color-mix(in srgb,var(--s-low) 82%,transparent);backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3)}
-.topbar.hide{transform:translateY(-100%)}
-.topbar:not(.scrolled){color:var(--hero-ink)}
-.icon-btn{width:44px;height:44px;border-radius:var(--r-full);display:grid;place-items:center;position:relative;transition:background .2s,border-radius .3s var(--spring)}
-.icon-btn:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-.icon-btn:active{border-radius:12px}
-.tb-start{display:flex;gap:2px}
-.tb-end{display:flex;gap:2px;justify-content:flex-end}
-.badge{position:absolute;top:5px;inset-inline-start:4px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--gold-flat);color:#1d1400;font-size:11px;font-weight:700;display:grid;place-items:center;font-family:var(--ff-ar)}
-.badge.bump{animation:bump .5s var(--spring)}
-@keyframes bump{40%{transform:scale(1.5)}}
-.lockup{display:inline-flex;align-items:center;gap:10px}
-.lockup .av{position:relative;width:38px;height:38px;border-radius:50%;flex:none}
-.lockup .av img{width:100%;height:100%;border-radius:50%;object-fit:cover}
-.lockup .av::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--gold-hi)}
-.lockup .names{display:flex;flex-direction:column;line-height:1}
-.lockup .lat{font-family:var(--ff-latin);letter-spacing:.32em;font-size:13px;font-weight:600;direction:ltr}
-.lockup .ar{font-family:var(--ff-ar);font-weight:700;font-size:16px;margin-top:3px}
-.desk-links{display:none}
-
-/* ---------- hero ---------- */
-.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-start;overflow:hidden;color:var(--hero-ink);background:#060f1f;isolation:isolate}
-.hero .bg{position:absolute;inset:-6% 0 0;background:url(hero_qom_night.webp) center 70%/cover no-repeat;z-index:-3;will-change:transform}
-.hero::before{content:"";position:absolute;inset:0;z-index:-2;background:linear-gradient(180deg,rgba(6,15,31,.55) 0%,rgba(6,15,31,.15) 38%,rgba(6,15,31,.35) 62%,var(--hero-fade,#091423) 100%)}
-html:not(.dark) .hero{--hero-fade:#f9f9ff}
-.hero .content::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 60% 45% at 50% 32%,rgba(6,15,31,.55),transparent 70%);pointer-events:none}
-#stars{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.hero .content{width:100%;padding-top:96px;padding-bottom:40px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;flex:1}
-.seal-row{display:flex;align-items:center;gap:12px}
-.seal{width:64px;height:64px}.seal .ringtxt{transform-origin:50px 50px;animation:spin 26s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.trust-chip{display:inline-flex;align-items:center;gap:10px;height:38px;padding-inline:14px 10px;border-radius:var(--r-full);background:rgba(30,90,60,.38);border:1px solid rgba(110,190,140,.55);backdrop-filter:blur(8px)}
-.trust-chip .lat{font-family:var(--ff-latin);letter-spacing:.22em;font-size:14px;direction:ltr}
-.trust-chip .sep{width:1px;height:18px;background:rgba(245,238,220,.4)}
-.trust-chip .ok{width:22px;height:22px;border-radius:50%;background:#2e7d4f;display:grid;place-items:center}
-.trust-chip .ok .ms{font-size:16px;color:#fff}
-.callig{width:min(560px,94vw);height:auto;margin-top:6px;overflow:visible}
-.callig text{font-family:"Amiri","Noto Kufi Arabic",serif;font-weight:700;fill:transparent;stroke:var(--gold-hi);stroke-width:1.1;stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 2.6s .3s var(--emph) forwards,fillin .9s 2.3s forwards}
-@keyframes draw{to{stroke-dashoffset:0}}
-@keyframes fillin{to{fill:url(#goldGrad);stroke-width:.3}}
-.sub{font-family:var(--ff-ar);font-size:clamp(15px,4vw,19px);font-weight:500;opacity:.95}
-.intro{max-width:520px;font-size:15px;color:color-mix(in srgb,var(--hero-ink) 80%,transparent)}
-.hero .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
-.scroll-cue{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:12px;opacity:.8}
-.scroll-cue .ms{animation:cue 1.8s ease-in-out infinite}
-@keyframes cue{50%{transform:translateY(6px)}}
-
-/* ---------- reveal ---------- */
-.rv{opacity:0;transform:translateY(28px) scale(.98);transition:opacity .7s var(--emph),transform .8s var(--spring)}
-.rv.in{opacity:1;transform:none}
-
-/* ---------- story cards ---------- */
-.story{display:grid;gap:12px}
-.story-card{position:relative;padding:22px;border-radius:var(--r-xl);background:var(--s);overflow:hidden;display:flex;gap:16px;align-items:flex-start}
-.story-card .num{font-family:var(--ff-latin);font-size:46px;line-height:.8;color:var(--gold);opacity:.9}
-.story-card h3{font-size:18px;font-weight:700;margin-bottom:4px}
-.story-card p{margin:0;color:var(--on-sv);font-size:14.5px}
-.story-card>*{position:relative;z-index:1}
-.story-card::after{content:"";position:absolute;inset-inline-end:-40px;bottom:-40px;width:90px;height:90px;border-radius:40%;background:var(--gold-c);opacity:.22;transform:rotate(20deg)}
-.story-card .ic{width:48px;height:48px;flex:none;border-radius:16px;background:var(--gold-c);color:var(--on-gold-c);display:grid;place-items:center}
-
-/* ---------- stories row (collections) ---------- */
-.stories{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 20px 8px;margin-inline:-20px;scrollbar-width:none}
-.stories::-webkit-scrollbar{display:none}
-.st{flex:none;width:76px;display:flex;flex-direction:column;align-items:center;gap:6px;scroll-snap-align:start;font-size:12px;text-align:center}
-.st .ring{width:72px;height:72px;border-radius:50%;padding:3px;background:conic-gradient(var(--gold-hi),var(--gold-sh),var(--gold-hi))}
-.st .ring img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--bg)}
-
-/* ---------- categories ---------- */
-.cats{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 20px 10px;margin-inline:-20px;scrollbar-width:none}
-.cats::-webkit-scrollbar{display:none}
-.cat{flex:none;width:132px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;transition:transform .35s var(--spring)}
-.cat:active{transform:scale(.95)}
-.cat .shape{width:124px;height:124px;background:var(--cream);overflow:hidden;
-  clip-path:url(#cookie);transition:clip-path .4s}
-.cat:hover .shape{animation:wob 1.2s var(--spring)}
-@keyframes wob{30%{transform:rotate(-8deg) scale(1.04)}60%{transform:rotate(4deg)}}
-.cat .shape img{width:100%;height:100%;object-fit:cover}
-.cat b{font-family:var(--ff-ar);font-size:13.5px;font-weight:600;line-height:1.4}
-.cat small{display:block;color:var(--on-sv);font-size:11.5px;font-weight:400}
-
-/* ---------- products ---------- */
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.card{position:relative;background:var(--s-low);border-radius:var(--r-l);overflow:hidden;display:flex;flex-direction:column;transition:transform .4s var(--spring),background .3s}
-.card:hover{transform:translateY(-4px)}
-.card .ph{aspect-ratio:1;background:var(--cream);position:relative;overflow:hidden}
-.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--emph)}
-.card:hover .ph img{transform:scale(1.06)}
-.tag{position:absolute;top:10px;inset-inline-start:10px;background:var(--navy);color:var(--gold-hi);font-size:11px;font-weight:600;padding:3px 10px;border-radius:var(--r-full);font-family:var(--ff-ar)}
-.card .info{padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px;flex:1}
-.card h3{font-size:14px;font-weight:600;line-height:1.5}
-.card .meta{font-size:12px;color:var(--on-sv)}
-.card .row{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:8px}
-.price{font-family:var(--ff-ar);font-weight:700;font-size:14px;color:var(--on-s)}
-.price small{font-size:11px;font-weight:500;color:var(--on-sv);margin-inline-start:3px}
-.add{width:42px;height:42px;border-radius:14px;background:var(--gold-flat);color:#1d1400;display:grid;place-items:center;transition:border-radius .35s var(--spring),transform .35s var(--spring)}
-.add:active{border-radius:50%;transform:scale(.9)}
-.add.done{background:#2e7d4f;color:#fff}
-.fly{position:fixed;z-index:80;width:56px;height:56px;border-radius:50%;object-fit:cover;pointer-events:none;box-shadow:0 6px 20px rgba(0,0,0,.35);transition:all .75s cubic-bezier(.5,-.3,.6,1)}
-
-/* ---------- gift banner ---------- */
-.gift{position:relative;border-radius:var(--r-xl);overflow:hidden;background:linear-gradient(135deg,#0E1B3A 0%,#13284d 60%,#0B1630 100%);color:var(--cream);display:grid;grid-template-columns:1fr;min-height:260px}
-.gift .txt{padding:26px 22px 150px;display:flex;flex-direction:column;gap:12px;position:relative;z-index:1;max-width:340px}
-.gift .kicker{color:var(--gold-hi);font-size:13px;font-weight:600;font-family:var(--ff-ar);display:flex;align-items:center;gap:6px}
-.gift h2{font-size:clamp(21px,5.6vw,30px);font-weight:800;line-height:1.45}
-.gift p{margin:0;font-size:14px;opacity:.85}
-.gift .img{position:absolute;inset-inline-end:-24px;bottom:-34px;width:48%;max-width:360px;border-radius:50%;overflow:hidden;border:3px solid var(--gold-flat);aspect-ratio:1}
-.gift .img img{width:100%;height:100%;object-fit:cover}
-.gift .orn{position:absolute;inset:0;opacity:.07;background-image:radial-gradient(var(--gold-hi) 1px,transparent 1.5px);background-size:18px 18px}
-
-/* ---------- services ---------- */
-.svc{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.tile{position:relative;padding:16px;border-radius:var(--r-l);background:var(--s);display:flex;flex-direction:column;gap:10px;min-height:128px;transition:border-radius .4s var(--spring),background .3s,transform .4s var(--spring);overflow:hidden}
-.tile:hover{border-radius:36px 12px 36px 12px;background:var(--s-high)}
-.tile:active{transform:scale(.97)}
-.tile .ic{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--gold-flat);color:var(--gold);display:grid;place-items:center}
-.dark .tile .ic{color:var(--gold-hi)}
-.tile b{font-family:var(--ff-ar);font-size:14.5px;font-weight:600}
-.tile small{color:var(--on-sv);font-size:12px;line-height:1.5;margin-top:-6px}
-.tile .go{position:absolute;top:16px;inset-inline-end:14px;opacity:.5;font-size:20px}
-.tile.wide{grid-column:span 2;flex-direction:row;align-items:center;min-height:auto}
-.note{margin-top:12px;font-size:12.5px;color:var(--on-sv);display:flex;gap:6px;align-items:center}
-
-/* ---------- why ---------- */
-.why{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
-.why div{padding:18px 14px;border-radius:var(--r-l);border:1px solid var(--outline-v);display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
-.why .ms{font-size:32px;color:var(--gold)}
-.dark .why .ms{color:var(--gold-hi)}
-.why b{font-family:var(--ff-ar);font-size:14px;font-weight:600;line-height:1.5}
-
-/* ---------- telegram strip ---------- */
-.tg{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding:24px 22px;border-radius:var(--r-xl);background:var(--gold-c);color:var(--on-gold-c)}
-.tg h2{font-size:20px;font-weight:700}
-.tg .btn{background:var(--navy);color:var(--gold-hi)}
-.tg .handle{font-family:var(--ff-latin);font-size:18px;direction:ltr;letter-spacing:.04em}
-
-/* ---------- footer ---------- */
-footer{padding:40px 0 150px;background:var(--s-lowest);margin-top:20px;border-top:1px solid var(--outline-v)}
-footer .cols{display:grid;gap:26px}
-footer h4{font-family:var(--ff-ar);margin:0 0 8px;font-size:14px;color:var(--gold)}
-.dark footer h4{color:var(--gold-hi)}
-footer ul{list-style:none;margin:0;padding:0;display:grid;gap:6px;font-size:14px;color:var(--on-sv)}
-footer .slog{font-family:"Amiri",serif;font-size:20px;color:var(--gold-hi);margin-top:12px}
-.html-light footer .slog{color:var(--gold)}
-.badges{display:flex;gap:10px;margin-top:10px}
-.badges span{width:76px;height:84px;border-radius:14px;border:1.5px dashed var(--outline);display:grid;place-items:center;font-size:11px;color:var(--on-sv);text-align:center;line-height:1.4}
-.copy{margin-top:28px;font-size:12.5px;color:var(--on-sv);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
-
-/* ---------- floating bottom nav ---------- */
-.navpill{position:fixed;z-index:50;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;margin-inline:auto;max-width:460px;height:70px;border-radius:var(--r-full);background:color-mix(in srgb,var(--s-high) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px rgba(0,0,0,.28);display:grid;grid-template-columns:repeat(5,1fr);padding:7px;transition:height .4s var(--spring),max-width .4s var(--spring),bottom .4s var(--spring)}
-.dark .navpill{background:color-mix(in srgb,#16233a 90%,transparent);border:1px solid rgba(212,162,76,.18)}
-.navpill .ind{position:absolute;top:7px;bottom:7px;width:calc((100% - 14px)/5);right:7px;border-radius:var(--r-full);background:var(--gold-flat);transition:transform .55s var(--spring),border-radius .3s;z-index:0}
-.navpill.morph .ind{border-radius:18px}
-.navpill a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-family:var(--ff-ar);font-weight:600;color:var(--on-sv);transition:color .3s}
-.navpill a.on{color:#1d1400}
-.navpill a .lbl{transition:opacity .25s,max-height .3s;max-height:20px;overflow:hidden}
-.navpill.mini{height:56px;max-width:330px}
-.navpill.mini a .lbl{opacity:0;max-height:0}
-.navpill .badge{top:2px;inset-inline-start:calc(50% - 22px)}
-
-/* ---------- chat bubble ---------- */
-.chat{position:fixed;z-index:49;left:16px;bottom:calc(98px + env(safe-area-inset-bottom));width:56px;height:56px;border-radius:18px;background:var(--navy);color:var(--gold-hi);border:1.5px solid var(--gold-flat);display:grid;place-items:center;box-shadow:0 6px 20px rgba(0,0,0,.3);transition:border-radius .4s var(--spring),transform .4s var(--spring),bottom .4s var(--spring)}
-.chat:hover{border-radius:50%}
-.chat .dot{position:absolute;top:-3px;right:-3px;width:14px;height:14px;border-radius:50%;background:#3ccf7a;border:2px solid var(--bg)}
-.chat-pop{position:fixed;z-index:49;left:16px;bottom:calc(164px + env(safe-area-inset-bottom));max-width:250px;padding:12px 14px;border-radius:18px 18px 18px 4px;background:var(--s-highest);font-size:13.5px;font-family:var(--ff-ar);box-shadow:0 6px 20px rgba(0,0,0,.25);transform-origin:bottom left;transform:scale(.6);opacity:0;transition:all .45s var(--spring);pointer-events:none}
-.chat-pop.show{transform:none;opacity:1}
-
-/* ---------- drawer ---------- */
-.scrim{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.45);opacity:0;pointer-events:none;transition:opacity .3s}
-.drawer{position:fixed;z-index:61;top:0;bottom:0;right:0;width:min(320px,86vw);background:var(--s-low);border-radius:28px 0 0 28px;transform:translateX(105%);transition:transform .45s var(--emph);padding:22px 14px;display:flex;flex-direction:column;gap:4px;overflow:auto}
-body.dr .scrim{opacity:1;pointer-events:auto}
-body.dr .drawer{transform:none}
-.drawer .head{padding:8px 12px 16px;border-bottom:1px solid var(--outline-v);margin-bottom:8px}
-.drawer .head p{margin:10px 0 0;font-family:"Amiri",serif;color:var(--gold);font-size:18px}
-.dark .drawer .head p{color:var(--gold-hi)}
-.drawer a,.drawer .tg-row{display:flex;align-items:center;gap:14px;height:52px;padding-inline:14px;border-radius:var(--r-full);font-family:var(--ff-ar);font-size:14.5px;font-weight:500}
-.drawer a:hover{background:var(--s-high)}
-.drawer .switches{margin-top:auto;display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--outline-v)}
-.seg{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--outline);border-radius:var(--r-full);overflow:hidden;height:40px}
-.seg button{font-family:var(--ff-ar);font-size:13.5px}
-.seg button.on{background:var(--gold-c);color:var(--on-gold-c);font-weight:600}
-
-/* ---------- desktop ---------- */
-@media (min-width:900px){
-  .wrap{padding-inline:32px}
-  .sec{padding-block:64px}
-  .story{grid-template-columns:repeat(3,1fr)}
-  .grid{grid-template-columns:repeat(4,1fr);gap:18px}
-  .svc{grid-template-columns:repeat(4,1fr);gap:14px}
-  .tile.wide{grid-column:span 2}
-  .why{grid-template-columns:repeat(4,1fr)}
-  .cats{justify-content:center;flex-wrap:wrap;margin:0;padding:6px 0}
-  .cat{width:140px}
-  .cat .shape{width:136px;height:136px}
-  .gift{min-height:340px}
-  .gift .txt{padding:48px;max-width:520px}
-  .gift .img{width:340px}
-  .gift .img{width:380px;inset-inline-end:40px;bottom:-60px}
-  .tg{flex-direction:row;align-items:center;justify-content:space-between;padding:28px 36px}
-  footer .cols{grid-template-columns:2fr 1fr 1fr 1.3fr}
-  footer{padding-bottom:120px}
-  .desk-links{display:flex;gap:4px;justify-content:center}
-  .desk-links a{padding:8px 14px;border-radius:var(--r-full);font-family:var(--ff-ar);font-size:14px;font-weight:500}
-  .desk-links a:hover{background:color-mix(in srgb,currentColor 10%,transparent)}
-  .topbar .in{grid-template-columns:auto 1fr auto;gap:20px}
-  .tb-start .menu-btn{display:none}
-  .hero .content{padding-top:120px}
-  .chat{bottom:28px;left:28px}
-  .chat-pop{bottom:96px;left:28px}
-  .navpill{max-width:420px;height:64px}
-}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}.callig text{fill:var(--gold-hi);stroke-dashoffset:0}}
-</style>
+<script src="app.js"></script>
 </head>
-<body>
-
-<!-- shape defs -->
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <clipPath id="cookie" clipPathUnits="objectBoundingBox">
-      <path d="M0.5,0.02 C0.56,0.02 0.6,0.08 0.66,0.09 C0.72,0.1 0.78,0.06 0.83,0.1 C0.88,0.14 0.88,0.21 0.91,0.26 C0.94,0.31 1,0.35 0.99,0.42 C0.99,0.48 0.94,0.52 0.94,0.58 C0.94,0.64 0.98,0.7 0.95,0.76 C0.92,0.82 0.85,0.83 0.8,0.87 C0.75,0.91 0.72,0.98 0.65,0.98 C0.59,0.99 0.55,0.94 0.5,0.94 C0.44,0.94 0.39,0.99 0.33,0.98 C0.27,0.97 0.24,0.91 0.19,0.87 C0.14,0.83 0.07,0.81 0.05,0.75 C0.02,0.69 0.06,0.63 0.06,0.57 C0.06,0.51 0.01,0.47 0.01,0.41 C0.02,0.35 0.07,0.31 0.1,0.26 C0.13,0.21 0.13,0.14 0.18,0.1 C0.23,0.06 0.29,0.1 0.35,0.09 C0.41,0.08 0.44,0.02 0.5,0.02Z"/>
-    </clipPath>
-    <linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#F3D98A"/><stop offset=".55" stop-color="#D4A24C"/><stop offset="1" stop-color="#9C7530"/>
-    </linearGradient>
-  </defs>
-</svg>
-
-<!-- top app bar -->
-<header class="topbar" id="topbar">
-  <div class="wrap in">
-    <div class="tb-start">
-      <button class="icon-btn menu-btn" aria-label="القائمة" onclick="document.body.classList.add('dr')"><span class="ms">menu</span></button>
-      <a href="#" class="lockup" aria-label="الشارع">
-        <span class="av"><img src="portrait.jpg" alt="شعار الشارع" width="38" height="38"></span>
-        <span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span>
-      </a>
-    </div>
-    <nav class="desk-links" aria-label="الروابط الرئيسية">
-      <a href="#">الرئيسية</a><a href="#shop">المتجر</a><a href="#services">الخدمات</a><a href="#why">من نحن</a><a href="#contact">تواصل معنا</a>
-    </nav>
-    <div class="tb-end">
-      <button class="icon-btn" aria-label="بحث"><span class="ms">search</span></button>
-      <button class="icon-btn" aria-label="تبديل الوضع" onclick="toggleTheme()"><span class="ms" id="themeIc">light_mode</span></button>
-      <button class="icon-btn" aria-label="السلة"><span class="ms">shopping_bag</span><span class="badge cartCount">٢</span></button>
-    </div>
-  </div>
-</header>
-
-<!-- drawer -->
-<div class="scrim" onclick="document.body.classList.remove('dr')"></div>
-<aside class="drawer" aria-label="روابط إضافية">
-  <div class="head">
-    <span class="lockup"><span class="av"><img src="portrait.jpg" alt=""></span><span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span></span>
-    <p>كُلُّ احتياجاتِكَ في مكانٍ واحد</p>
-  </div>
-  <a href="#"><span class="ms">home</span>الرئيسية</a>
-  <a href="#shop"><span class="ms">storefront</span>المتجر</a>
-  <a href="#services"><span class="ms">support_agent</span>الخدمات</a>
-  <a href="#"><span class="ms">receipt_long</span>طلباتي</a>
-  <a href="#why"><span class="ms">info</span>من نحن</a>
-  <a href="#contact"><span class="ms">call</span>تواصل معنا</a>
-  <a href="#"><span class="ms">help</span>الأسئلة الشائعة</a>
-  <div class="switches">
-    <div class="seg"><button class="on">العربية</button><button>فارسی</button></div>
-    <div class="seg"><button onclick="setTheme('dark')" id="sgDark">ليلي</button><button onclick="setTheme('light')" id="sgLight">نهاري</button></div>
-    <a class="btn btn-gold" href="https://t.me/sharea_qombot" target="_blank" rel="noopener" style="height:48px"><span class="ms">send</span>ادخل إلى بوت الشارع</a>
-  </div>
-</aside>
-
+<body data-page="home">
 <main>
-<!-- 1. story hero -->
+
 <section class="hero" id="top">
   <div class="bg" id="heroBg"></div>
   <canvas id="stars"></canvas>
   <div class="wrap content">
-    <div class="seal-row rv in">
-      <svg class="seal" viewBox="0 0 100 100" aria-label="معتمد" direction="ltr">
-        <defs><path id="circ" d="M50,50 m-37.5,0 a37.5,37.5 0 1,1 75,0 a37.5,37.5 0 1,1 -75,0"/></defs>
-        <g class="ringtxt"><circle cx="50" cy="50" r="47" fill="none" stroke="#E3C36F" stroke-width="1.5" stroke-dasharray="2 3"/><text font-family="Cormorant Garamond, serif" font-size="10.5" font-weight="600" letter-spacing="3.2" fill="#E3C36F" style="direction:ltr;unicode-bidi:bidi-override"><textPath href="#circ" textLength="236" lengthAdjust="spacing">SHAREA · SHAREA · SHAREA ·</textPath></text></g>
-        <circle cx="50" cy="50" r="29" fill="#0B1630" stroke="#C9A24B" stroke-width="1.5"/>
-        <text x="50" y="56" text-anchor="middle" font-family="Noto Kufi Arabic" font-weight="700" font-size="13" fill="#E3C36F">معتمد</text>
-      </svg>
-      <span class="trust-chip"><span class="lat">SHAREA</span><span class="sep"></span><b style="font-family:var(--ff-ar)">معتمد</b><span class="ok"><span class="ms">check</span></span></span>
-    </div>
-
-    <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">كُلُّ احتياجاتِكَ في مَكانٍ واحِدٍ</h1>
-    <svg class="callig" viewBox="0 0 560 150" aria-hidden="true">
-      <text x="280" y="64" text-anchor="middle" font-size="58">كُلُّ احتياجاتِكَ</text>
-      <text x="280" y="138" text-anchor="middle" font-size="58">في مَكانٍ واحِدٍ</text>
-    </svg>
-    <p class="sub rv in">خدمات متكاملة للزوار العرب في قم</p>
-    <p class="intro rv in">الشارع، رفيقك في قم: هدايا مختارة بعناية وخدمات تحتاجها أثناء زيارتك.</p>
+    <span class="eyebrow rv in"><span class="ms fill" style="font-size:18px">redeem</span>متجر الشارع للهدايا · قم</span>
+    <h1 class="big rv in">هدايا قم<br>الأصيلة</h1>
+    <span class="wm rv in">SHAREA</span>
+    <p class="intro rv in" style="font-size:16px">سوغات فاخرة مختارة بعناية: زعفران، سوهان، تمور وماء ورد… نغلّفها لك ونوصلها إلى فندقك.</p>
     <div class="ctas rv in">
-      <a class="btn btn-gold" href="#shop"><span class="ms">redeem</span>تسوّق الهدايا</a>
-      <a class="btn btn-out" href="#services"><span class="ms">support_agent</span>خدماتنا</a>
+      <a class="btn btn-gold" href="shop.html"><span class="ms">storefront</span>تسوّق الآن</a>
+      <a class="btn btn-out" href="shop.html?c=gift"><span class="ms">featured_seasonal_and_gifts</span>علب الهدايا</a>
     </div>
-    <a class="scroll-cue" href="#story"><span>اكتشف الشارع</span><span class="ms">keyboard_arrow_down</span></a>
+    <a class="scroll-cue" href="#explore"><span>اكتشف المتجر</span><span class="ms">keyboard_arrow_down</span></a>
   </div>
 </section>
 
-<!-- 1b. our story -->
-<section class="sec" id="story">
+<section class="sec" id="explore">
   <div class="wrap">
-    <div class="story">
-      <article class="story-card rv"><div class="ic"><span class="ms">waving_hand</span></div><div><h3>من نحن</h3><p>فريق في قم يعرف احتياجات الزائر العربي، من أول يوم حتى العودة إلى الأهل.</p></div></article>
-      <article class="story-card rv"><div class="ic"><span class="ms">verified</span></div><div><h3>معتمد لدى الآلاف</h3><p>آلاف المستخدمين يثقون ببوت الشارع وبالأماكن التي تحمل ختم «معتمد».</p></div></article>
-      <article class="story-card rv"><div class="ic"><span class="ms">hub</span></div><div><h3>كل شيء في مكان واحد</h3><p>البوت، والمتجر، والدعم المباشر بالعربية: باب واحد لكل ما تحتاجه.</p></div></article>
+    <div class="sec-head rv"><h2>كل ما في الشارع<span class="fa">اختر وجهتك</span></h2></div>
+    <div class="quick">
+      <a class="q big rv" href="shop.html"><img src="p_sohan.webp" alt=""><span class="ms">storefront</span><b>المتجر</b><small>كل الهدايا التذكارية في مكان واحد</small></a>
+      <a class="q rv" href="shop.html?c=gift"><img src="p_giftbox.webp" alt=""><span class="ms">featured_seasonal_and_gifts</span><b>علب الهدايا</b><small>جاهزة ومغلّفة</small></a>
+      <a class="q rv" href="shop.html?c=saffron"><img src="p_saffron.webp" alt=""><span class="ms">local_florist</span><b>الزعفران</b><small>أصلي من خراسان</small></a>
+      <a class="q plain rv" href="services.html"><span class="ms">room_service</span><b>خدمات الزوار</b><small>فندق، تاكسي، دليل قم</small></a>
+      <a class="q plain rv" href="support.html"><span class="ms">support_agent</span><b>الدعم المباشر</b><small>نجيبك بالعربية</small></a>
     </div>
   </div>
 </section>
 
-<!-- 2. categories -->
-<section class="sec" id="shop" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>هدايا من قم<span class="fa">الهدايا التذكارية المختارة</span></h2><a class="link-more" href="#">المتجر<span class="ms flip">chevron_left</span></a></div>
-    <div class="stories rv" aria-label="مجموعات وعروض">
-      <a class="st" href="#"><span class="ring"><img src="p_giftbox.webp" alt=""></span>عروض الأسبوع</a>
-      <a class="st" href="#"><span class="ring"><img src="p_saffron.webp" alt=""></span>جديدنا</a>
-      <a class="st" href="#"><span class="ring"><img src="p_sohan.webp" alt=""></span>من قم</a>
-      <a class="st" href="#"><span class="ring"><img src="p_religious.webp" alt=""></span>للزيارة</a>
-      <a class="st" href="#"><span class="ring"><img src="p_rosewater.webp" alt=""></span>للعروس</a>
-      <a class="st" href="#"><span class="ring"><img src="p_dates.webp" alt=""></span>رمضان</a>
-    </div>
-    <div class="cats rv" style="margin-top:14px">
-      <a class="cat" href="#"><span class="shape"><img src="p_saffron.webp" alt="الزعفران" loading="lazy"></span><b>الزعفران</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_dates.webp" alt="التمور والحلويات" loading="lazy"></span><b>التمور والحلويات</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_sohan.webp" alt="السوهان والگز" loading="lazy"></span><b>السوهان والگز</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_rosewater.webp" alt="ماء الورد والعطور" loading="lazy"></span><b>ماء الورد والعطور</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_crafts.webp" alt="السجاد والمصنوعات اليدوية" loading="lazy"></span><b>السجاد والمصنوعات اليدوية</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_religious.webp" alt="هدايا دينية" loading="lazy"></span><b>هدايا دينية</b></a>
-      <a class="cat" href="#"><span class="shape"><img src="p_giftbox.webp" alt="علب الهدايا" loading="lazy"></span><b>علب الهدايا</b></a>
-    </div>
-  </div>
-</section>
-
-<!-- 3. best sellers -->
 <section class="sec" style="padding-top:8px">
   <div class="wrap">
-    <div class="sec-head rv"><h2>الأكثر مبيعاً<span class="fa">ما يختاره زوارنا أكثر</span></h2><a class="link-more" href="#">عرض الكل<span class="ms flip">chevron_left</span></a></div>
+    <div class="sec-head rv"><h2>تسوّق حسب القسم<span class="fa">الهدايا التذكارية المختارة</span></h2><a class="link-more" href="shop.html">كل الأقسام<span class="ms flip">chevron_left</span></a></div>
+    <div class="cats rv" id="cats"></div>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>الأكثر مبيعاً<span class="fa">ما يختاره زوارنا أكثر</span></h2><a class="link-more" href="shop.html">عرض الكل<span class="ms flip">chevron_left</span></a></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<!-- 4. gift box banner -->
 <section class="sec" style="padding-top:8px">
   <div class="wrap">
     <div class="gift rv">
@@ -418,153 +65,50 @@ body.dr .drawer{transform:none}
         <span class="kicker"><span class="ms fill" style="font-size:18px">auto_awesome</span>علبة الشارع الفاخرة</span>
         <h2>جهّز هدايا عائلتك في علبة واحدة فاخرة</h2>
         <p>اختر الزعفران والتمور والسوهان، ونغلّفها لك ونوصلها إلى فندقك.</p>
-        <a class="btn btn-gold" href="#" style="align-self:flex-start"><span class="ms">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
+        <a class="btn btn-gold" href="product.html?id=sharea-box" style="align-self:flex-start"><span class="ms">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
       </div>
       <div class="img"><img src="p_giftbox.webp" alt="علبة هدايا الشارع" loading="lazy"></div>
     </div>
   </div>
 </section>
 
-<!-- 5. services -->
-<section class="sec" id="services" style="padding-top:8px">
+<section class="sec" style="padding-top:8px">
   <div class="wrap">
-    <div class="sec-head rv"><h2>خدمات الشارع الأخرى<span class="fa">اختر الخدمة ويتواصل معك فريق الدعم</span></h2></div>
-    <div class="svc">
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">hotel</span></span><b>حجز الفنادق</b><small>قرب الحرم ولكل الميزانيات</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">local_taxi</span></span><b>تاكسي وسيارة مع سائق</b><small>من المطار وداخل المدينة</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">directions_car</span></span><b>خدمات السيارات</b><small>إيجار وصيانة ومساعدة</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">school</span></span><b>خدمات الطلاب</b><small>التسجيل والسكن والإقامة</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">medical_services</span></span><b>السياحة والعلاج</b><small>أطباء ومستشفيات موثوقة</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="#"><span class="ic"><span class="ms">currency_exchange</span></span><b>تحويل العملات</b><small>أسعار تقريبية يومية</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile wide rv" href="#"><span class="ic"><span class="ms">location_on</span></span><span style="display:flex;flex-direction:column;gap:2px"><b>دليل قم</b><small style="margin:0">الحرم، جمكران، والأسواق والمطاعم</small></span><span class="ms go flip">arrow_outward</span></a>
-    </div>
-    <p class="note rv"><span class="ms" style="font-size:18px">info</span>لا يتم الحجز تلقائياً؛ فريق الدعم ينسّق كل شيء معك مباشرة.</p>
-  </div>
-</section>
-
-<!-- 6. why -->
-<section class="sec" id="why" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>لماذا الشارع؟</h2></div>
+    <div class="sec-head rv"><h2>لماذا تشتري من الشارع؟</h2></div>
     <div class="why">
-      <div class="rv"><span class="ms">verified</span><b>معتمد لدى آلاف المستخدمين</b></div>
-      <div class="rv"><span class="ms">forum</span><b>دعم مباشر بالعربية</b></div>
+      <div class="rv"><span class="ms">workspace_premium</span><b>منتجات أصلية ١٠٠٪</b></div>
       <div class="rv"><span class="ms">local_shipping</span><b>توصيل إلى فندقك في قم</b></div>
+      <div class="rv"><span class="ms">featured_seasonal_and_gifts</span><b>تغليف هدايا فاخر</b></div>
       <div class="rv"><span class="ms">shield_lock</span><b>دفع آمن</b></div>
     </div>
   </div>
 </section>
 
-<!-- 7. telegram -->
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>تحتاج خدمة أخرى في قم؟<span class="fa">فريق الشارع ينسّق لك كل شيء</span></h2><a class="link-more" href="services.html">كل الخدمات<span class="ms flip">chevron_left</span></a></div>
+    <div class="svc">
+      <a class="tile rv" href="services.html#hotel"><span class="ic"><span class="ms">hotel</span></span><b>حجز الفنادق</b><small>قرب الحرم</small><span class="ms go flip">arrow_outward</span></a>
+      <a class="tile rv" href="services.html#taxi"><span class="ic"><span class="ms">local_taxi</span></span><b>تاكسي وسيارة</b><small>مع سائق</small><span class="ms go flip">arrow_outward</span></a>
+      <a class="tile rv" href="services.html#exchange"><span class="ic"><span class="ms">currency_exchange</span></span><b>تحويل العملات</b><small>أسعار يومية</small><span class="ms go flip">arrow_outward</span></a>
+      <a class="tile rv" href="services.html#guide"><span class="ic"><span class="ms">location_on</span></span><b>دليل قم</b><small>أماكن ومطاعم</small><span class="ms go flip">arrow_outward</span></a>
+    </div>
+  </div>
+</section>
+
 <section class="sec" style="padding-top:8px">
   <div class="wrap">
     <div class="tg rv">
-      <div><h2>كل خدماتنا أيضاً في بوت الشارع</h2><span class="handle">@Sharea_qombot</span></div>
+      <div><h2>اطلب هداياك أيضاً من بوت الشارع</h2><span class="handle">@Sharea_qombot</span></div>
       <a class="btn" href="https://t.me/sharea_qombot" target="_blank" rel="noopener"><span class="ms">send</span>ادخل إلى بوت الشارع</a>
     </div>
   </div>
 </section>
+
 </main>
-
-<!-- 8. footer -->
-<footer id="contact">
-  <div class="wrap">
-    <div class="cols">
-      <div>
-        <span class="lockup"><span class="av"><img src="portrait.jpg" alt=""></span><span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span></span>
-        <div class="slog">كُلُّ احتياجاتِكَ في مكانٍ واحد</div>
-        <p style="margin:4px 0 0;color:var(--on-sv);font-size:14px">خدمات متكاملة للزوار العرب في قم</p>
-      </div>
-      <div><h4>روابط سريعة</h4><ul><li><a href="#shop">المتجر</a></li><li><a href="#services">الخدمات</a></li><li><a href="#">طلباتي</a></li><li><a href="#">الأسئلة الشائعة</a></li><li><a href="#">سياسة الإرجاع</a></li></ul></div>
-      <div><h4>تواصل معنا</h4><ul><li><a href="https://t.me/sharea_qombot" dir="ltr" style="text-align:right">@Sharea_qombot</a></li><li>واتساب: قريباً</li><li>الهاتف: قريباً</li><li>قم، إيران</li></ul></div>
-      <div><h4>الثقة والدفع</h4><div class="badges"><span>نماد<br>إلكتروني</span><span>زرين‌پال</span></div></div>
-    </div>
-    <div class="copy"><span>© الشارع ٢٠٢٧</span><span>نسخة تجريبية للتصميم</span></div>
-  </div>
-</footer>
-
-<!-- chat bubble -->
-<div class="chat-pop" id="chatPop">مرحباً بك في الشارع 🌹 كيف نقدر نساعدك؟</div>
-<button class="chat" id="chatBtn" aria-label="الدعم المباشر"><span class="ms fill">chat</span><span class="dot"></span></button>
-
-<!-- floating nav -->
-<nav class="navpill" id="nav" aria-label="التنقل">
-  <span class="ind" id="ind"></span>
-  <a href="#" class="on" data-i="0"><span class="ms fill">home</span><span class="lbl">الرئيسية</span></a>
-  <a href="#shop" data-i="1"><span class="ms">storefront</span><span class="lbl">المتجر</span></a>
-  <a href="#services" data-i="2"><span class="ms">support_agent</span><span class="lbl">الخدمات</span></a>
-  <a href="#" data-i="3" id="navCart"><span class="ms">shopping_bag</span><span class="lbl">السلة</span><span class="badge cartCount">٢</span></a>
-  <a href="#" data-i="4"><span class="ms">person</span><span class="lbl">حسابي</span></a>
-</nav>
-
-<script>
-/* ---- sample products (placeholders until real catalogue) ---- */
-const P=[
- {n:"زعفران سرغول ممتاز",m:"٤٫٦ غرام · علبة كريستال",p:1450000,img:"p_saffron",t:"الأكثر طلباً"},
- {n:"سوهان قم بالفستق",m:"٥٠٠ غرام · علبة معدنية",p:650000,img:"p_sohan",t:"من قم"},
- {n:"تمر مضافتي محشو بالفستق",m:"١ كيلو",p:420000,img:"p_dates"},
- {n:"ماء الورد القمصري",m:"١ لتر + عطر صغير",p:180000,img:"p_rosewater"},
- {n:"مسبحة فيروز وسجادة صلاة",m:"طقم هدية",p:890000,img:"p_religious",t:"جديد"},
- {n:"علبة الشارع الفاخرة",m:"٤ أصناف مختارة",p:2350000,img:"p_giftbox"},
- {n:"سجادة حرير صغيرة وطبق مينا",m:"صناعة يدوية",p:3900000,img:"p_crafts"},
- {n:"زعفران نگين",m:"٢٫٣ غرام",p:780000,img:"p_saffron"}
-];
-const ar=n=>n.toLocaleString('ar-EG');
-const grid=document.getElementById('grid');
-grid.innerHTML=P.map((x,i)=>`
- <article class="card rv">
-  <div class="ph"><img src="${x.img}.webp" alt="${x.n}" loading="lazy">${x.t?`<span class="tag">${x.t}</span>`:''}</div>
-  <div class="info"><h3>${x.n}</h3><span class="meta">${x.m}</span>
-   <div class="row"><span class="price">${ar(x.p)}<small>تومان</small></span>
-   <button class="add" aria-label="أضف إلى السلة" data-i="${i}"><span class="ms">add_shopping_cart</span></button></div>
-  </div>
- </article>`).join('');
-
-/* ---- ripple on buttons ---- */
-document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.add,.tile');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
-
-/* ---- add to cart: fly + bounce ---- */
-let cart=2;
-grid.addEventListener('click',e=>{
-  const b=e.target.closest('.add');if(!b)return;
-  const img=b.closest('.card').querySelector('img'),r=img.getBoundingClientRect(),t=document.getElementById('navCart').getBoundingClientRect();
-  const f=img.cloneNode();f.className='fly';f.style.left=r.left+r.width/2-28+'px';f.style.top=r.top+r.height/2-28+'px';document.body.appendChild(f);
-  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-14+'px';f.style.top=t.top+4+'px';f.style.width=f.style.height='28px';f.style.opacity='.4'});
-  setTimeout(()=>{f.remove();cart++;document.querySelectorAll('.cartCount').forEach(c=>{c.textContent=ar(cart);c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump')})},760);
-  b.classList.add('done');b.innerHTML='<span class="ms">check</span>';if(navigator.vibrate)navigator.vibrate(12);
-  setTimeout(()=>{b.classList.remove('done');b.innerHTML='<span class="ms">add_shopping_cart</span>'},1400);
-});
-
-/* ---- reveal on scroll ---- */
-const io=new IntersectionObserver(es=>es.forEach((en,k)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('in'),(k%4)*70);io.unobserve(en.target)}}),{threshold:.12,rootMargin:'0px 0px -30px 0px'});
-document.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el));
-
-/* ---- top bar + nav pill on scroll, hero parallax ---- */
-const tb=document.getElementById('topbar'),nav=document.getElementById('nav'),bg=document.getElementById('heroBg');let ly=0;
-addEventListener('scroll',()=>{const y=scrollY;tb.classList.toggle('scrolled',y>40);const down=y>ly&&y>200;tb.classList.toggle('hide',down);nav.classList.toggle('mini',down);
-  if(y<innerHeight)bg.style.transform=`translateY(${y*.35}px) scale(${1+y/4000})`;ly=y},{passive:true});
-
-/* ---- nav indicator slides & morphs ---- */
-const ind=document.getElementById('ind');
-nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{nav.querySelectorAll('a').forEach(x=>{x.classList.remove('on');x.querySelector('.ms').classList.remove('fill')});a.classList.add('on');a.querySelector('.ms').classList.add('fill');
-  nav.classList.add('morph');ind.style.transform=`translateX(${-a.dataset.i*100}%)`;setTimeout(()=>nav.classList.remove('morph'),300)}));
-
-/* ---- chat greeting ---- */
-const pop=document.getElementById('chatPop');setTimeout(()=>pop.classList.add('show'),3200);setTimeout(()=>pop.classList.remove('show'),9000);
-document.getElementById('chatBtn').onclick=()=>pop.classList.toggle('show');
-
-/* ---- theme ---- */
-function setTheme(t){document.documentElement.classList.toggle('dark',t==='dark');localStorage.setItem('sharea-theme',t);syncTheme()}
-function toggleTheme(){setTheme(document.documentElement.classList.contains('dark')?'light':'dark')}
-function syncTheme(){const d=document.documentElement.classList.contains('dark');document.getElementById('themeIc').textContent=d?'light_mode':'dark_mode';document.getElementById('sgDark').classList.toggle('on',d);document.getElementById('sgLight').classList.toggle('on',!d)}
-syncTheme();
-
-/* ---- golden star shimmer ---- */
-(function(){const c=document.getElementById('stars'),x=c.getContext('2d');let w,h,s=[];
-function rs(){w=c.width=c.offsetWidth*devicePixelRatio;h=c.height=c.offsetHeight*devicePixelRatio;s=Array.from({length:70},()=>({x:Math.random()*w,y:Math.random()*h*.55,r:(Math.random()*1.3+.3)*devicePixelRatio,p:Math.random()*6.28,v:.01+Math.random()*.02}))}
-rs();addEventListener('resize',rs);
-if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
-(function f(){x.clearRect(0,0,w,h);for(const a of s){a.p+=a.v;x.globalAlpha=.25+.6*Math.abs(Math.sin(a.p));x.fillStyle='#F3D98A';x.beginPath();x.arc(a.x,a.y,a.r,0,6.28);x.fill()}requestAnimationFrame(f)})()})();
-</script>
+<script>window.PAGE=()=>{
+ document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="cat" href="shop.html?c=${c.id}"><span class="shape"><img src="${c.img}.webp" alt="${c.n}" loading="lazy"></span><b>${c.n}</b></a>`).join('');
+ document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(card).join('');
+};</script>
 </body>
 </html>
