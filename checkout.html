@@ -4,43 +4,48 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>إتمام الطلب | الشارع</title>
-<meta name="description" content="بيانات التوصيل.">
+<meta name="description" content="بيانات الشحن.">
+<meta name="robots" content="noindex, follow">
 <meta name="theme-color" content="#091423">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الشارع">
+<meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="إتمام الطلب | الشارع">
-<meta property="og:description" content="بيانات التوصيل.">
+<meta property="og:description" content="بيانات الشحن.">
 <meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:url" content="https://aslamyh0660.github.io/sharea-store-preview/checkout.html">
 <link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/checkout.html">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
 <body data-page="cart">
 <main>
-<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" style="font-size:18px">chevron_left</span><span>السلة</span></div><h1>إتمام الطلب</h1></section>
+<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" aria-hidden="true">chevron_left</span><span>السلة</span></div><h1>إتمام الطلب</h1></section>
 <section class="wrap two" style="padding-bottom:40px">
  <div>
-  <div class="flow-steps"><div class="on cur"><span>١</span><b>البيانات</b></div><div class=""><span>٢</span><b>الدفع</b></div><div class=""><span>٣</span><b>التأكيد</b></div></div>
-  <form class="form sum" onsubmit="event.preventDefault();location.href='pay.html'">
+  <ol class="flow-steps" aria-label="مراحل الطلب"><li class="on cur" aria-current=step><span>١</span><b>البيانات</b></li><li class="" ><span>٢</span><b>الدفع</b></li><li class="" ><span>٣</span><b>التأكيد</b></li></ol>
+  <p class="ship-note"><span class="ms" aria-hidden="true">local_shipping</span>الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.</p>
+  <form class="form sum" id="coForm" novalidate>
    <div class="opt-label">بيانات المستلم</div>
-   <label class="field"><span>الاسم الكامل</span><input required placeholder="الاسم"></label>
-   <label class="field"><span>رقم الجوال (إيراني)</span><input required inputmode="tel" dir="ltr" placeholder="09xx xxx xxxx"></label>
-   <div class="opt-label" style="margin-top:8px">عنوان التوصيل</div>
-   <label class="field"><span>اسم الفندق أو العنوان</span><input required placeholder="مثال: فندق قرب الحرم"></label>
-   <div class="row2"><label class="field"><span>رقم الغرفة</span><input placeholder="٣١٢"></label><label class="field"><span>المدينة</span><select><option>قم</option><option>مشهد</option><option>طهران</option><option>مدينة أخرى</option></select></label></div>
-   <div class="opt-label" style="margin-top:8px">وقت التوصيل</div>
-   <div class="chips" style="margin:0;padding:0" id="slots"><button type="button" class="chip on">اليوم · مساءً</button><button type="button" class="chip">غداً · صباحاً</button><button type="button" class="chip">غداً · مساءً</button></div>
-   <label class="field"><span>ملاحظات (اختياري)</span><textarea rows="2" placeholder="مثلاً: تغليف هدية مع بطاقة"></textarea></label>
-   <button type="submit" class="btn btn-gold"><span class="ms">arrow_back</span>متابعة إلى الدفع</button>
+   <label class="field"><span>الاسم الكامل</span><input required name="name" placeholder="الاسم" autocomplete="name"></label>
+   <label class="field"><span>رقم الجوال</span><input required name="phone" id="coPh" inputmode="numeric" dir="ltr" maxlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel" aria-describedby="coErr"></label>
+   <small class="err" id="coErr" role="alert" hidden>الرقم غير صحيح. أدخل ١١ رقماً يبدأ بـ 09</small>
+   <div class="opt-label">عنوان الشحن (داخل إيران)</div>
+   <div class="row2"><label class="field"><span>المحافظة</span><input required name="province" placeholder="مثال: طهران" autocomplete="address-level1"></label><label class="field"><span>المدينة</span><input required name="city" placeholder="مثال: طهران" autocomplete="address-level2"></label></div>
+   <label class="field"><span>العنوان الكامل</span><textarea required name="address" rows="2" placeholder="الشارع، الزقاق، رقم المبنى" autocomplete="street-address"></textarea></label>
+   <label class="field"><span>ملاحظات (اختياري)</span><textarea rows="2" name="note" placeholder="مثلاً: تغليف هدية مع بطاقة"></textarea></label>
+   <button type="submit" class="btn btn-gold"><span class="ms" aria-hidden="true">arrow_back</span>متابعة إلى الدفع</button>
   </form>
  </div>
- <div><div class="sec-head" style="margin:22px 0 10px"><h2 style="font-size:20px">ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p></div>
+ <div><div class="sec-head" style="margin:22px 0 10px"><h2>ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms" aria-hidden="true">visibility</span>معاينة تصميم</p></div>
 </section>
 </main>
-<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
+<script>function mini(){const c=Cart.get(),sub=Cart.total();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="${p.n}" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>المجموع</span><span>${ar(sub)} تومان</span></div><div class="r"><span>الشحن (مبلغ تجريبي)</span><span>${ar(SHIP_FEE)} تومان</span></div><div class="r t"><span>الإجمالي</span><span>${ar(sub+SHIP_FEE)} تومان</span></div></div>`}
 function seed(){if(!Cart.count())Cart.set([{k:'saffron-sargol|',id:'saffron-sargol',q:1},{k:'sohan-pistachio|',id:'sohan-pistachio',q:1}])}
-window.PAGE=()=>{seed();mini();document.getElementById('slots').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#slots .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')}};</script>
+window.PAGE=()=>{seed();mini();const f=document.getElementById('coForm'),ph=document.getElementById('coPh'),er=document.getElementById('coErr');
+ ph.addEventListener('input',()=>{ph.value=ph.value.replace(/\D/g,'').slice(0,11);er.hidden=true});
+ f.onsubmit=e=>{e.preventDefault();if(!/^09\d{9}$/.test(ph.value)){er.hidden=false;ph.setAttribute('aria-invalid','true');ph.focus();return}if(!f.checkValidity()){f.reportValidity();return}location.href='pay.html'}};</script>
 </body>
 </html>

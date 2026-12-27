@@ -4,44 +4,51 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>المتجر | الشارع</title>
-<meta name="description" content="كل الهدايا التذكارية من متجر الشارع في قم.">
+<meta name="description" content="كل منتجات متجر الشارع: مأكولات وتذكارات وملابس مع الشحن إلى جميع المدن الإيرانية.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#091423">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الشارع">
+<meta property="og:locale" content="ar_AR">
 <meta property="og:title" content="المتجر | الشارع">
-<meta property="og:description" content="كل الهدايا التذكارية من متجر الشارع في قم.">
+<meta property="og:description" content="كل منتجات متجر الشارع: مأكولات وتذكارات وملابس مع الشحن إلى جميع المدن الإيرانية.">
 <meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:url" content="https://aslamyh0660.github.io/sharea-store-preview/shop.html">
 <link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/shop.html">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
 <body data-page="shop">
 <main>
-<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" style="font-size:18px">chevron_left</span><span>المتجر</span></div><h1>المتجر</h1><p>كل الهدايا التذكارية المختارة من قم وإيران.</p></section>
+<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" aria-hidden="true">chevron_left</span><span>المتجر</span></div><h1>المتجر</h1><p>مأكولات وتذكارات وملابس مختارة من كل إيران.</p></section>
 <div class="toolbar"><div class="wrap">
-  <label class="search" id="search"><span class="ms">search</span><input id="q" type="search" placeholder="ابحث عن زعفران، سوهان، تمر…" autocomplete="off"></label>
-  <div class="chips" id="chips"></div>
+  <label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" type="search" placeholder="ابحث باسم المنتج أو الوصف أو الرمز…" autocomplete="off" aria-label="ابحث في المتجر"></label>
+  <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
 </div></div>
 <section class="wrap" style="padding-bottom:40px">
-  <div class="sortbar"><span id="count"></span>
+  <div class="sortbar"><span id="count" aria-live="polite"></span>
    <select id="sort" aria-label="ترتيب"><option value="best">الأكثر مبيعاً</option><option value="low">السعر: من الأقل</option><option value="high">السعر: من الأعلى</option></select></div>
-  <div class="grid" id="grid"></div>
-  <div class="empty" id="empty" hidden><span class="ms">search_off</span><p>لا توجد منتجات هنا بعد</p></div>
+  <div class="grid" id="grid" aria-busy="true"></div>
+  <div class="empty" id="empty" hidden><span class="ms" aria-hidden="true">search_off</span><h2>لم نجد نتائج</h2><p>جرّب كلمة أخرى أو اختر قسماً آخر.</p><button type="button" class="btn btn-line" id="reset"><span class="ms" aria-hidden="true">restart_alt</span>عرض كل المنتجات</button></div>
 </section>
 </main>
 <script>window.PAGE=()=>{
  const u=new URLSearchParams(location.search);let cat=u.get('c')||'all';
  const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
+ if(!CATS.some(c=>c.id===cat))cat='all';
+ q.value=u.get('q')||'';
  chips.innerHTML=[{id:'all',n:'الكل'}].concat(CATS).map(c=>`<button type="button" class="chip" data-c="${c.id}">${c.n}</button>`).join('');
- function draw(){chips.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
-  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!q.value||[p.n,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())));
+ grid.innerHTML=skeleton(8);
+ function draw(){chips.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+  const t=q.value.trim().toLowerCase();
+  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!t||[p.n,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ').toLowerCase().includes(t)));
   if(sort.value==='low')L.sort((a,b)=>a.p-b.p);if(sort.value==='high')L.sort((a,b)=>b.p-a.p);if(sort.value==='best')L.sort((a,b)=>(b.best||0)-(a.best||0));
-  grid.innerHTML=L.map(card).join('');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=ar(L.length)+' منتج';observeReveal(grid)}
+  grid.innerHTML=L.map(card).join('');grid.setAttribute('aria-busy','false');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=ar(L.length)+' منتج';observeReveal(grid)}
  chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;history.replaceState(null,'',cat==='all'?'shop.html':'shop.html?c='+cat);draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
- q.oninput=draw;sort.onchange=draw;draw();
- if(location.hash==='#search')setTimeout(()=>q.focus(),300);
+ document.getElementById('reset').onclick=()=>{q.value='';cat='all';history.replaceState(null,'','shop.html');draw()};
+ q.oninput=draw;sort.onchange=draw;setTimeout(draw,250);
 };</script>
 </body>
 </html>

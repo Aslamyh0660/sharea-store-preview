@@ -3,17 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>الشارع | هدايا قم الأصيلة</title>
-<meta name="description" content="متجر الشارع: هدايا تذكارية فاخرة من قم، زعفران وسوهان وتمور وماء ورد، توصيل إلى فندقك.">
+<title>الشارع | كل احتياجاتك في مكان واحد</title>
+<meta name="description" content="متجر الشارع: هدايا وتذكارات ومأكولات وملابس من كل إيران، مع الشحن إلى جميع المدن الإيرانية.">
+<meta name="robots" content="index, follow">
 <meta name="theme-color" content="#091423">
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الشارع">
-<meta property="og:title" content="الشارع | هدايا قم الأصيلة">
-<meta property="og:description" content="متجر الشارع: هدايا تذكارية فاخرة من قم، زعفران وسوهان وتمور وماء ورد، توصيل إلى فندقك.">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="الشارع | كل احتياجاتك في مكان واحد">
+<meta property="og:description" content="متجر الشارع: هدايا وتذكارات ومأكولات وملابس من كل إيران، مع الشحن إلى جميع المدن الإيرانية.">
 <meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:url" content="https://aslamyh0660.github.io/sharea-store-preview/index.html">
 <link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/index.html">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -21,94 +24,74 @@
 <main>
 
 <section class="hero" id="top">
-  <div class="bg" id="heroBg"></div>
-  <canvas id="stars"></canvas>
+  <div class="bg"></div>
   <div class="wrap content">
-    <span class="eyebrow rv in"><span class="ms fill" style="font-size:18px">redeem</span>متجر الشارع للهدايا · قم</span>
-    <h1 class="big rv in">هدايا قم<br>الأصيلة</h1>
-    <span class="wm rv in">SHAREA</span>
-    <p class="intro rv in" style="font-size:16px">سوغات فاخرة مختارة بعناية: زعفران، سوهان، تمور وماء ورد… نغلّفها لك ونوصلها إلى فندقك.</p>
+    <span class="eyebrow rv in"><span class="ms fill" aria-hidden="true">redeem</span>متجر الشارع للهدايا والتذكارات</span>
+    <h1 class="big rv in">كل احتياجاتك<br>في مكان واحد</h1>
+    <span class="wm rv in" aria-hidden="true">SHAREA</span>
+    <p class="intro rv in">مأكولات وتذكارات وملابس مختارة من كل إيران، نشحنها إلى أي مدينة إيرانية.</p>
     <div class="ctas rv in">
-      <a class="btn btn-gold" href="shop.html"><span class="ms">storefront</span>تسوّق الآن</a>
-      <a class="btn btn-out" href="shop.html?c=gift"><span class="ms">featured_seasonal_and_gifts</span>علب الهدايا</a>
+      <a class="btn btn-gold" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>تسوّق الآن</a>
+      <a class="btn btn-out" href="services.html"><span class="ms" aria-hidden="true">support_agent</span>الخدمات</a>
     </div>
-    <a class="scroll-cue" href="#explore"><span>اكتشف المتجر</span><span class="ms">keyboard_arrow_down</span></a>
   </div>
 </section>
 
 <section class="sec" id="explore">
   <div class="wrap">
-    <div class="sec-head rv"><h2>كل ما في الشارع<span class="fa">اختر وجهتك</span></h2></div>
-    <div class="quick">
-      <a class="q big rv" href="shop.html"><img src="p_sohan.webp" alt="" width="800" height="800"><span class="ms">storefront</span><b>المتجر</b><small>كل الهدايا التذكارية في مكان واحد</small></a>
-      <a class="q rv" href="shop.html?c=gift"><img src="p_giftbox.webp" alt="" width="800" height="800"><span class="ms">featured_seasonal_and_gifts</span><b>علب الهدايا</b><small>جاهزة ومغلّفة</small></a>
-      <a class="q rv" href="shop.html?c=saffron"><img src="p_saffron.webp" alt="" width="800" height="800"><span class="ms">local_florist</span><b>الزعفران</b><small>أصلي من خراسان</small></a>
-      <a class="q plain rv" href="services.html"><span class="ms">room_service</span><b>خدمات الزوار</b><small>فندق، تاكسي، دليل قم</small></a>
-      <a class="q plain rv" href="support.html"><span class="ms">support_agent</span><b>الدعم المباشر</b><small>نجيبك بالعربية</small></a>
+    <div class="brand-intro rv">
+      <div><h2>الشارع</h2><p>كل احتياجاتك في مكان واحد: هدايا وتذكارات أصلية من مختلف المدن الإيرانية، نختارها بعناية ونغلّفها لك.</p></div>
+      <a class="btn btn-gold" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>المتجر</a>
     </div>
+    <div class="cat-strip rv" id="catStrip" role="list" aria-label="أقسام المتجر"></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:8px">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head rv"><h2>تسوّق حسب القسم<span class="fa">الهدايا التذكارية المختارة</span></h2><a class="link-more" href="shop.html">كل الأقسام<span class="ms flip">chevron_left</span></a></div>
-    <div class="cats rv" id="cats"></div>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>الأكثر مبيعاً<span class="fa">ما يختاره زوارنا أكثر</span></h2><a class="link-more" href="shop.html">عرض الكل<span class="ms flip">chevron_left</span></a></div>
+    <div class="sec-head rv"><h2>الأكثر مبيعاً</h2><a class="link-more" href="shop.html">عرض الكل<span class="ms flip" aria-hidden="true">chevron_left</span></a></div>
     <div class="grid" id="grid"></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:8px">
+<section class="sec">
   <div class="wrap">
     <div class="gift rv">
-      <span class="orn"></span>
       <div class="txt">
-        <span class="kicker"><span class="ms fill" style="font-size:18px">auto_awesome</span>علبة الشارع الفاخرة</span>
-        <h2>جهّز هدايا عائلتك في علبة واحدة فاخرة</h2>
-        <p>اختر الزعفران والتمور والسوهان، ونغلّفها لك ونوصلها إلى فندقك.</p>
-        <a class="btn btn-gold" href="product.html?id=sharea-box" style="align-self:flex-start"><span class="ms">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
+        <span class="kicker"><span class="ms fill" aria-hidden="true">featured_seasonal_and_gifts</span>علبة الشارع الفاخرة</span>
+        <h2>جهّز هدايا عائلتك في علبة واحدة</h2>
+        <p>زعفران وتمور وسوهان وماء ورد، نغلّفها لك ونشحنها إلى أي مدينة في إيران.</p>
+        <a class="btn btn-gold" href="product.html?id=sharea-box"><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
       </div>
       <div class="img"><img src="p_giftbox.webp" alt="علبة هدايا الشارع" loading="lazy" width="800" height="800"></div>
     </div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:8px">
-  <div class="wrap">
-    <div class="sec-head rv"><h2>لماذا تشتري من الشارع؟</h2></div>
-  </div>
-    <div class="ribbon rv"><div class="ribbon-track"><div class="rb-set"><span class="rb-chip"><span class="ms">workspace_premium</span>منتجات أصلية ١٠٠٪</span><span class="rb-chip"><span class="ms">local_shipping</span>توصيل إلى فندقك في قم</span><span class="rb-chip"><span class="ms">featured_seasonal_and_gifts</span>تغليف هدايا فاخر</span><span class="rb-chip"><span class="ms">shield_lock</span>دفع آمن</span><span class="rb-chip"><span class="ms">forum</span>دعم بالعربية</span><span class="rb-chip"><span class="ms">schedule</span>توصيل في نفس اليوم</span><span class="rb-chip"><span class="ms">verified</span>اختيار بعناية</span><span class="rb-chip"><span class="ms">storefront</span>متجر في قم</span></div><div class="rb-set" aria-hidden="true"><span class="rb-chip"><span class="ms">workspace_premium</span>منتجات أصلية ١٠٠٪</span><span class="rb-chip"><span class="ms">local_shipping</span>توصيل إلى فندقك في قم</span><span class="rb-chip"><span class="ms">featured_seasonal_and_gifts</span>تغليف هدايا فاخر</span><span class="rb-chip"><span class="ms">shield_lock</span>دفع آمن</span><span class="rb-chip"><span class="ms">forum</span>دعم بالعربية</span><span class="rb-chip"><span class="ms">schedule</span>توصيل في نفس اليوم</span><span class="rb-chip"><span class="ms">verified</span>اختيار بعناية</span><span class="rb-chip"><span class="ms">storefront</span>متجر في قم</span></div></div></div>
+<section class="sec">
+  <div class="wrap"><div class="sec-head rv"><h2>لماذا تشتري من الشارع؟</h2></div></div>
+  <div class="ribbon rv"><div class="ribbon-track"><div class="rb-set"><span class="rb-chip"><span class="ms" aria-hidden="true">workspace_premium</span>منتجات أصلية</span><span class="rb-chip"><span class="ms" aria-hidden="true">local_shipping</span>شحن إلى كل إيران</span><span class="rb-chip"><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span>تغليف هدايا</span><span class="rb-chip"><span class="ms" aria-hidden="true">shield_lock</span>دفع آمن</span><span class="rb-chip"><span class="ms" aria-hidden="true">forum</span>دعم بالعربية</span><span class="rb-chip"><span class="ms" aria-hidden="true">verified</span>اختيار بعناية</span></div><div class="rb-set" aria-hidden="true"><span class="rb-chip"><span class="ms" aria-hidden="true">workspace_premium</span>منتجات أصلية</span><span class="rb-chip"><span class="ms" aria-hidden="true">local_shipping</span>شحن إلى كل إيران</span><span class="rb-chip"><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span>تغليف هدايا</span><span class="rb-chip"><span class="ms" aria-hidden="true">shield_lock</span>دفع آمن</span><span class="rb-chip"><span class="ms" aria-hidden="true">forum</span>دعم بالعربية</span><span class="rb-chip"><span class="ms" aria-hidden="true">verified</span>اختيار بعناية</span></div></div></div>
 </section>
 
-<section class="sec" style="padding-top:8px">
+<section class="sec">
   <div class="wrap">
-    <div class="sec-head rv"><h2>تحتاج خدمة أخرى في قم؟<span class="fa">فريق الشارع ينسّق لك كل شيء</span></h2><a class="link-more" href="services.html">كل الخدمات<span class="ms flip">chevron_left</span></a></div>
-    <div class="svc">
-      <a class="tile rv" href="services.html#hotel"><span class="ic"><span class="ms">hotel</span></span><b>حجز الفنادق</b><small>قرب الحرم</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="services.html#taxi"><span class="ic"><span class="ms">local_taxi</span></span><b>تاكسي وسيارة</b><small>مع سائق</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="services.html#exchange"><span class="ic"><span class="ms">currency_exchange</span></span><b>تحويل العملات</b><small>أسعار يومية</small><span class="ms go flip">arrow_outward</span></a>
-      <a class="tile rv" href="services.html#guide"><span class="ic"><span class="ms">location_on</span></span><b>دليل قم</b><small>أماكن ومطاعم</small><span class="ms go flip">arrow_outward</span></a>
-    </div>
+    <div class="sec-head rv"><h2>خدمات أخرى</h2><a class="link-more" href="services.html">كل الخدمات<span class="ms flip" aria-hidden="true">chevron_left</span></a></div>
+    <div class="svc-strip rv" role="list"><a role="listitem" class="chip svc-chip" href="services.html#hotel"><span class="ms" aria-hidden="true">hotel</span>حجز الفنادق</a><a role="listitem" class="chip svc-chip" href="services.html#taxi"><span class="ms" aria-hidden="true">local_taxi</span>تاكسي وسيارة مع سائق</a><a role="listitem" class="chip svc-chip" href="services.html#car"><span class="ms" aria-hidden="true">directions_car</span>خدمات السيارات</a><a role="listitem" class="chip svc-chip" href="services.html#students"><span class="ms" aria-hidden="true">school</span>خدمات الطلاب</a><a role="listitem" class="chip svc-chip" href="services.html#medical"><span class="ms" aria-hidden="true">medical_services</span>السياحة والعلاج</a><a role="listitem" class="chip svc-chip" href="services.html#exchange"><span class="ms" aria-hidden="true">currency_exchange</span>تحويل العملات</a><a role="listitem" class="chip svc-chip" href="services.html#guide"><span class="ms" aria-hidden="true">map</span>دليل السفر</a></div>
   </div>
 </section>
 
-<section class="sec" style="padding-top:8px">
+<section class="sec">
   <div class="wrap">
     <div class="tg rv">
-      <div><h2>اطلب هداياك أيضاً من بوت الشارع</h2><span class="handle">@Sharea_qombot</span></div>
-      <a class="btn" href="https://t.me/sharea_qombot" target="_blank" rel="noopener"><span class="ms">send</span>ادخل إلى بوت الشارع</a>
+      <div><h2>اطلب هداياك أيضاً من بوت الشارع</h2><span class="handle" dir="ltr">@Sharea_qombot</span></div>
+      <a class="btn" href="https://t.me/sharea_qombot" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">send</span>ادخل إلى بوت الشارع</a>
     </div>
   </div>
 </section>
 
 </main>
 <script>window.PAGE=()=>{
- document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="cat" href="shop.html?c=${c.id}"><span class="shape"><img src="${c.img}.webp" alt="${c.n}" loading="lazy" width="800" height="800"></span><b>${c.n}</b></a>`).join('');
+ document.getElementById('catStrip').innerHTML=CATS.map(c=>`<a role="listitem" class="chip cat-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a>`).join('');
  document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(card).join('');
 };</script>
 </body>
