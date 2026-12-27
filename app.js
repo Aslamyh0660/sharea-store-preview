@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   b.classList.add('done');b.innerHTML='<span class="ms">check</span>';if(navigator.vibrate)navigator.vibrate(12);
   setTimeout(()=>{b.classList.remove('done');b.innerHTML='<span class="ms">add_shopping_cart</span>'},1400)});
  // ripple
- document.addEventListener('pointerdown',e=>{const b=e.target.closest('.btn,.add,.tile,.q,.channel');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
+ document.addEventListener('pointerdown',e=>{const b=e.target.closest(e.pointerType==='mouse'?'.btn,.add,.tile,.q,.channel':'.btn,.add');if(!b)return;const r=b.getBoundingClientRect(),s=Math.max(r.width,r.height),d=document.createElement('span');d.className='ripple';d.style.cssText=`width:${s}px;height:${s}px;left:${e.clientX-r.left-s/2}px;top:${e.clientY-r.top-s/2}px`;b.appendChild(d);setTimeout(()=>d.remove(),650)});
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
