@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl" class="dark">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -45,15 +45,16 @@
   <form class="form sum" id="supForm">
    <label class="field"><span>الاسم</span><input required name="name" placeholder="اسمك" autocomplete="name"></label>
    <label class="field"><span>رقم الجوال</span><input required name="phone" inputmode="tel" dir="ltr" maxlength="11" pattern="09[0-9]{9}" placeholder="09123456789" autocomplete="tel"></label>
-   <label class="field"><span>الموضوع</span><select id="subj" name="subject"><option>سؤال عن منتج</option><option>طلب هدية خاصة</option><option>حجز الفنادق</option><option>تاكسي وسيارة</option><option>خدمات الطلاب</option><option>السياحة والعلاج</option><option>تحويل العملات</option><option>دليل السفر</option></select></label>
+   <label class="field"><span>الموضوع</span><select id="subj" name="subject"><option>سؤال عن منتج</option><option>طلب هدية خاصة</option><option>خدمات الطلاب</option><option>تحويل العملات</option><option>تاكسي وسيارة</option><option>خدمات داخل المدينة</option><option>حجز الفنادق</option><option>السياحة والعلاج</option></select></label>
    <label class="field"><span>رسالتك</span><textarea rows="4" name="msg" placeholder="اكتب ما تحتاجه…"></textarea></label>
    <button type="submit" class="btn btn-gold"><span class="ms" aria-hidden="true">send</span>إرسال</button>
    <p class="form-ok" id="supOk" role="status" hidden><span class="ms" aria-hidden="true">check_circle</span>ستصل رسالتك إلى فريق الشارع. (معاينة تصميم)</p>
   </form>
+  <p class="sup-flow"><span class="ms" aria-hidden="true">forum</span>بعد الإرسال، يرسل البوت رسالتك إلى قسم خاص في مجموعة الدعم على تلغرام، ليرد عليك المختص في هذا الموضوع. (في هذه المعاينة يُعرض الإرسال فقط.)</p>
  </div>
 </section>
 </main>
-<script>window.PAGE=()=>{const u=new URLSearchParams(location.search),m={hotel:2,taxi:3,car:3,students:4,medical:5,exchange:6,guide:7};const s=document.getElementById('subj');if(u.get('s')&&m[u.get('s')]!=null)s.selectedIndex=m[u.get('s')];if(u.get('p')){s.selectedIndex=0;const p=byId(u.get('p'));if(p)document.querySelector('textarea').value='سؤال عن: '+p.n}
+<script>window.PAGE=()=>{const u=new URLSearchParams(location.search),m={students:2,exchange:3,taxi:4,city:5,hotel:6,medical:7};const s=document.getElementById('subj');if(u.get('s')&&m[u.get('s')]!=null)s.selectedIndex=m[u.get('s')];if(u.get('p')){s.selectedIndex=0;const p=byId(u.get('p'));if(p)document.querySelector('textarea').value='سؤال عن: '+p.n}
  const f=document.getElementById('supForm');f.onsubmit=e=>{e.preventDefault();document.getElementById('supOk').hidden=false;f.reset()};
  if(location.hash==='#faq')setTimeout(()=>document.getElementById('faq').scrollIntoView({behavior:'smooth'}),200)};</script>
 </body>
