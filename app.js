@@ -60,7 +60,7 @@ function card(x){return `<article class="card rv">
 
 /* ---- shell ---- */
 const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة'],['account','account.html','person','حسابي']];
-function lockup(){return `<span class="lockup"><span class="av"><img src="portrait.jpg" alt="الشارع" width="38" height="38"></span><span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span></span>`}
+function lockup(){return `<span class="lockup"><span class="av"><img src="logo.png" alt="الشارع" width="38" height="38"></span><span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span></span>`}
 function shell(){
  const page=document.body.dataset.page||'home';
  const i=NAV.findIndex(n=>n[0]===page);
