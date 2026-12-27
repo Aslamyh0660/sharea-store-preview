@@ -18,7 +18,8 @@
  <div class="sum auth" id="s1">
   <div class="auth-ic"><span class="ms">smartphone</span></div>
   <label class="field"><span>رقم الجوال</span>
-   <div class="phone-in"><select aria-label="رمز الدولة"><option>+964</option><option>+98</option><option>+966</option><option>+965</option><option>+973</option><option>+961</option></select><input id="ph" inputmode="tel" dir="ltr" placeholder="7xx xxx xxxx"></div></label>
+   <div class="phone-in"><input id="ph" inputmode="tel" dir="ltr" maxlength="11" placeholder="09xx xxx xxxx"></div></label>
+  <small class="muted">رقم جوال إيراني (يبدأ بـ 09)</small>
   <button class="btn btn-gold" onclick="goOtp()"><span class="ms">sms</span>إرسال رمز التحقق</button>
   <small class="muted">بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.</small>
  </div>
@@ -33,8 +34,8 @@
  <p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p>
 </section>
 </main>
-<script>function goOtp(){const v=document.getElementById('ph').value||'770 123 4567';document.getElementById('phShow').textContent=document.querySelector('.phone-in select').value+' '+v;document.getElementById('s1').hidden=true;document.getElementById('s2').hidden=false;const o=document.querySelectorAll('.otp input');o[0].focus();let t=59;clearInterval(window._t);window._t=setInterval(()=>{t--;document.getElementById('timer').textContent=t>0?'إعادة الإرسال بعد '+ar(t)+' ثانية':'إعادة إرسال الرمز';if(t<=0)clearInterval(window._t)},1000)}
-function doLogin(){localStorage.setItem('sharea-user',JSON.stringify({name:'أبو علي',phone:document.getElementById('phShow').textContent||'+964 770 123 4567'}));location.href='account.html'}
+<script>function goOtp(){const v=document.getElementById('ph').value||'0912 345 6789';document.getElementById('phShow').textContent=v;document.getElementById('s1').hidden=true;document.getElementById('s2').hidden=false;const o=document.querySelectorAll('.otp input');o[0].focus();let t=59;clearInterval(window._t);window._t=setInterval(()=>{t--;document.getElementById('timer').textContent=t>0?'إعادة الإرسال بعد '+ar(t)+' ثانية':'إعادة إرسال الرمز';if(t<=0)clearInterval(window._t)},1000)}
+function doLogin(){localStorage.setItem('sharea-user',JSON.stringify({name:'أبو علي',phone:document.getElementById('phShow').textContent||'0912 345 6789'}));location.href='account.html'}
 window.PAGE=()=>{const o=[...document.querySelectorAll('.otp input')];o.forEach((x,i)=>x.addEventListener('input',()=>{if(x.value&&o[i+1])o[i+1].focus();if(o.every(y=>y.value))setTimeout(doLogin,300)}))};</script>
 </body>
 </html>
