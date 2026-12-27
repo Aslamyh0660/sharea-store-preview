@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="إتمام الطلب | الشارع">
+<meta property="og:description" content="بيانات التوصيل.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/checkout.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -27,13 +33,13 @@
    <div class="opt-label" style="margin-top:8px">وقت التوصيل</div>
    <div class="chips" style="margin:0;padding:0" id="slots"><button type="button" class="chip on">اليوم · مساءً</button><button type="button" class="chip">غداً · صباحاً</button><button type="button" class="chip">غداً · مساءً</button></div>
    <label class="field"><span>ملاحظات (اختياري)</span><textarea rows="2" placeholder="مثلاً: تغليف هدية مع بطاقة"></textarea></label>
-   <button class="btn btn-gold"><span class="ms">arrow_back</span>متابعة إلى الدفع</button>
+   <button type="submit" class="btn btn-gold"><span class="ms">arrow_back</span>متابعة إلى الدفع</button>
   </form>
  </div>
  <div><div class="sec-head" style="margin:22px 0 10px"><h2 style="font-size:20px">ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p></div>
 </section>
 </main>
-<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt=""><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
+<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
 function seed(){if(!Cart.count())Cart.set([{k:'saffron-sargol|',id:'saffron-sargol',q:1},{k:'sohan-pistachio|',id:'sohan-pistachio',q:1}])}
 window.PAGE=()=>{seed();mini();document.getElementById('slots').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#slots .chip').forEach(x=>x.classList.remove('on'));b.classList.add('on')}};</script>
 </body>

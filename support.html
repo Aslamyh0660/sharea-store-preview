@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="الدعم المباشر | الشارع">
+<meta property="og:description" content="تواصل مع فريق الشارع بالعربية.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/support.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -33,12 +39,12 @@
  </div>
  <div>
   <div class="sec-head" style="margin-top:28px"><h2>أرسل طلبك</h2></div>
-  <form class="form sum" onsubmit="event.preventDefault();toast('<span class=&quot;ms&quot;>check_circle</span> وصل طلبك، سيتواصل معك فريقنا قريباً');this.reset()">
+  <form class="form sum" onsubmit="event.preventDefault();toast('<span class=&quot;ms&quot;>check_circle</span> وصل طلبك، سيتواصل معك فريقنا قريباً',true);this.reset()">
    <label class="field"><span>الاسم</span><input required placeholder="اسمك"></label>
    <label class="field"><span>رقم الجوال أو واتساب</span><input required inputmode="tel" dir="ltr" placeholder="+964 …"></label>
    <label class="field"><span>الموضوع</span><select id="subj"><option>سؤال عن منتج</option><option>طلب هدية خاصة</option><option>حجز الفنادق</option><option>تاكسي وسيارة</option><option>خدمات الطلاب</option><option>السياحة والعلاج</option><option>تحويل العملات</option><option>دليل قم</option></select></label>
    <label class="field"><span>رسالتك</span><textarea rows="4" placeholder="اكتب ما تحتاجه…"></textarea></label>
-   <button class="btn btn-gold"><span class="ms">send</span>إرسال</button>
+   <button type="submit" class="btn btn-gold"><span class="ms">send</span>إرسال</button>
   </form>
  </div>
 </section>

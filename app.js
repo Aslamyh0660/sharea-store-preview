@@ -62,7 +62,7 @@ const PRODUCTS=[
  {id:'gaz-esfahan',sku:'SH-009',c:'sohan',n:'گز أصفهان بالفستق',m:'٤٠٠ غرام',p:540000,img:'p_sohan',
   short:'گز طري بالفستق والسكر، من أشهر حلويات إيران.',
   desc:'گز طري بالفستق والسكر، من أشهر حلويات إيران. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
-  attrs:{'الوزن / الحجم':['٤٠٠ غرام','٨٠٠ غرام'],'بلد المنشأ':['قم، إيران']}},
+  attrs:{'الوزن / الحجم':['٤٠٠ غرام','٨٠٠ غرام'],'بلد المنشأ':['أصفهان، إيران']}},
  {id:'attar-rose',sku:'SH-010',c:'rose',n:'عطر ورد محمدي',m:'١٢ مل',p:320000,img:'p_rosewater',
   short:'عطر زيتي مركّز من الورد المحمدي.',
   desc:'عطر زيتي مركّز من الورد المحمدي. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
@@ -91,10 +91,10 @@ const Cart={
 
 /* ---- product card ---- */
 function card(x){return `<article class="card rv">
- <a href="product.html?id=${x.id}" class="ph"><img src="${x.img}.webp" alt="${x.n}" loading="lazy">${x.t?`<span class="tag">${x.t}</span>`:''}</a>
+ <a href="product.html?id=${x.id}" class="ph"><img src="${x.img}.webp" alt="${x.n}" loading="lazy" width="800" height="800">${x.t?`<span class="tag">${x.t}</span>`:''}</a>
  <div class="info"><a href="product.html?id=${x.id}"><h3>${x.n}</h3></a><span class="meta">${x.m}</span>
  <div class="row"><span class="price">${ar(x.p)}<small>تومان</small></span>
- <button class="add" aria-label="أضف إلى السلة" data-id="${x.id}"><span class="ms">add_shopping_cart</span></button></div></div></article>`}
+ <button type="button" class="add" aria-label="أضف إلى السلة" data-id="${x.id}"><span class="ms">add_shopping_cart</span></button></div></div></article>`}
 
 /* ---- shell ---- */
 const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة'],['account','account.html','person','حسابي']];
@@ -108,8 +108,8 @@ function shell(){
 </defs></svg>
 <header class="topbar" id="topbar"><div class="wrap in">
  <div class="tb-start">
-  <button class="icon-btn back-btn" aria-label="رجوع" onclick="history.length>1?history.back():location.href='index.html'"><span class="ms">arrow_forward</span></button>
-  <button class="icon-btn menu-btn" aria-label="القائمة" onclick="document.body.classList.add('dr')"><span class="ms">menu</span></button>
+  <button type="button" class="icon-btn back-btn" aria-label="رجوع" onclick="history.length>1?history.back():location.href='index.html'"><span class="ms">arrow_forward</span></button>
+  <button type="button" class="icon-btn menu-btn" aria-label="القائمة" onclick="document.body.classList.add('dr')"><span class="ms">menu</span></button>
   <a href="index.html" aria-label="الشارع">${lockup()}</a>
  </div>
  <nav class="desk-links" aria-label="الروابط الرئيسية">
@@ -117,7 +117,7 @@ function shell(){
  </nav>
  <div class="tb-end">
   <a class="icon-btn" href="shop.html#search" aria-label="بحث"><span class="ms">search</span></a>
-  <button class="icon-btn" aria-label="تبديل الوضع" onclick="toggleTheme()"><span class="ms" id="themeIc">light_mode</span></button>
+  <button type="button" class="icon-btn" aria-label="تبديل الوضع" onclick="toggleTheme()"><span class="ms" id="themeIc">light_mode</span></button>
   <a class="icon-btn" href="cart.html" aria-label="السلة"><span class="ms">shopping_bag</span><span class="badge cartCount"></span></a>
  </div>
 </div></header>
@@ -132,8 +132,8 @@ function shell(){
  <a href="about.html"><span class="ms">info</span>من نحن</a>
  <a href="support.html#faq"><span class="ms">help</span>الأسئلة الشائعة</a>
  <div class="switches">
-  <div class="seg"><button class="on">العربية</button><button onclick="toast('النسخة الفارسية قريباً')">فارسی</button></div>
-  <div class="seg"><button onclick="setTheme('dark')" id="sgDark">ليلي</button><button onclick="setTheme('light')" id="sgLight">نهاري</button></div>
+  <div class="seg"><button type="button" class="on">العربية</button><button type="button" onclick="toast('النسخة الفارسية قريباً')">فارسی</button></div>
+  <div class="seg"><button type="button" onclick="setTheme('dark')" id="sgDark">ليلي</button><button type="button" onclick="setTheme('light')" id="sgLight">نهاري</button></div>
   <a class="btn btn-gold" href="${BOT}" target="_blank" rel="noopener" style="height:48px"><span class="ms">send</span>ادخل إلى بوت الشارع</a>
  </div>
 </aside>`);
@@ -146,9 +146,9 @@ function shell(){
  <div class="f-contact">
   <a href="https://www.google.com/maps/search/?api=1&query=%D8%A8%D9%84%D9%88%D8%A7%D8%B1%20%D8%A7%D9%85%DB%8C%D9%86%20%DA%A9%D9%88%DA%86%D9%87%20%DB%B1%DB%B0%20%D9%82%D9%85" target="_blank" rel="noopener"><span class="ms">location_on</span>قم، بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦</a>
   <a href="tel:+989112197022"><span class="ms">call</span><span dir="ltr">0911 219 7022</span></a>
-  <a href="${BOT}" target="_blank" rel="noopener"><span class="ms">send</span><span dir="ltr">@Sharea_qombot</span></a>
+  <a href="${BOT}" target="_blank" rel="noopener"><span class="ms">send</span><span dir="ltr">@sharea_qombot</span></a>
  </div>
- <div class="f-bottom"><div class="badges"><span>نماد<br>إلكتروني</span><span>زرين‌پال</span></div><div class="copy"><span>© الشارع ٢٠٢٧</span><span>نسخة تجريبية للتصميم</span></div></div>
+ <div class="f-bottom"><div class="badges" title="تُضاف الشارات الرسمية بعد التفعيل"><span class="ph-badge"><span class="ms">verified_user</span>نماد إلكتروني</span><span class="ph-badge"><span class="ms">credit_card</span>زرين‌پال</span></div><div class="copy"><span>© الشارع ${new Date().getFullYear().toLocaleString('ar-EG',{useGrouping:false})}</span><span>نسخة تجريبية للتصميم</span></div></div>
 </div></footer>
 <a class="chat" href="support.html" aria-label="الدعم المباشر"><span class="ms fill">chat</span><span class="dot"></span></a>
 <div class="chat-pop" id="chatPop">مرحباً بك في الشارع 🌹 كيف نقدر نساعدك؟</div>
@@ -160,12 +160,12 @@ function shell(){
 }
 
 /* ---- behaviours ---- */
-function toast(t){const e=document.getElementById('toast');e.innerHTML=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
+function toast(t,html){const e=document.getElementById('toast');if(html)e.innerHTML=t;else e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
 function setTheme(t){document.documentElement.classList.toggle('dark',t==='dark');localStorage.setItem('sharea-theme',t);syncTheme()}
 function toggleTheme(){setTheme(document.documentElement.classList.contains('dark')?'light':'dark')}
 function syncTheme(){const d=document.documentElement.classList.contains('dark'),ic=document.getElementById('themeIc');if(ic)ic.textContent=d?'light_mode':'dark_mode';document.getElementById('sgDark')?.classList.toggle('on',d);document.getElementById('sgLight')?.classList.toggle('on',!d)}
 function flyToCart(img){
- const target=document.querySelector('.navpill a[data-i="3"]')||document.querySelector('.tb-end a[href="cart.html"]');
+ const cand=[document.querySelector('.navpill a[data-i="3"]'),document.querySelector('.tb-end a[href="cart.html"]')],target=cand.find(el=>el&&el.offsetParent!==null&&getComputedStyle(el).display!=='none');
  if(!img||!target||getComputedStyle(target).display==='none'){Cart.badge(true);return}
  const r=img.getBoundingClientRect(),t=target.getBoundingClientRect(),f=img.cloneNode();
  f.className='fly';f.style.left=r.left+r.width/2-28+'px';f.style.top=r.top+r.height/2-28+'px';document.body.appendChild(f);

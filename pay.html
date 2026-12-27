@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="الدفع | الشارع">
+<meta property="og:description" content="الدفع الآمن.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/pay.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -26,7 +32,7 @@
    <div class="r"><span>التوصيل إلى</span><span>فندق قرب الحرم · غرفة ٣١٢</span></div>
    <div class="r"><span>الوقت</span><span>اليوم · مساءً</span></div>
    <div class="r t"><span>المبلغ</span><span id="amt"></span></div>
-   <button class="btn btn-gold" onclick="document.getElementById('gw').hidden=false"><span class="ms">lock</span>الانتقال إلى بوابة الدفع</button>
+   <button type="button" class="btn btn-gold" onclick="document.getElementById('gw').hidden=false"><span class="ms">lock</span>الانتقال إلى بوابة الدفع</button>
    <a class="link-more" href="checkout.html" style="justify-self:center">تعديل البيانات</a>
   </div>
  </div>
@@ -39,10 +45,10 @@
  <label class="field"><span>شماره کارت</span><input dir="ltr" value="6037 •••• •••• 1234" readonly></label>
  <div class="row2"><label class="field"><span>CVV2</span><input dir="ltr" value="•••" readonly></label><label class="field"><span>رمز دوم</span><input dir="ltr" value="••••••" readonly></label></div>
  <a class="btn btn-gold" href="success.html"><span class="ms">verified_user</span>پرداخت</a>
- <button class="link-more" style="justify-self:center" onclick="document.getElementById('gw').hidden=true">انصراف</button>
+ <button type="button" class="link-more" style="justify-self:center" onclick="document.getElementById('gw').hidden=true">انصراف</button>
 </div></div>
 </main>
-<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt=""><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
+<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
 function seed(){if(!Cart.count())Cart.set([{k:'saffron-sargol|',id:'saffron-sargol',q:1},{k:'sohan-pistachio|',id:'sohan-pistachio',q:1}])}
 window.PAGE=()=>{seed();mini();document.getElementById('amt').textContent=ar(Cart.total())+' تومان';document.getElementById('amt2').textContent=Cart.total().toLocaleString('fa-IR')+' تومان'};</script>
 </body>

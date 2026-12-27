@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="تفاصيل الطلب | الشارع">
+<meta property="og:description" content="تتبع طلبك في الشارع.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/order.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -34,6 +40,6 @@
  </div>
 </section>
 </main>
-<script>window.PAGE=()=>{document.getElementById('oid').textContent='#'+(new URLSearchParams(location.search).get('id')||'SH-10482');document.getElementById('oitems').innerHTML=[['saffron-sargol',1],['sohan-pistachio',1]].map(([id,q])=>{const p=byId(id);return `<div class="citem mini"><img src="${p.img}.webp" alt=""><div><h3>${p.n}</h3><small class="muted">× ${ar(q)}</small></div><span class="price">${ar(p.p*q)}<small>تومان</small></span></div>`}).join('')};</script>
+<script>window.PAGE=()=>{document.getElementById('oid').textContent='#'+(new URLSearchParams(location.search).get('id')||'SH-10482');document.getElementById('oitems').innerHTML=[['saffron-sargol',1],['sohan-pistachio',1]].map(([id,q])=>{const p=byId(id);return `<div class="citem mini"><img src="${p.img}.webp" alt="" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">× ${ar(q)}</small></div><span class="price">${ar(p.p*q)}<small>تومان</small></span></div>`}).join('')};</script>
 </body>
 </html>

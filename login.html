@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="تسجيل الدخول | الشارع">
+<meta property="og:description" content="تسجيل الدخول إلى حسابك في الشارع.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/login.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -18,24 +24,24 @@
  <div class="sum auth" id="s1">
   <div class="auth-ic"><span class="ms">smartphone</span></div>
   <label class="field"><span>رقم الجوال</span>
-   <div class="phone-in"><input id="ph" inputmode="tel" dir="ltr" maxlength="11" placeholder="09xx xxx xxxx"></div></label>
+   <div class="phone-in"><input id="ph" inputmode="tel" dir="ltr" maxlength="11" placeholder="09123456789"></div></label>
   <small class="muted">رقم جوال إيراني (يبدأ بـ 09)</small>
-  <button class="btn btn-gold" onclick="goOtp()"><span class="ms">sms</span>إرسال رمز التحقق</button>
+  <button type="button" class="btn btn-gold" onclick="goOtp()"><span class="ms">sms</span>إرسال رمز التحقق</button>
   <small class="muted">بالمتابعة أنت توافق على شروط الاستخدام وسياسة الخصوصية.</small>
  </div>
  <div class="sum auth" id="s2" hidden>
   <div class="auth-ic"><span class="ms">password</span></div>
   <b style="font-family:var(--ff-ar)">أدخل الرمز المرسل إلى <span dir="ltr" id="phShow"></span></b>
   <div class="otp" dir="ltr"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"><input maxlength="1" inputmode="numeric"></div>
-  <button class="btn btn-gold" onclick="doLogin()"><span class="ms">login</span>تأكيد ودخول</button>
-  <small class="muted" id="timer">إعادة الإرسال بعد ٥٩ ثانية</small>
-  <button class="link-more" style="justify-self:center" onclick="document.getElementById('s2').hidden=true;document.getElementById('s1').hidden=false">تغيير الرقم</button>
+  <button type="button" class="btn btn-gold" onclick="doLogin()"><span class="ms">login</span>تأكيد ودخول</button>
+  <small class="muted" id="timer">إعادة الإرسال بعد ٥٩ ثانية</small><button type="button" class="link-more" id="resend" style="justify-self:center" hidden onclick="goOtp()">إعادة إرسال الرمز</button>
+  <button type="button" class="link-more" style="justify-self:center" onclick="document.getElementById('s2').hidden=true;document.getElementById('s1').hidden=false">تغيير الرقم</button>
  </div>
  <p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p>
 </section>
 </main>
-<script>function goOtp(){const v=document.getElementById('ph').value||'0912 345 6789';document.getElementById('phShow').textContent=v;document.getElementById('s1').hidden=true;document.getElementById('s2').hidden=false;const o=document.querySelectorAll('.otp input');o[0].focus();let t=59;clearInterval(window._t);window._t=setInterval(()=>{t--;document.getElementById('timer').textContent=t>0?'إعادة الإرسال بعد '+ar(t)+' ثانية':'إعادة إرسال الرمز';if(t<=0)clearInterval(window._t)},1000)}
+<script>function goOtp(){const v=document.getElementById('ph').value||'0912 345 6789';document.getElementById('phShow').textContent=v;document.getElementById('s1').hidden=true;document.getElementById('s2').hidden=false;const o=document.querySelectorAll('.otp input');o[0].focus();let t=59;document.getElementById('timer').hidden=false;document.getElementById('resend').hidden=true;clearInterval(window._t);window._t=setInterval(()=>{t--;const tm=document.getElementById('timer'),rs=document.getElementById('resend');tm.hidden=t<=0;rs.hidden=t>0;tm.textContent='إعادة الإرسال بعد '+ar(t)+' ثانية';if(t<=0)clearInterval(window._t)},1000)}
 function doLogin(){localStorage.setItem('sharea-user',JSON.stringify({name:'أبو علي',phone:document.getElementById('phShow').textContent||'0912 345 6789'}));location.href='account.html'}
-window.PAGE=()=>{const o=[...document.querySelectorAll('.otp input')];o.forEach((x,i)=>x.addEventListener('input',()=>{if(x.value&&o[i+1])o[i+1].focus();if(o.every(y=>y.value))setTimeout(doLogin,300)}))};</script>
+window.PAGE=()=>{const o=[...document.querySelectorAll('.otp input')];o.forEach((x,i)=>{x.addEventListener('input',()=>{x.value=x.value.replace(/\D/g,'').slice(-1);if(x.value&&o[i+1])o[i+1].focus();if(o.every(y=>y.value))setTimeout(doLogin,300)});x.addEventListener('keydown',e=>{if(e.key==='Backspace'&&!x.value&&o[i-1]){o[i-1].focus();o[i-1].value='';e.preventDefault()}});x.addEventListener('paste',e=>{const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,o.length);if(!d)return;e.preventDefault();d.split('').forEach((c,k)=>o[k].value=c);(o[d.length]||o[o.length-1]).focus();if(d.length===o.length)setTimeout(doLogin,300)})})};</script>
 </body>
 </html>

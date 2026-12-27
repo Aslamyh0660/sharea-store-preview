@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="الشارع | هدايا قم الأصيلة">
+<meta property="og:description" content="متجر الشارع: هدايا تذكارية فاخرة من قم، زعفران وسوهان وتمور وماء ورد، توصيل إلى فندقك.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/index.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -34,9 +40,9 @@
   <div class="wrap">
     <div class="sec-head rv"><h2>كل ما في الشارع<span class="fa">اختر وجهتك</span></h2></div>
     <div class="quick">
-      <a class="q big rv" href="shop.html"><img src="p_sohan.webp" alt=""><span class="ms">storefront</span><b>المتجر</b><small>كل الهدايا التذكارية في مكان واحد</small></a>
-      <a class="q rv" href="shop.html?c=gift"><img src="p_giftbox.webp" alt=""><span class="ms">featured_seasonal_and_gifts</span><b>علب الهدايا</b><small>جاهزة ومغلّفة</small></a>
-      <a class="q rv" href="shop.html?c=saffron"><img src="p_saffron.webp" alt=""><span class="ms">local_florist</span><b>الزعفران</b><small>أصلي من خراسان</small></a>
+      <a class="q big rv" href="shop.html"><img src="p_sohan.webp" alt="" width="800" height="800"><span class="ms">storefront</span><b>المتجر</b><small>كل الهدايا التذكارية في مكان واحد</small></a>
+      <a class="q rv" href="shop.html?c=gift"><img src="p_giftbox.webp" alt="" width="800" height="800"><span class="ms">featured_seasonal_and_gifts</span><b>علب الهدايا</b><small>جاهزة ومغلّفة</small></a>
+      <a class="q rv" href="shop.html?c=saffron"><img src="p_saffron.webp" alt="" width="800" height="800"><span class="ms">local_florist</span><b>الزعفران</b><small>أصلي من خراسان</small></a>
       <a class="q plain rv" href="services.html"><span class="ms">room_service</span><b>خدمات الزوار</b><small>فندق، تاكسي، دليل قم</small></a>
       <a class="q plain rv" href="support.html"><span class="ms">support_agent</span><b>الدعم المباشر</b><small>نجيبك بالعربية</small></a>
     </div>
@@ -67,7 +73,7 @@
         <p>اختر الزعفران والتمور والسوهان، ونغلّفها لك ونوصلها إلى فندقك.</p>
         <a class="btn btn-gold" href="product.html?id=sharea-box" style="align-self:flex-start"><span class="ms">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
       </div>
-      <div class="img"><img src="p_giftbox.webp" alt="علبة هدايا الشارع" loading="lazy"></div>
+      <div class="img"><img src="p_giftbox.webp" alt="علبة هدايا الشارع" loading="lazy" width="800" height="800"></div>
     </div>
   </div>
 </section>
@@ -102,7 +108,7 @@
 
 </main>
 <script>window.PAGE=()=>{
- document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="cat" href="shop.html?c=${c.id}"><span class="shape"><img src="${c.img}.webp" alt="${c.n}" loading="lazy"></span><b>${c.n}</b></a>`).join('');
+ document.getElementById('cats').innerHTML=CATS.map(c=>`<a class="cat" href="shop.html?c=${c.id}"><span class="shape"><img src="${c.img}.webp" alt="${c.n}" loading="lazy" width="800" height="800"></span><b>${c.n}</b></a>`).join('');
  document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(card).join('');
 };</script>
 </body>

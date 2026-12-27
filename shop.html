@@ -8,6 +8,12 @@
 <meta name="theme-color" content="#091423">
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:title" content="المتجر | الشارع">
+<meta property="og:description" content="كل الهدايا التذكارية من متجر الشارع في قم.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/shop.html">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <script src="app.js"></script>
 </head>
@@ -28,9 +34,9 @@
 <script>window.PAGE=()=>{
  const u=new URLSearchParams(location.search);let cat=u.get('c')||'all';
  const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
- chips.innerHTML=[{id:'all',n:'الكل'}].concat(CATS).map(c=>`<button class="chip" data-c="${c.id}">${c.n}</button>`).join('');
+ chips.innerHTML=[{id:'all',n:'الكل'}].concat(CATS).map(c=>`<button type="button" class="chip" data-c="${c.id}">${c.n}</button>`).join('');
  function draw(){chips.querySelectorAll('.chip').forEach(b=>b.classList.toggle('on',b.dataset.c===cat));
-  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!q.value||p.n.includes(q.value.trim())));
+  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!q.value||[p.n,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ').toLowerCase().includes(q.value.trim().toLowerCase())));
   if(sort.value==='low')L.sort((a,b)=>a.p-b.p);if(sort.value==='high')L.sort((a,b)=>b.p-a.p);if(sort.value==='best')L.sort((a,b)=>(b.best||0)-(a.best||0));
   grid.innerHTML=L.map(card).join('');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=ar(L.length)+' منتج';observeReveal(grid)}
  chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;history.replaceState(null,'',cat==='all'?'shop.html':'shop.html?c='+cat);draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
