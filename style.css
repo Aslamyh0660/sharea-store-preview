@@ -559,3 +559,13 @@ html:not(.dark) .chat-pop{background:#fff}
 /* top bar: icon group always in the last column (it slipped into the middle column on phones) */
 .tb-start{grid-column:1}
 .tb-end{grid-column:3}
+/* "why us" infinite ribbon (same idea as the reference landing page) */
+.ribbon{overflow:hidden;padding:4px 0;-webkit-mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(to right,transparent,#000 7%,#000 93%,transparent)}
+.ribbon-track{display:flex;width:max-content;animation:ribbon-scroll 38s linear infinite}
+.rb-set{display:flex;gap:10px;padding-inline-end:10px}
+.rb-chip{display:inline-flex;align-items:center;gap:8px;height:52px;padding-inline:20px 22px;border-radius:999px;border:1px solid var(--outline-v);background:var(--s-low);white-space:nowrap;font-family:var(--ff-ar);font-weight:600;font-size:15px;color:var(--on-s)}
+.rb-chip .ms{font-size:24px;color:var(--gold)}
+.dark .rb-chip .ms{color:var(--gold-hi)}
+@keyframes ribbon-scroll{from{transform:translateX(0)}to{transform:translateX(50%)}}
+@media (hover:hover){.ribbon:hover .ribbon-track{animation-play-state:paused}}
+@media (prefers-reduced-motion:reduce){.ribbon-track{animation:none}.ribbon{overflow-x:auto}}
