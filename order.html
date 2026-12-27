@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>تفاصيل الطلب | الشارع</title>
+<meta name="description" content="تتبع طلبك في الشارع.">
+<meta name="theme-color" content="#091423">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
+<script src="app.js"></script>
+</head>
+<body data-page="account">
+<main>
+<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" style="font-size:18px">chevron_left</span><span>حسابي</span></div><h1>تفاصيل الطلب</h1></section>
+<section class="wrap two" style="padding-bottom:40px">
+ <div>
+  <div class="sum" style="gap:6px"><div class="r"><span>رقم الطلب</span><b dir="ltr" id="oid"></b></div><div class="r"><span>التاريخ</span><span>٢٧ ديسمبر ٢٠٢٦</span></div><div class="r"><span>الدفع</span><span>زرين‌پال · مدفوع</span></div></div>
+  <div class="sec-head" style="margin:22px 0 10px"><h2 style="font-size:20px">حالة الطلب</h2></div>
+  <ol class="track">
+   <li class="done"><span class="ms">receipt_long</span><div><b>تم استلام الطلب</b><small>١٠:٢٠ ص</small></div></li>
+   <li class="done"><span class="ms">inventory_2</span><div><b>قيد التجهيز والتغليف</b><small>١١:٠٥ ص</small></div></li>
+   <li class="cur"><span class="ms">local_shipping</span><div><b>في الطريق إلى فندقك</b><small>المندوب سيتصل بك قبل الوصول</small></div></li>
+   <li><span class="ms">task_alt</span><div><b>تم التسليم</b><small>متوقع اليوم قبل ٦ م</small></div></li>
+  </ol>
+ </div>
+ <div>
+  <div class="sec-head" style="margin:22px 0 10px"><h2 style="font-size:20px">المنتجات</h2></div>
+  <div id="oitems"></div>
+  <div class="sum" style="margin-top:10px"><div class="r"><span>التوصيل إلى</span><span>فندق قرب الحرم · غرفة ٣١٢</span></div><div class="r t"><span>الإجمالي</span><span>٢٬١٠٠٬٠٠٠ تومان</span></div>
+  <a class="btn btn-line" href="support.html"><span class="ms">support_agent</span>مساعدة بخصوص الطلب</a></div>
+  <p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p>
+ </div>
+</section>
+</main>
+<script>window.PAGE=()=>{document.getElementById('oid').textContent='#'+(new URLSearchParams(location.search).get('id')||'SH-10482');document.getElementById('oitems').innerHTML=[['saffron-sargol',1],['sohan-pistachio',1]].map(([id,q])=>{const p=byId(id);return `<div class="citem mini"><img src="${p.img}.webp" alt=""><div><h3>${p.n}</h3><small class="muted">× ${ar(q)}</small></div><span class="price">${ar(p.p*q)}<small>تومان</small></span></div>`}).join('')};</script>
+</body>
+</html>

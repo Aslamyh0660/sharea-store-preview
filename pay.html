@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ar" dir="rtl" class="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الدفع | الشارع</title>
+<meta name="description" content="الدفع الآمن.">
+<meta name="theme-color" content="#091423">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
+<script src="app.js"></script>
+</head>
+<body data-page="cart">
+<main>
+<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" style="font-size:18px">chevron_left</span><span>السلة</span></div><h1>الدفع</h1></section>
+<section class="wrap two" style="padding-bottom:40px">
+ <div>
+  <div class="flow-steps"><div class="on"><span>✓</span><b>البيانات</b></div><div class="on cur"><span>٢</span><b>الدفع</b></div><div class=""><span>٣</span><b>التأكيد</b></div></div>
+  <div class="opt-label">طريقة الدفع</div>
+  <div class="delivery">
+   <label><input type="radio" name="pm" checked><span class="ms">credit_card</span><span>بطاقة بنكية إيرانية (شتاب) عبر زرين‌پال</span></label>
+   <label><input type="radio" name="pm"><span class="ms">support_agent</span><span>الدفع بمساعدة الدعم (للبطاقات غير الإيرانية)</span></label>
+  </div>
+  <div class="sum" style="margin-top:14px">
+   <div class="r"><span>التوصيل إلى</span><span>فندق قرب الحرم · غرفة ٣١٢</span></div>
+   <div class="r"><span>الوقت</span><span>اليوم · مساءً</span></div>
+   <div class="r t"><span>المبلغ</span><span id="amt"></span></div>
+   <button class="btn btn-gold" onclick="document.getElementById('gw').hidden=false"><span class="ms">lock</span>الانتقال إلى بوابة الدفع</button>
+   <a class="link-more" href="checkout.html" style="justify-self:center">تعديل البيانات</a>
+  </div>
+ </div>
+ <div><div class="sec-head" style="margin:22px 0 10px"><h2 style="font-size:20px">ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms">visibility</span>صفحة معاينة للتصميم فقط · لا يتم أي دفع أو تسجيل حقيقي</p></div>
+</section>
+<div class="gw" id="gw" hidden><div class="gw-card" lang="fa">
+ <div class="gw-top"><b>درگاه پرداخت زرین‌پال</b><span>پیش‌نمایش</span></div>
+ <div class="gw-row"><span>پذیرنده</span><b>فروشگاه الشارع</b></div>
+ <div class="gw-row"><span>مبلغ</span><b id="amt2"></b></div>
+ <label class="field"><span>شماره کارت</span><input dir="ltr" value="6037 •••• •••• 1234" readonly></label>
+ <div class="row2"><label class="field"><span>CVV2</span><input dir="ltr" value="•••" readonly></label><label class="field"><span>رمز دوم</span><input dir="ltr" value="••••••" readonly></label></div>
+ <a class="btn btn-gold" href="success.html"><span class="ms">verified_user</span>پرداخت</a>
+ <button class="link-more" style="justify-self:center" onclick="document.getElementById('gw').hidden=true">انصراف</button>
+</div></div>
+</main>
+<script>function mini(){const c=Cart.get();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt=""><div><h3>${p.n}</h3><small class="muted">× ${ar(x.q)}</small></div><span class="price">${ar(p.p*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>التوصيل</span><span>مجاني</span></div><div class="r t"><span>الإجمالي</span><span>${ar(Cart.total())} تومان</span></div></div>`}
+function seed(){if(!Cart.count())Cart.set([{k:'saffron-sargol|',id:'saffron-sargol',q:1},{k:'sohan-pistachio|',id:'sohan-pistachio',q:1}])}
+window.PAGE=()=>{seed();mini();document.getElementById('amt').textContent=ar(Cart.total())+' تومان';document.getElementById('amt2').textContent=Cart.total().toLocaleString('fa-IR')+' تومان'};</script>
+</body>
+</html>
