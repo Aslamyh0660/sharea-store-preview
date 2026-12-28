@@ -53,7 +53,7 @@ window.PAGE=()=>{
    <div class="pr" id="pr"></div>
    <p class="lead">${p.short}</p>
    ${O.map((o,i)=>`<div><div class="opt-label" id="optL${i}">${o.name}</div><div class="chips opt-row" style="margin:0;padding:0" role="group" aria-labelledby="optL${i}">${o.values.map(v=>`<button type="button" class="chip" data-o="${i}" data-v="${v}">${v}</button>`).join('')}</div></div>`).join('')}
-   <div><div class="opt-label">الكمية</div><div class="stepper"><button type="button" id="minus" aria-label="إنقاص" disabled><span class="ms" aria-hidden="true">remove</span></button><span id="qty" aria-live="polite">١</span><button type="button" id="plus" aria-label="زيادة"><span class="ms" aria-hidden="true">add</span></button></div></div>
+   <div><div class="opt-label">الكمية</div><div class="stepper"><button type="button" id="minus" aria-label="إنقاص" disabled><span class="ms" aria-hidden="true">remove</span></button><span id="qty" aria-live="polite">١</span><button type="button" id="plus" aria-label="زيادة"><span class="ms" aria-hidden="true">add</span></button></div><small class="muted stock-left" id="stockNote" hidden></small></div>
    <p class="ship-note"><span class="ms" aria-hidden="true">local_shipping</span>الشحن داخل إيران فقط.</p>
    <div class="acc">
     <details open><summary>الوصف<span class="ms" aria-hidden="true">expand_more</span></summary><p>${p.desc}</p></details>
@@ -62,21 +62,24 @@ window.PAGE=()=>{
    </div>
   </div>`;
  /* generic option logic (any number of attribute rows, driven only by p.options / p.variations) */
+ const allOut=isAllOut(p);
  const avail=(name,val)=>V.some(v=>v.stock>0&&O.every(o=>v.attrs[o.name]===(o.name===name?val:sel[o.name])));
  const fixSel=()=>{O.forEach(o=>{if(!avail(o.name,sel[o.name])){const alt=o.values.find(v=>avail(o.name,v));if(alt)sel[o.name]=alt}})};
  const prEl=document.getElementById('pr');
  const drawOpts=pp=>{document.querySelectorAll('#pd .chip[data-o]').forEach(b=>{const o=O[+b.dataset.o],val=b.dataset.v,on=sel[o.name]===val,out=!avail(o.name,val);
-   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.toggle('out',out&&!on);b.disabled=out&&!on;if(out&&!on){b.setAttribute('aria-disabled','true');b.title='غير متوفر'}else{b.removeAttribute('aria-disabled');b.removeAttribute('title')}});
-  cur=matchVar(p,sel)||cur;const ok=inStock(matchVar(p,sel));
+   b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);b.classList.toggle('out',out&&!on);b.disabled=allOut||(out&&!on);if(out&&!on){b.setAttribute('aria-disabled','true');b.title='غير متوفر'}else{b.removeAttribute('aria-disabled');b.removeAttribute('title')}});
+  const mv=matchVar(p,sel);cur=mv||cur;const ok=inStock(mv);
   prEl.innerHTML=ok?ar(cur.p)+' <small>تومان</small>':'<span class="na">غير متوفر حالياً</span>';prEl.classList.toggle('is-out',!ok);if(pp&&ok)popEl(prEl);
-  const sk=document.getElementById('skuCell');if(sk)sk.textContent=cur.sku};
+  const sk=document.getElementById('skuCell');if(sk)sk.textContent=mv?mv.sku:'—'};
  document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('.chip[data-o]');if(!b||b.disabled)return;const o=O[+b.dataset.o];if(sel[o.name]===b.dataset.v)return;sel[o.name]=b.dataset.v;fixSel();drawOpts(1);drawBar()});
  fixSel();drawOpts();
  const qe=document.getElementById('qty'),bb=document.getElementById('buybar');
- const drawBar=(pp)=>{qe.textContent=ar(qty);if(pp)popEl(qe);document.getElementById('minus').disabled=qty<=1;document.getElementById('plus').disabled=qty>=99;const ok=inStock(matchVar(p,sel));bb.innerHTML=ok?`<span class="p">${ar(cur.p*qty)} <small>تومان</small></span><button type="button" class="btn btn-gold" id="addBtn"><span class="ms" aria-hidden="true">add_shopping_cart</span>أضف إلى السلة</button>`
+ const drawBar=(pp)=>{const mv=matchVar(p,sel),ok=inStock(mv),mx=ok?maxQty(mv):0;if(ok&&qty>mx)qty=Math.max(1,mx);if(!ok)qty=1;
+  qe.textContent=ar(qty);if(pp)popEl(qe);document.getElementById('minus').disabled=allOut||!ok||qty<=1;document.getElementById('plus').disabled=allOut||!ok||qty>=mx;
+  const sn=document.getElementById('stockNote');if(ok&&mv.stock>0&&mv.stock<=5){sn.textContent='متبقٍ '+ar(mv.stock)+' فقط';sn.hidden=false}else sn.hidden=true;bb.innerHTML=ok?`<span class="p">${ar(cur.p*qty)} <small>تومان</small></span><button type="button" class="btn btn-gold" id="addBtn"><span class="ms" aria-hidden="true">add_shopping_cart</span>أضف إلى السلة</button>`
    :`<span class="p na">غير متوفر حالياً</span><button type="button" class="btn btn-gold" id="addBtn" disabled aria-disabled="true"><span class="ms" aria-hidden="true">block</span>غير متوفر</button>`;
   document.getElementById('addBtn').onclick=()=>{if(!Cart.add(p.id,qty,{...sel}))return;const ab=document.getElementById('addBtn');ab.classList.add('done');ab.querySelectorAll(':scope>.ms').forEach(n=>n.outerHTML='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>');setTimeout(()=>{if(ab.isConnected)drawBar()},1400);flyToCart(document.querySelector('.gal img'));toast('<span class="ms" aria-hidden="true">check_circle</span> أضيف إلى السلة · <a href="cart.html">عرض السلة</a>',true)}};
- document.getElementById('minus').onclick=()=>{if(qty>1){qty--;drawBar(1)}};document.getElementById('plus').onclick=()=>{if(qty<99){qty++;drawBar(1)}};drawBar();
+ document.getElementById('minus').onclick=()=>{if(qty>1){qty--;drawBar(1)}};document.getElementById('plus').onclick=()=>{const mv=matchVar(p,sel);if(inStock(mv)&&qty<maxQty(mv)){qty++;drawBar(1)}};drawBar();
  const mq=matchMedia('(min-width:900px)'),home=bb.parentNode,col=document.querySelector('#pd>div:last-child'),place=()=>{if(mq.matches)col.appendChild(bb);else home.appendChild(bb)};place();mq.addEventListener('change',place);
  document.getElementById('rel').innerHTML=PRODUCTS.filter(x=>x.id!==p.id&&(x.c===p.c||x.best)).slice(0,4).map(card).join('');
 };</script>

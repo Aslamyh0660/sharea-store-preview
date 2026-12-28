@@ -54,7 +54,7 @@
  function draw(){chips.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   const t=norm(q.value);
   let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!t||norm([p.n,p.m,p.short,p.sku,p.desc,(CATS.find(c=>c.id===p.c)||{}).n].join(' ')).includes(t)));
-  if(sort.value==='low')L.sort((a,b)=>a.p-b.p);if(sort.value==='high')L.sort((a,b)=>b.p-a.p);if(sort.value==='best')L.sort((a,b)=>(b.best||0)-(a.best||0));
+  if(sort.value==='low')L.sort((a,b)=>a.p-b.p);if(sort.value==='high')L.sort((a,b)=>b.p-a.p);if(sort.value==='best')L.sort((a,b)=>(b.sales||0)-(a.sales||0)||String(b.date).localeCompare(String(a.date)));
   grid.innerHTML=L.map(card).join('');grid.setAttribute('aria-busy','false');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=countLabel(L.length);observeReveal(grid);sync()}
  function sync(){const p=new URLSearchParams();if(cat!=='all')p.set('c',cat);if(q.value.trim())p.set('q',q.value.trim());if(sort.value!=='best')p.set('sort',sort.value);const s=p.toString();history.replaceState(null,'','shop.html'+(s?'?'+s:''))}
  chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};

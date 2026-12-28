@@ -137,6 +137,8 @@ const matchVar=(x,sel)=>x.variations.find(v=>x.options.every(o=>v.attrs[o.name]=
 const varOf=(x,s)=>{if(s&&typeof s==='object')return matchVar(x,s)||defVar(x);if(typeof s==='string'){const m=x.variations.find(v=>v.label===s);if(m)return m}return defVar(x)};
 const selLabel=(x,v)=>x.options.length?x.options.map(o=>o.name+': '+v.attrs[o.name]).join(' · '):x.m;
 const inStock=v=>!!v&&v.stock>0;
+/* the most a customer can hold of one variation: stock when known, never above 99 */
+const maxQty=v=>Math.max(0,Math.min(99,v&&typeof v.stock==='number'?v.stock:99));
 const SHIP_NOTE='الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.';
 const SHIP_FEE=90000; /* sample shipping fee for the preview */
 const ar=n=>Number(n).toLocaleString('ar-EG');
@@ -152,11 +154,25 @@ function countLabel(n){if(n===1)return 'منتج واحد';if(n===2)return 'من
 /* ---- cart (localStorage) ---- */
 const Cart={
  get(){let c;try{c=JSON.parse(localStorage.getItem('sharea-cart'))}catch(e){c=null}
-  if(!Array.isArray(c))return[];
-  return c.filter(x=>x&&byId(x.id)&&Number.isFinite(+x.q)&&+x.q>0).map(x=>{const p=byId(x.id),v=varOf(p,x.a||x.o);return{k:[x.id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),id:x.id,a:{...v.attrs},o:selLabel(p,v),q:Math.min(99,Math.max(1,Math.floor(+x.q)))}})},
+  if(!Array.isArray(c))return[];let dropped=0;
+  const out=c.filter(x=>x&&byId(x.id)&&Number.isFinite(+x.q)&&+x.q>0).map(x=>{const p=byId(x.id);let v;
+   /* a stored choice that no longer matches any variation is removed, never silently switched to the default */
+   if(!p.options.length)v=p.variations[0];
+   else if(x.a&&typeof x.a==='object'&&Object.keys(x.a).length)v=matchVar(p,x.a);
+   else if(typeof x.o==='string'&&x.o)v=p.variations.find(w=>w.label===x.o||selLabel(p,w)===x.o);
+   else v=defVar(p);
+   if(!v){dropped++;return null}
+   const mx=maxQty(v),q=Math.min(99,Math.max(1,Math.floor(+x.q)));
+   return{k:[x.id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),id:x.id,a:{...v.attrs},o:selLabel(p,v),q:mx>0?Math.min(mx,q):q,out:!inStock(v)}}).filter(Boolean);
+  if(dropped){try{localStorage.setItem('sharea-cart',JSON.stringify(out.map(({out:_,...r})=>r)))}catch(e){}setTimeout(()=>{if(typeof toast==='function'&&document.getElementById('toast'))toast('أُزيل من السلة منتج لم يعد خياره متوفراً')},0)}
+  return out},
  set(c){try{localStorage.setItem('sharea-cart',JSON.stringify(c))}catch(e){}Cart.badge()},
  /* key = id + every selected value in option order, so two combinations never merge */
- add(id,q=1,sel){const p=byId(id);if(!p)return false;const v=varOf(p,sel);if(!inStock(v))return false;const c=Cart.get(),k=[id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),f=c.find(x=>x.k===k);f?f.q=Math.min(99,f.q+q):c.push({k,id,a:{...v.attrs},o:selLabel(p,v),q:Math.min(99,q)});Cart.set(c);return true},
+ add(id,q=1,sel){const p=byId(id);if(!p)return false;const v=varOf(p,sel);if(!inStock(v))return false;const mx=maxQty(v);
+  const c=Cart.get().map(({out:_,...r})=>r),k=[id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),f=c.find(x=>x.k===k),have=f?f.q:0,want=have+q,put=Math.min(mx,want);
+  if(put<=have){toast('وصلت إلى الحد الأقصى المتوفر ('+ar(mx)+') في السلة');return false}
+  f?f.q=put:c.push({k,id,a:{...v.attrs},o:selLabel(p,v),q:put});Cart.set(c);
+  if(put<want)setTimeout(()=>toast('أُضيف الحد الأقصى المتوفر فقط ('+ar(mx)+')'),2300);return true},
  price(x){const p=byId(x.id);return p?varOf(p,x.a||x.o).p:0},
  count(){return Cart.get().reduce((a,b)=>a+b.q,0)},
  total(){return Cart.get().reduce((a,b)=>a+Cart.price(b)*b.q,0)},
