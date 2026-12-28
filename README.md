@@ -1,0 +1,22 @@
+# SHAREA / الشارع — static store preview
+
+Static front-end preview (HTML/CSS/JS) of the Al-Sharea souvenir shop. The WordPress/WooCommerce theme comes in a later phase.
+
+**Latest version (always the root):** https://aslamyh0660.github.io/sharea-store-preview/
+
+## Versions
+
+Every version is kept: a Git tag on its commit and a frozen copy under `versions/` that is never edited after it is created.
+
+| Version | Git tag | Commit | Live preview | What changed |
+|---|---|---|---|---|
+| v8 | `v8` | latest v8 commit | https://aslamyh0660.github.io/sharea-store-preview/versions/v8/ | Standard sections (IA): 4 header links, no FAQ link in header, no `.brand-intro` / `.tg` on home, 6 bot services, no "how it works" block, non-functional حسابي icon in header |
+| v7 | `v7` | `23a2f89` (files in `59c3aa3`) | https://aslamyh0660.github.io/sharea-store-preview/versions/v7/ | All audit fixes B-01 … B-37 |
+| v6 | `v6` | `b08d84d` | https://aslamyh0660.github.io/sharea-store-preview/versions/v6/ | Compact footer, organic chips, WooCommerce pages removed |
+
+دکمه‌ی «حسابي» در هدر پیش‌نمایش صرفاً نمایشی است و پس از اتصال ووکامرس به `/my-account/` وصل می‌شود.
+
+Archived copies are `noindex` and self-contained (own images, fonts, CSS and JS).
+
+## Rule
+New versions never just overwrite `main`: tag the previous state first, add `versions/vX/`, update this table.

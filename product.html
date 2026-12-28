@@ -54,6 +54,7 @@ window.PAGE=()=>{
    <p class="lead">${p.short}</p>
    <div><div class="opt-label" id="optL">${vLabel}</div><div class="chips" style="margin:0;padding:0" id="opts" role="group" aria-labelledby="optL">${V.map(v=>`<button type="button" class="chip ${v===cur?'on':''}" aria-pressed="${v===cur}" data-v="${v.label}">${v.label}</button>`).join('')}</div></div>
    <div><div class="opt-label">الكمية</div><div class="stepper"><button type="button" id="minus" aria-label="إنقاص" disabled><span class="ms" aria-hidden="true">remove</span></button><span id="qty" aria-live="polite">١</span><button type="button" id="plus" aria-label="زيادة"><span class="ms" aria-hidden="true">add</span></button></div></div>
+   <p class="ship-note"><span class="ms" aria-hidden="true">local_shipping</span>الشحن داخل إيران فقط.</p>
    <a class="btn btn-line" href="support.html?p=${p.id}" style="justify-self:start"><span class="ms" aria-hidden="true">forum</span>اسأل الدعم عن هذا المنتج</a>
    <div class="acc">
     <details open><summary>الوصف<span class="ms" aria-hidden="true">expand_more</span></summary><p>${p.desc}</p></details>

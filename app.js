@@ -145,7 +145,8 @@ function card(x){return `<article class="card rv">
 
 /* ---- shell ---- */
 const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة']];
-const DESK=[['home','index.html','الرئيسية'],['shop','shop.html','المتجر'],['services','services.html','الخدمات'],['support','support.html','الدعم'],['faq','support.html#faq','الأسئلة الشائعة']];
+/* desktop header: 4 first-level links only. the حسابي button in the header is a visual placeholder until WooCommerce /my-account/ */
+const DESK=[['home','index.html','الرئيسية'],['shop','shop.html','المتجر'],['services','services.html','الخدمات'],['support','support.html','الدعم']];
 const LEGAL=[['rules.html','القوانين والشروط'],['privacy.html','سياسة الخصوصية'],['shipping.html','سياسة الشحن'],['returns.html','الإلغاء والإرجاع'],['contact.html','اتصل بنا'],['guide.html','دليل الشراء']];
 const SVG_IG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const SVG_TG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6.1 1.9l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.8c.2-1-.8-1.8-1.9-1.4Zm-3.6 3.6-8.4 7.6-.4 3.3-1.3-4.1 10-6.8Z" fill="currentColor"/></svg>';
@@ -163,10 +164,12 @@ function shell(){
   <a href="index.html" aria-label="الشارع، الصفحة الرئيسية">${lockup()}</a>
  </div>
  <nav class="desk-links" aria-label="الروابط الرئيسية">
-  ${DESK.map(d=>{const faq=page==='support'&&location.hash==='#faq',on=(d[0]===page&&!faq)||(d[0]==='faq'&&faq);return `<a href="${d[1]}" class="${on?'active':''}" ${on?(d[0]==='faq'?'aria-current="location"':'aria-current="page"'):''}>${d[2]}</a>`}).join('')}
+  ${DESK.map(d=>`<a href="${d[1]}" class="${d[0]===page?'active':''}" ${d[0]===page?'aria-current="page"':''}>${d[2]}</a>`).join('')}
  </nav>
  <div class="tb-end">
   <button type="button" class="icon-btn" id="searchBtn" aria-label="بحث" aria-expanded="false" aria-controls="searchPanel"><span class="ms" aria-hidden="true">search</span></button>
+  <!-- WooCommerce slot: replace with /my-account/ link in WP theme conversion -->
+  <button type="button" class="icon-btn" id="accountBtn" aria-label="حسابي" title="حسابي" data-woo-slot="my-account"><span class="ms" aria-hidden="true">person</span></button>
   <a class="icon-btn desk-only" href="cart.html" aria-label="السلة"><span class="ms" aria-hidden="true">shopping_bag</span><span class="badge cartCount"></span></a>
  </div>
 </div></header>
@@ -249,10 +252,10 @@ document.addEventListener('DOMContentLoaded',()=>{
  popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'));
  (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let tm;
   /* never sit on a control: if a link/button/field is under the FAB when scrolling stops, keep it out of the way */
-  const covers=()=>{if(b.getAttribute('aria-expanded')==='true')return false;const r=b.getBoundingClientRect(),pts=[[r.left+4,r.top+4],[r.right-4,r.top+4],[r.left+4,r.bottom-4],[r.right-4,r.bottom-4],[r.left+r.width/2,r.top+r.height/2]];
-   return pts.some(([x,y])=>document.elementsFromPoint(x,y).some(el=>!f.contains(el)&&!el.closest('.navpill')&&el.matches('a,button,input,textarea,select,label.field')))};
+  const covers=()=>{if(b.getAttribute('aria-expanded')==='true')return false;const r0=b.getBoundingClientRect(),dy=new DOMMatrix(getComputedStyle(f).transform).m42||0,r={left:r0.left,right:r0.right,top:r0.top-dy,bottom:r0.bottom-dy},m=4;
+   return [...document.querySelectorAll('main a,main button,main input,main textarea,main select,footer a,footer button')].some(el=>{if(!el.offsetParent)return false;const q=el.getBoundingClientRect();return q.width&&q.left<r.right+m&&q.right>r.left-m&&q.top<r.bottom+m&&q.bottom>r.top-m})};
   const check=()=>f.classList.toggle('covering',covers());
-  addEventListener('scroll',()=>{if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');return}f.classList.remove('menu-open');f.classList.add('is-scrolling');clearTimeout(tm);tm=setTimeout(()=>{f.classList.remove('is-scrolling');check()},700)},{passive:true});
+  addEventListener('scroll',()=>{if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');return}f.classList.remove('menu-open');f.classList.add('is-scrolling');clearTimeout(tm);tm=setTimeout(()=>{check();f.classList.remove('is-scrolling')},700)},{passive:true});
   addEventListener('resize',check);setTimeout(check,400);})();
  // add-to-cart buttons on cards
  document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(!b)return;e.preventDefault();
