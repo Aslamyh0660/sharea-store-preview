@@ -5,7 +5,7 @@ function setLang(l,save){
  let k=document.getElementById('faCss');
  if(l==='fa'&&!k){k=document.createElement('link');k.id='faCss';k.rel='stylesheet';k.href='fonts/fonts-fa.css';document.head.appendChild(k)}
  if(k)k.disabled=l!=='fa';
- document.querySelectorAll('.seg.lang button').forEach(b=>{const on=(b.getAttribute('lang')||'ar')===l;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
+ document.querySelectorAll('#langMenu [data-l]').forEach(b=>{const on=b.dataset.l===l;b.classList.toggle('on',on);b.setAttribute('aria-checked',on)});
  if(save)try{localStorage.setItem('sharea-lang',l)}catch(e){}
 }
 try{if(localStorage.getItem('sharea-lang')==='fa')setLang('fa')}catch(e){}
@@ -172,23 +172,20 @@ function shell(){
   ${DESK.map(d=>`<a href="${d[1]}" class="${d[0]===page?'active':''}" ${d[0]===page?'aria-current="page"':''}>${d[2]}</a>`).join('')}
  </nav>
  <div class="tb-end">
-  <button type="button" class="icon-btn" id="searchBtn" aria-label="بحث" aria-expanded="false" aria-controls="searchPanel"><span class="ms" aria-hidden="true">search</span></button>
+  <a class="icon-btn" id="searchBtn" href="shop.html?focus=1" aria-label="بحث"><span class="ms" aria-hidden="true">search</span></a>
+  <div class="lang-dd">
+   <button type="button" class="icon-btn" id="langBtn" aria-label="اللغة" aria-haspopup="menu" aria-expanded="false" aria-controls="langMenu"><span class="ms" aria-hidden="true">language</span></button>
+   <div class="lang-menu" id="langMenu" role="menu" aria-label="اللغة" hidden>
+    <button type="button" role="menuitemradio" aria-checked="true" lang="ar" data-l="ar"><span>العربية</span><span class="ms ck" aria-hidden="true">check</span></button>
+    <button type="button" role="menuitemradio" aria-checked="false" lang="fa" data-l="fa"><span>فارسی</span><span class="ms ck" aria-hidden="true">check</span></button>
+   </div>
+  </div>
   <!-- WooCommerce slot: replace with /my-account/ link in WP theme conversion -->
   <button type="button" class="icon-btn" id="accountBtn" aria-label="حسابي" title="حسابي" data-woo-slot="my-account"><span class="ms" aria-hidden="true">person</span></button>
   <a class="icon-btn desk-only" href="cart.html" aria-label="السلة"><span class="ms" aria-hidden="true">shopping_bag</span><span class="badge cartCount"></span></a>
  </div>
 </div></header>
-<div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="بحث" hidden>
- <div class="sp-sheet">
-  <form class="sp-row" action="shop.html" role="search"><span class="ms" aria-hidden="true">search</span><input name="q" id="spInput" type="search" placeholder="ابحث عن منتج…" autocomplete="off" aria-label="ابحث في المتجر" aria-controls="spRes"><button type="button" class="icon-btn" id="spClose" aria-label="إغلاق البحث"><span class="ms" aria-hidden="true">close</span></button></form>
-  <div class="sp-body">
-   <div class="sp-label">الأقسام</div>
-   <div class="sp-chips">${CATS.map(c=>`<a class="chip sp-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a>`).join('')}</div>
-   <div class="sp-label" id="spResL">الأكثر مبيعاً</div>
-   <ul class="sp-res" id="spRes" aria-live="polite"></ul>
-  </div>
- </div>
-</div>`);
+`);
  document.body.insertAdjacentHTML('beforeend',`
 <footer><div class="wrap">
  <div class="f-top">${lockup()}<span class="slog">كل احتياجاتك في مكان واحد</span></div>
@@ -205,7 +202,6 @@ function shell(){
  </div>
  <div class="f-bottom">
   <div class="badges"><span class="ph-box" role="img" aria-label="مكان محجوز لشعار نماد الثقة الإلكتروني"></span><span class="ph-box" role="img" aria-label="مكان محجوز لشعار بوابة الدفع"></span></div>
-  <div class="seg lang" role="group" aria-label="اللغة"><button type="button" class="on" aria-pressed="true" lang="ar">العربية</button><button type="button" aria-pressed="false" lang="fa">فارسی</button></div>
   <span class="copy">© الشارع ٢٠٢٦</span>
  </div>
 </div></footer>
@@ -228,12 +224,12 @@ function shell(){
 /* ---- popups: scroll lock, Escape, outside click, focus return ---- */
 function lockScroll(on){const b=document.body;
  if(on){if(b.classList.contains('locked'))return;b.dataset.sy=scrollY;b.classList.add('locked');b.style.top=-scrollY+'px'}
- else{if(!b.classList.contains('locked'))return;const y=+b.dataset.sy||0;b.classList.remove('locked');b.style.top='';scrollTo(0,y)}}
-function popup(panel,btn,onOpen,trap){
+ else{if(!b.classList.contains('locked'))return;const y=+b.dataset.sy||0;b.classList.remove('locked');b.style.top='';scrollTo({top:y,behavior:'instant'})}}
+function popup(panel,btn,onOpen,trap,noLock){
  let last=null,tm=0;
  const setInert=v=>{if(!trap)return;[...document.body.children].forEach(el=>{if(el!==panel&&el.tagName!=='SCRIPT'){if(v)el.setAttribute('inert','');else el.removeAttribute('inert')}})};
- const open=()=>{clearTimeout(tm);last=document.activeElement;panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('open'));btn.setAttribute('aria-expanded','true');lockScroll(true);setInert(true);onOpen&&onOpen()};
- const close=()=>{if(panel.hidden)return;panel.classList.remove('open');btn.setAttribute('aria-expanded','false');setInert(false);lockScroll(false);clearTimeout(tm);tm=setTimeout(()=>{panel.hidden=true},200);(last||btn).focus()};
+ const open=()=>{clearTimeout(tm);last=document.activeElement;panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('open'));btn.setAttribute('aria-expanded','true');if(!noLock)lockScroll(true);setInert(true);onOpen&&onOpen()};
+ const close=()=>{if(panel.hidden)return;panel.classList.remove('open');btn.setAttribute('aria-expanded','false');setInert(false);if(!noLock)lockScroll(false);clearTimeout(tm);tm=setTimeout(()=>{panel.hidden=true},200);(last||btn).focus()};
  btn.addEventListener('click',e=>{e.stopPropagation();panel.hidden||!panel.classList.contains('open')?open():close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target))close()});
@@ -254,27 +250,19 @@ function skeleton(n){return Array.from({length:n},()=>'<div class="card sk" aria
 
 document.addEventListener('DOMContentLoaded',()=>{
  shell();Cart.badge();
- const sp=popup(document.getElementById('searchPanel'),document.getElementById('searchBtn'),()=>setTimeout(()=>document.getElementById('spInput').focus(),50),true);
- document.getElementById('spClose').addEventListener('click',e=>{e.stopPropagation();sp.close()});
- (()=>{const pnl=document.getElementById('searchPanel'),inp=document.getElementById('spInput'),res=document.getElementById('spRes'),lab=document.getElementById('spResL');
-  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-  const row=p=>`<li><a href="product.html?id=${p.id}"><img src="${p.img}.webp" alt="" width="44" height="44"><span>${p.n}</span><small>${ar(p.p)} تومان</small></a></li>`;
-  const draw=()=>{const t=norm(inp.value);
-   if(!t){lab.textContent='الأكثر مبيعاً';res.innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(row).join('');return}
-   const L=PRODUCTS.filter(p=>norm([p.n,p.m,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ')).includes(t)).slice(0,6);
-   lab.textContent='نتائج البحث';res.innerHTML=L.length?L.map(row).join(''):`<li class="sp-empty">لا توجد نتائج عن «${esc(inp.value.trim())}»</li>`};
-  inp.addEventListener('input',draw);draw();
-  pnl.addEventListener('click',e=>{if(e.target===pnl)sp.close()});})();
+ document.getElementById('searchBtn').addEventListener('click',e=>{const q=document.getElementById('q');if(document.body.dataset.page==='shop'&&q){e.preventDefault();q.scrollIntoView({block:'center',behavior:'smooth'});q.focus({preventScroll:true})}});
  // language switch
- document.querySelectorAll('.seg.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.getAttribute('lang')||'ar',true)));
+ const lm=popup(document.getElementById('langMenu'),document.getElementById('langBtn'),null,false,true);
+ document.querySelectorAll('#langMenu [data-l]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l,true);lm.close()}));
  setLang(document.documentElement.lang,false);
- popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'));
+ popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'),null,false,true);
  (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let tm;
   /* never sit on a control: if a link/button/field is under the FAB when scrolling stops, keep it out of the way */
   const covers=()=>{if(b.getAttribute('aria-expanded')==='true')return false;const r0=b.getBoundingClientRect(),dy=new DOMMatrix(getComputedStyle(f).transform).m42||0,r={left:r0.left,right:r0.right,top:r0.top-dy,bottom:r0.bottom-dy},m=4;
    return [...document.querySelectorAll('main a,main button,main input,main textarea,main select,footer a,footer button')].some(el=>{if(!el.offsetParent)return false;const q=el.getBoundingClientRect();return q.width&&q.left<r.right+m&&q.right>r.left-m&&q.top<r.bottom+m&&q.bottom>r.top-m})};
   const check=()=>f.classList.toggle('covering',covers());
   addEventListener('scroll',()=>{if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');return}f.classList.remove('menu-open');f.classList.add('is-scrolling');clearTimeout(tm);tm=setTimeout(()=>{check();f.classList.remove('is-scrolling')},700)},{passive:true});
+  new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('covering','is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
   addEventListener('resize',check);setTimeout(check,400);})();
  // add-to-cart buttons on cards
  document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(!b)return;e.preventDefault();

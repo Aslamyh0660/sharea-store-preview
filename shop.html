@@ -31,9 +31,9 @@
 </head>
 <body data-page="shop">
 <main>
-<section class="wrap page-head"><nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span class="ms flip" aria-hidden="true">chevron_left</span><span aria-current="page">المتجر</span></nav><h1>المتجر</h1><p>مأكولات وتذكارات وملابس مختارة من كل إيران.</p></section>
+<section class="wrap page-head"><nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span class="ms" aria-hidden="true">chevron_left</span><span aria-current="page">المتجر</span></nav><h1>المتجر</h1><p>مأكولات وتذكارات وملابس مختارة من كل إيران.</p></section>
 <div class="toolbar"><div class="wrap">
-  <label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" type="search" placeholder="ابحث باسم المنتج أو الوصف أو الرمز…" autocomplete="off" aria-label="ابحث في المتجر"></label>
+  <div class="search" role="search"><button type="button" class="search-go" id="qGo" aria-label="بحث"><span class="ms" aria-hidden="true">search</span></button><input id="q" type="search" placeholder="ابحث باسم المنتج أو الوصف أو الرمز…" autocomplete="off" aria-label="ابحث في المتجر"></div>
   <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
 </div></div>
 <section class="wrap" style="padding-bottom:40px">
@@ -60,6 +60,9 @@
  chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
  document.getElementById('reset').onclick=()=>{q.value='';cat='all';draw()};
  q.oninput=draw;sort.onchange=draw;setTimeout(draw,250);
+ document.getElementById('qGo').onclick=()=>{q.focus({preventScroll:true});draw()};
+ q.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();draw();q.blur()}};
+ if(u.get('focus')==='1'){const f=()=>{q.focus({preventScroll:true});q.scrollIntoView({block:'center',behavior:'instant'})};f();setTimeout(f,60)}
 };</script>
 </body>
 </html>

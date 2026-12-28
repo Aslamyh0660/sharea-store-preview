@@ -10,7 +10,8 @@ Every version is kept: a Git tag on its commit and a frozen copy under `versions
 
 | Version | Git tag | Commit | Live preview | What changed |
 |---|---|---|---|---|
-| v9 | `v9` | latest v9 commit | https://aslamyh0660.github.io/sharea-store-preview/versions/v9/ | Homepage rebuilt around WooCommerce slots (categories with photos, centred; best sellers; new arrivals; featured product), benefit and service cards, services accordion, new search sheet, order-summary fix |
+| v10 | `v10` | latest v10 commit | https://aslamyh0660.github.io/sharea-store-preview/versions/v10/ | FAB no longer jumps the page, header search opens the shop search, round search button with one focus ring, RTL arrows fixed, language menu moved to the header, taxi service removed, support form and product ask-support button removed |
+| v9 | `v9` | `1b3be26` | https://aslamyh0660.github.io/sharea-store-preview/versions/v9/ | Homepage rebuilt around WooCommerce slots (categories with photos, centred; best sellers; new arrivals; featured product), benefit and service cards, services accordion, new search sheet, order-summary fix |
 | v8 | `v8` | `dec4e4d` | https://aslamyh0660.github.io/sharea-store-preview/versions/v8/ | Standard sections (IA): 4 header links, no FAQ link in header, no `.brand-intro` / `.tg` on home, 6 bot services, no "how it works" block, non-functional حسابي icon in header |
 | v7 | `v7` | `23a2f89` (files in `59c3aa3`) | https://aslamyh0660.github.io/sharea-store-preview/versions/v7/ | All audit fixes B-01 … B-37 |
 | v6 | `v6` | `b08d84d` | https://aslamyh0660.github.io/sharea-store-preview/versions/v6/ | Compact footer, organic chips, WooCommerce pages removed |
