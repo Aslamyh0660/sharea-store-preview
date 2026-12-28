@@ -27,12 +27,13 @@
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'#org","name":"الشارع","alternateName":"SHAREA","url":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'","logo":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'logo-512.png","telephone":"+989112197022","address":{"@type":"PostalAddress","streetAddress":"بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦","addressLocality":"قم","postalCode":"3716633479","addressCountry":"IR"},"sameAs":["https://instagram.com/sharea_org","https://t.me/sharea_org"]},{"@type":"WebSite","@id":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'#site","url":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'","name":"الشارع","inLanguage":"ar","publisher":{"@id":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'#org"},"potentialAction":{"@type":"SearchAction","target":"'+"https://aslamyh0660.github.io/sharea-store-preview/"+'shop.html?q={search_term_string}","query-input":"required name=search_term_string"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aslamyh0660.github.io/sharea-store-preview/#org", "name": "الشارع", "alternateName": "SHAREA", "url": "https://aslamyh0660.github.io/sharea-store-preview/", "logo": "https://aslamyh0660.github.io/sharea-store-preview/logo-512.png", "telephone": "+989112197022", "address": {"@type": "PostalAddress", "streetAddress": "بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦", "addressLocality": "قم", "postalCode": "3716633479", "addressCountry": "IR"}, "sameAs": ["https://instagram.com/sharea_org", "https://t.me/sharea_org"]}, {"@type": "WebSite", "@id": "https://aslamyh0660.github.io/sharea-store-preview/#site", "url": "https://aslamyh0660.github.io/sharea-store-preview/", "name": "الشارع", "inLanguage": "ar", "publisher": {"@id": "https://aslamyh0660.github.io/sharea-store-preview/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://aslamyh0660.github.io/sharea-store-preview/shop.html?q={search_term_string}", "query-input": "required name=search_term_string"}}]}</script>
 <script src="app.js" defer></script>
 </head>
 <body data-page="home">
 <main>
 
+<!-- Static brand hero -->
 <section class="hero" id="top">
   <div class="bg"></div>
   <div class="wrap content">
@@ -47,13 +48,15 @@
   </div>
 </section>
 
+<!-- WooCommerce slot: [product_categories] — each tile uses category thumbnail; fallback to icon if no image -->
 <section class="sec" id="explore">
   <div class="wrap">
-    <div class="sec-head rv"><h2>الأقسام</h2></div>
-    <ul class="cat-strip rv" id="catStrip" aria-label="أقسام المتجر"></ul>
+    <div class="sec-head center rv"><h2>تسوّق حسب القسم</h2></div>
+    <ul class="cat-grid rv" id="catStrip" aria-label="أقسام المتجر"></ul>
   </div>
 </section>
 
+<!-- WooCommerce slot: [best_selling_products limit="4"] -->
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv"><h2>الأكثر مبيعاً</h2><a class="link-more" href="shop.html">عرض الكل<span class="ms flip" aria-hidden="true">chevron_left</span></a></div>
@@ -61,37 +64,45 @@
   </div>
 </section>
 
+<!-- WooCommerce slot: [recent_products limit="4"] -->
 <section class="sec">
   <div class="wrap">
-    <div class="gift rv">
-      <div class="txt">
-        <span class="kicker"><span class="ms fill" aria-hidden="true">featured_seasonal_and_gifts</span>علبة الشارع الفاخرة</span>
-        <h2>جهّز هدايا عائلتك في علبة واحدة</h2>
-        <p>زعفران وتمور وسوهان وماء ورد، نغلّفها لك ونشحنها إلى أي مدينة في إيران.</p>
-        <a class="btn btn-gold" href="product.html?id=sharea-box"><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span>اطلب علبة هدايا</a>
-      </div>
-      <div class="img"><img src="p_giftbox.webp" alt="علبة هدايا الشارع" loading="lazy" width="800" height="800"></div>
-    </div>
+    <div class="sec-head rv"><h2>وصل حديثاً</h2><a class="link-more" href="shop.html">عرض الكل<span class="ms flip" aria-hidden="true">chevron_left</span></a></div>
+    <div class="grid" id="newGrid"></div>
   </div>
 </section>
 
+<!-- WooCommerce slot: [featured_product] (the product marked "Featured" ★ in WooCommerce) -->
 <section class="sec">
-  <div class="wrap"><div class="sec-head rv"><h2>لماذا تشتري من الشارع؟</h2></div></div>
-  <div class="wrap"><div class="perks rv"><span><span class="ms" aria-hidden="true">workspace_premium</span>منتجات أصلية</span><span><span class="ms" aria-hidden="true">local_shipping</span>شحن إلى كل إيران</span><span><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span>تغليف هدايا</span><span><span class="ms" aria-hidden="true">shield_lock</span>دفع آمن</span><span><span class="ms" aria-hidden="true">forum</span>دعم بالعربية</span><span><span class="ms" aria-hidden="true">verified</span>اختيار بعناية</span></div></div>
+  <div class="wrap"><div class="feat rv" id="feat"></div></div>
 </section>
 
+<!-- Static brand section -->
+<section class="sec">
+  <div class="wrap">
+    <div class="sec-head rv"><h2>لماذا تشتري من الشارع؟</h2></div>
+    <ul class="perk-grid rv"><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">workspace_premium</span></span><b>منتجات أصلية</b><span>نختار كل منتج من مصدره الموثوق.</span></li><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">local_shipping</span></span><b>شحن إلى كل إيران</b><span>نوصل طلبك إلى أي مدينة إيرانية.</span></li><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">featured_seasonal_and_gifts</span></span><b>تغليف هدايا</b><span>تغليف أنيق جاهز للإهداء.</span></li><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">shield_lock</span></span><b>دفع آمن</b><span>عبر بوابة دفع بنكية مرخّصة.</span></li><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">forum</span></span><b>دعم بالعربية</b><span>فريقنا يجيبك بالعربية كل يوم.</span></li><li class="perk"><span class="pi"><span class="ms" aria-hidden="true">verified</span></span><b>اختيار بعناية</b><span>منتجات مختارة تليق بأهلك.</span></li></ul>
+  </div>
+</section>
+
+<!-- Static: Telegram bot services (not WooCommerce) -->
 <section class="sec">
   <div class="wrap">
     <div class="sec-head rv"><h2>خدمات أخرى</h2><a class="link-more" href="services.html">كل الخدمات<span class="ms flip" aria-hidden="true">chevron_left</span></a></div>
-    <ul class="svc-strip rv" aria-label="خدمات الشارع"><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=students" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">school</span>خدمات الطلاب</a></li><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=exchange" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">currency_exchange</span>تحويل العملات</a></li><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=taxi" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">local_taxi</span>تاكسي وسيارة</a></li><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=city" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">location_city</span>خدمات داخل المدينة</a></li><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=hotel" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">hotel</span>حجز الفنادق</a></li><li><a class="chip svc-chip" href="https://t.me/sharea_qombot?start=medical" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">medical_services</span>السياحة والعلاج</a></li></ul>
+    <ul class="svc-grid rv" aria-label="خدمات الشارع"><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=students" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">school</span></span><span class="tx"><b>خدمات الطلاب</b><small>التسجيل والسكن</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=exchange" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">currency_exchange</span></span><span class="tx"><b>تحويل العملات</b><small>الدينار والدولار</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=taxi" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">local_taxi</span></span><span class="tx"><b>تاكسي وسيارة</b><small>المطار وبين المدن</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=city" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">location_city</span></span><span class="tx"><b>خدمات داخل المدينة</b><small>تنقّل وزيارات</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=hotel" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">hotel</span></span><span class="tx"><b>حجز الفنادق</b><small>غرف للعائلات</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li><li><a class="svc-tile" href="https://t.me/sharea_qombot?start=medical" target="_blank" rel="noopener"><span class="pi"><span class="ms" aria-hidden="true">medical_services</span></span><span class="tx"><b>السياحة والعلاج</b><small>أطباء ومرافقة</small></span><span class="ms go flip" aria-hidden="true">chevron_left</span></a></li></ul>
   </div>
 </section>
 
-
 </main>
 <script>window.PAGE=()=>{
- document.getElementById('catStrip').innerHTML=CATS.map(c=>`<li><a class="chip cat-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a></li>`).join('');
+ const catImg=c=>c.img||((PRODUCTS.find(p=>p.c===c.id)||{}).img?PRODUCTS.find(p=>p.c===c.id).img+'.webp':'');
+ document.getElementById('catStrip').innerHTML=CATS.map(c=>{const im=catImg(c);return `<li><a class="cat-tile" href="shop.html?c=${c.id}">${im?`<img src="${im}" alt="" width="800" height="800" loading="lazy" sizes="(max-width:899px) 33vw, 170px">`:`<span class="ms cat-ic" aria-hidden="true">${c.ic}</span>`}<span class="cap">${c.n}</span></a></li>`}).join('');
  document.getElementById('grid').innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(card).join('');
+ document.getElementById('newGrid').innerHTML=PRODUCTS.filter(p=>p.isNew).slice(0,4).map(card).join('');
+ const f=PRODUCTS.find(p=>p.feature)||PRODUCTS[0];
+ document.getElementById('feat').innerHTML=`<a class="feat-img" href="product.html?id=${f.id}"><img src="${f.img}.webp" alt="${f.n}" width="800" height="800" loading="lazy"></a>
+  <div class="feat-tx"><span class="kicker"><span class="ms fill" aria-hidden="true">local_offer</span>عرض خاص</span><h2>${f.n}</h2><p>${f.short}</p>
+  <div class="feat-row"><span class="price">${ar(f.p)}<small>تومان</small></span><a class="btn btn-gold" href="product.html?id=${f.id}"><span class="ms" aria-hidden="true">arrow_back</span>اطلب الآن</a></div></div>`;
 };</script>
 </body>
 </html>

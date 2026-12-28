@@ -89,11 +89,11 @@ const PRODUCTS=[
   attrs:{'الوزن / الحجم':['٢٤ حبة'],'بلد المنشأ':['بم، إيران']}},
  {id:'abaya-gold',sku:'SH-013',c:'clothing',n:'عباءة سوداء بتطريز ذهبي',m:'مقاس حر',p:2800000,img:'p_abaya',t:'جديد',best:1,
   short:'عباءة سوداء أنيقة بتطريز ذهبي ناعم على الأكمام.',
-  desc:'عباءة سوداء أنيقة بتطريز ذهبي ناعم على الأكمام، قماش خفيف مريح. منتج نموذجي للمعاينة.',
+  desc:'عباءة سوداء أنيقة بتطريز ذهبي ناعم على الأكمام، قماش خفيف مريح.',
   attrs:{'المقاس':['مقاس حر'],'بلد المنشأ':['إيران']}},
  {id:'termeh-scarf',sku:'SH-014',c:'clothing',n:'وشاح حرير بنقش ترمه',m:'٩٠×٩٠ سم',p:950000,img:'p_scarf',
   short:'وشاح حريري بنقوش الترمه الإيرانية بالكحلي والفيروزي والذهبي.',
-  desc:'وشاح حريري بنقوش الترمه الإيرانية بالكحلي والفيروزي والذهبي. منتج نموذجي للمعاينة.',
+  desc:'وشاح حريري بنقوش الترمه الإيرانية بالكحلي والفيروزي والذهبي.',
   attrs:{'المقاس':['٩٠×٩٠ سم'],'بلد المنشأ':['إيران']}},
 ];
 /* Variations (WooCommerce variable product): label, price, sku, def = default.
@@ -109,6 +109,11 @@ const VAR={'saffron-sargol':[['٢٫٣ غرام',760000],['٤٫٦ غرام',14500
 PRODUCTS.forEach(x=>{const L=VAR[x.id]||[[(x.attrs['الوزن / الحجم']||x.attrs['المقاس']||[x.m])[0],x.p,1]];
  x.variations=L.map((v,i)=>({label:v[0],p:v[1],sku:x.sku+'-'+(i+1),def:!!v[2]}));
  const d=x.variations.find(v=>v.def)||x.variations[0];d.def=true;x.p=d.p});
+/* Homepage slots: isNew -> «وصل حديثاً» ([recent_products]); feature -> «عرض خاص» ([featured_product]) */
+['abaya-gold','tasbih-set','gaz-esfahan','attar-rose'].forEach(id=>{const x=PRODUCTS.find(p=>p.id===id);if(x)x.isNew=true});
+(PRODUCTS.find(p=>p.id==='termeh-scarf')||{}).feature=true;
+/* storage note only for food; gifts/clothing get a packing note */
+PRODUCTS.forEach(x=>{if(x.c!=='food')x.desc=x.desc.replace('يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.','يُغلف بعناية ويُشحن في علبة هدية.')});
 const defVar=x=>x.variations.find(v=>v.def)||x.variations[0];
 const varOf=(x,label)=>x.variations.find(v=>v.label===label)||defVar(x);
 const SHIP_NOTE='الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.';
@@ -174,9 +179,14 @@ function shell(){
  </div>
 </div></header>
 <div class="search-panel" id="searchPanel" role="dialog" aria-modal="true" aria-label="بحث" hidden>
- <div class="sp-in wrap">
-  <form class="sp-form" action="shop.html" role="search"><span class="ms">search</span><input name="q" id="spInput" type="search" placeholder="ابحث في المتجر…" autocomplete="off" aria-label="ابحث في المتجر"><button type="button" class="icon-btn" id="spClose" aria-label="إغلاق البحث"><span class="ms" aria-hidden="true">close</span></button></form>
-  <div class="sp-chips">${CATS.map(c=>`<a class="chip sp-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a>`).join('')}</div>
+ <div class="sp-sheet">
+  <form class="sp-row" action="shop.html" role="search"><span class="ms" aria-hidden="true">search</span><input name="q" id="spInput" type="search" placeholder="ابحث عن منتج…" autocomplete="off" aria-label="ابحث في المتجر" aria-controls="spRes"><button type="button" class="icon-btn" id="spClose" aria-label="إغلاق البحث"><span class="ms" aria-hidden="true">close</span></button></form>
+  <div class="sp-body">
+   <div class="sp-label">الأقسام</div>
+   <div class="sp-chips">${CATS.map(c=>`<a class="chip sp-chip" href="shop.html?c=${c.id}"><span class="ms" aria-hidden="true">${c.ic}</span>${c.n}</a>`).join('')}</div>
+   <div class="sp-label" id="spResL">الأكثر مبيعاً</div>
+   <ul class="sp-res" id="spRes" aria-live="polite"></ul>
+  </div>
  </div>
 </div>`);
  document.body.insertAdjacentHTML('beforeend',`
@@ -246,6 +256,15 @@ document.addEventListener('DOMContentLoaded',()=>{
  shell();Cart.badge();
  const sp=popup(document.getElementById('searchPanel'),document.getElementById('searchBtn'),()=>setTimeout(()=>document.getElementById('spInput').focus(),50),true);
  document.getElementById('spClose').addEventListener('click',e=>{e.stopPropagation();sp.close()});
+ (()=>{const pnl=document.getElementById('searchPanel'),inp=document.getElementById('spInput'),res=document.getElementById('spRes'),lab=document.getElementById('spResL');
+  const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const row=p=>`<li><a href="product.html?id=${p.id}"><img src="${p.img}.webp" alt="" width="44" height="44"><span>${p.n}</span><small>${ar(p.p)} تومان</small></a></li>`;
+  const draw=()=>{const t=norm(inp.value);
+   if(!t){lab.textContent='الأكثر مبيعاً';res.innerHTML=PRODUCTS.filter(p=>p.best).slice(0,4).map(row).join('');return}
+   const L=PRODUCTS.filter(p=>norm([p.n,p.m,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ')).includes(t)).slice(0,6);
+   lab.textContent='نتائج البحث';res.innerHTML=L.length?L.map(row).join(''):`<li class="sp-empty">لا توجد نتائج عن «${esc(inp.value.trim())}»</li>`};
+  inp.addEventListener('input',draw);draw();
+  pnl.addEventListener('click',e=>{if(e.target===pnl)sp.close()});})();
  // language switch
  document.querySelectorAll('.seg.lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.getAttribute('lang')||'ar',true)));
  setLang(document.documentElement.lang,false);

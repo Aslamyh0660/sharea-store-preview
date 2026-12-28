@@ -52,14 +52,14 @@
   <div class="sum co-done" id="coDone" tabindex="-1" role="status" hidden>
    <div class="ok-ic"><span class="ms" aria-hidden="true">check</span></div>
    <b>يُسجَّل طلبك الآن</b>
-   <p class="muted">يتم الدفع عبر بوابة الدفع في ووكومرس. (معاينة تصميم)</p>
+   <p class="muted">بعدها تنتقل إلى بوابة الدفع الآمنة لإتمام الدفع.</p>
    <a class="btn btn-line" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>متابعة التسوق</a>
   </div>
  </div>
- <div><div class="sec-head" style="margin:22px 0 10px"><h2>ملخص الطلب</h2></div><div id="mini"></div><p class="demo-note"><span class="ms" aria-hidden="true">visibility</span>معاينة تصميم</p></div>
+ <div><div class="sec-head" style="margin:22px 0 10px"><h2>ملخص الطلب</h2></div><div id="mini"></div></div>
 </section>
 </main>
-<script>function mini(){const c=Cart.get(),sub=Cart.total();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="${p.n}" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">${x.o} · × ${ar(x.q)}</small></div><span class="price">${ar(Cart.price(x)*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>المجموع</span><span>${ar(sub)} تومان</span></div><div class="r"><span>الشحن (مبلغ تجريبي)</span><span>${ar(SHIP_FEE)} تومان</span></div><div class="r t"><span>الإجمالي</span><span>${ar(sub+SHIP_FEE)} تومان</span></div></div>`}
+<script>function mini(){const c=Cart.get(),sub=Cart.total();document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);return p?`<div class="citem mini"><img src="${p.img}.webp" alt="${p.n}" width="800" height="800"><div><h3>${p.n}</h3><small class="muted">${x.o} · × ${ar(x.q)}</small></div><span class="price">${ar(Cart.price(x)*x.q)}<small>تومان</small></span></div>`:''}).join('')+`<div class="sum"><div class="r"><span>المجموع</span><span>${ar(sub)} تومان</span></div><div class="r"><span>الشحن</span><span>${ar(SHIP_FEE)} تومان</span></div><div class="r t"><span>الإجمالي</span><span>${ar(sub+SHIP_FEE)} تومان</span></div></div>`}
 function seed(){if(!Cart.count())Cart.set([{id:'saffron-sargol',q:1},{id:'sohan-pistachio',q:1}])}
 window.PAGE=()=>{if(new URLSearchParams(location.search).get('demo')==='1')seed();
  if(!Cart.count()){location.replace('cart.html');return}
