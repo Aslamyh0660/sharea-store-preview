@@ -69,9 +69,7 @@
  document.getElementById('mini').innerHTML=c.map(x=>{const p=byId(x.id);if(!p)return'';const v=varOf(p,x.a),was=wasOf(v),pk=packOf(p);return `<div class="citem mini"><img src="${esc(p.img)}.webp" alt="" width="800" height="800"><div><h3>${esc(p.n)}</h3><small class="muted">${esc(x.o)} · × ${ar(x.q)}</small>${pk?`<small class="muted pack">${esc(pk)}</small>`:''}</div><span class="price">${was?`<s class="was">${ar(was*x.q)}</s> `:''}${ar(Cart.price(x)*x.q)}<small>تومان</small></span></div>`}).join('')
  +`<div class="sum"><div class="r"><span>المجموع</span><span>${ar(sub)} تومان</span></div>${disc?`<div class="r"><span>الخصم</span><span>− ${ar(disc)} تومان</span></div>`:''}<div class="r"><span>الشحن</span><span>${ar(SHIP_FEE)} تومان</span></div><div class="cp-box" id="cpBox"></div><div class="r t"><span>الإجمالي</span><span id="coTotal">${ar(Math.max(0,sub-disc)+SHIP_FEE)} تومان</span></div></div>`;
  couponUI(document.getElementById('cpBox'),sub,mini)}
-/* preview demo items (?demo=1): real variations so no label is ever undefined */
-function seed(){if(!Cart.count())Cart.set(['saffron-sargol','sohan-pistachio'].map(id=>({id,a:{...defVar(byId(id)).attrs},q:1})));history.replaceState(null,'','checkout.html')}
-window.PAGE=()=>{if(new URLSearchParams(location.search).get('demo')==='1')seed();
+window.PAGE=()=>{
  if(!Cart.count()){location.replace('cart.html');return}
  if(Cart.get().some(x=>x.out)){location.replace('cart.html?oos=1');return}
  let done=false;mini();
