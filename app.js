@@ -262,12 +262,18 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('#langMenu [data-l]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l,true);lm.close()}));
  setLang(document.documentElement.lang,false);
  popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'),null,false,true);
- (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let tm;
-  /* never sit on a control: if a link/button/field is under the FAB when scrolling stops, keep it out of the way */
+ (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let ly=Math.max(0,scrollY),tm;
+  /* never sit on a control: if a link/button/field is under the FAB, keep it out of the way */
   const covers=()=>{if(b.getAttribute('aria-expanded')==='true')return false;const r0=b.getBoundingClientRect(),dy=new DOMMatrix(getComputedStyle(f).transform).m42||0,r={left:r0.left,right:r0.right,top:r0.top-dy,bottom:r0.bottom-dy},m=4;
    return [...document.querySelectorAll('main a,main button,main input,main textarea,main select,footer a,footer button')].some(el=>{if(!el.offsetParent)return false;const q=el.getBoundingClientRect();return q.width&&q.left<r.right+m&&q.right>r.left-m&&q.top<r.bottom+m&&q.bottom>r.top-m})};
   const check=()=>f.classList.toggle('covering',covers());
-  addEventListener('scroll',()=>{if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');return}f.classList.remove('menu-open');f.classList.add('is-scrolling');clearTimeout(tm);tm=setTimeout(()=>{check();f.classList.remove('is-scrolling')},700)},{passive:true});
+  /* scroll down → hide; any slight scroll up or near the top → show at once (no wait); menu open → always visible */
+  addEventListener('scroll',()=>{const y=Math.max(0,scrollY),dy=y-ly;
+   if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');f.classList.remove('is-scrolling','covering');ly=y;return}
+   f.classList.remove('menu-open');
+   if(y<=80||dy<-6){f.classList.remove('is-scrolling','covering');ly=y;clearTimeout(tm);tm=setTimeout(check,220)}
+   else if(dy>8){f.classList.add('is-scrolling');ly=y;clearTimeout(tm)}
+  },{passive:true});
   new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('covering','is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
   addEventListener('resize',check);setTimeout(check,400);})();
  // add-to-cart buttons on cards
