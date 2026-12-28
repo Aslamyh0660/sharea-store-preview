@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>منتج | الشارع</title>
+<meta name="description" content="تفاصيل المنتج في متجر الشارع.">
+<meta name="robots" content="noindex, follow">
+<meta name="theme-color" content="#091423">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="الشارع">
+<meta property="og:locale" content="ar_AR">
+<meta property="og:title" content="منتج | الشارع">
+<meta property="og:description" content="تفاصيل المنتج في متجر الشارع.">
+<meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:image:alt" content="شعار متجر الشارع">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="منتج | الشارع">
+<meta name="twitter:description" content="تفاصيل المنتج في متجر الشارع.">
+<meta name="twitter:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:url" content="https://aslamyh0660.github.io/sharea-store-preview/product.html">
+<link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/product.html">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<link rel="preload" href="NotoKufiArabic-VF-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ms-rounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
+<script src="app.js" defer></script>
+</head>
+<body data-page="product">
+<main>
+<section class="wrap" style="padding-bottom:120px"><div class="pd" id="pd"><h1 class="pd-ph">منتج من متجر الشارع</h1></div><div class="sec-head" style="margin-top:36px"><h2>قد يعجبك أيضاً</h2></div><div class="grid" id="rel"></div></section><div class="buybar" id="buybar"></div>
+</main>
+<script>document.body.classList.add('pdp');
+window.PAGE=()=>{
+ const p=byId(new URLSearchParams(location.search).get('id'));
+ if(!p){document.title='المنتج غير موجود | الشارع';document.querySelector('meta[name=robots]').content='noindex, follow';
+  document.getElementById('pd').outerHTML='<div class="empty"><span class="ms" aria-hidden="true">inventory_2</span><h1>المنتج غير موجود</h1><p>ربما تغيّر الرابط أو لم يعد المنتج متوفراً.</p><a class="btn btn-gold" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>العودة إلى المتجر</a></div>';
+  document.getElementById('buybar').remove();document.getElementById('rel').innerHTML=PRODUCTS.filter(x=>x.best).slice(0,4).map(card).join('');return}
+ const V=p.variations,vLabel=p.attrs['المقاس']?'المقاس':'الوزن / الحجم';let qty=1,cur=defVar(p);
+ document.title=p.n+' | الشارع';
+ const meta=(attr,key,val)=>{let m=document.head.querySelector(`meta[${attr}="${key}"]`);if(!m){m=document.createElement('meta');m.setAttribute(attr,key);document.head.appendChild(m)}m.content=val};
+ const img=location.href.replace(/[^/]*$/,'')+p.img+'.webp';
+ meta('name','description',p.short);meta('property','og:title',p.n+' | الشارع');meta('property','og:description',p.short);meta('property','og:image',img);meta('property','og:image:alt',p.n);meta('property','og:type','product');meta('name','twitter:title',p.n+' | الشارع');meta('name','twitter:description',p.short);meta('name','twitter:image',img);
+ const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.n,sku:defVar(p).sku,image:img,description:p.short,brand:{'@type':'Brand',name:'الشارع'},category:(CATS.find(c=>c.id===p.c)||{}).n,offers:V.map(v=>({'@type':'Offer',sku:v.sku,name:v.label,price:v.p*10,priceCurrency:'IRR',availability:'https://schema.org/InStock',url:location.href}))});document.head.appendChild(ld);
+ document.getElementById('pd').innerHTML=`
+  <div class="gal rv in"><img src="${p.img}.webp" alt="${p.n}" width="800" height="800">${p.t?`<span class="tag">${p.t}</span>`:''}</div>
+  <div style="display:grid;gap:14px">
+   <div class="crumb"><a href="shop.html">المتجر</a> · <a href="shop.html?c=${p.c}">${CATS.find(c=>c.id===p.c).n}</a></div>
+   <h1>${p.n}</h1>
+   <div class="pr" id="pr">${ar(cur.p)} <small>تومان</small></div>
+   <p class="lead">${p.short}</p>
+   <div><div class="opt-label" id="optL">${vLabel}</div><div class="chips" style="margin:0;padding:0" id="opts" role="group" aria-labelledby="optL">${V.map(v=>`<button type="button" class="chip ${v===cur?'on':''}" aria-pressed="${v===cur}" data-v="${v.label}">${v.label}</button>`).join('')}</div></div>
+   <div><div class="opt-label">الكمية</div><div class="stepper"><button type="button" id="minus" aria-label="إنقاص" disabled><span class="ms" aria-hidden="true">remove</span></button><span id="qty" aria-live="polite">١</span><button type="button" id="plus" aria-label="زيادة"><span class="ms" aria-hidden="true">add</span></button></div></div>
+   <p class="ship-note"><span class="ms" aria-hidden="true">local_shipping</span>الشحن داخل إيران فقط.</p>
+   <a class="btn btn-line" href="support.html?p=${p.id}" style="justify-self:start"><span class="ms" aria-hidden="true">forum</span>اسأل الدعم عن هذا المنتج</a>
+   <div class="acc">
+    <details open><summary>الوصف<span class="ms" aria-hidden="true">expand_more</span></summary><p>${p.desc}</p></details>
+    <details><summary>معلومات إضافية<span class="ms" aria-hidden="true">expand_more</span></summary><table class="attrs">${Object.entries(p.attrs).map(([k,v])=>`<tr><th>${k}</th><td>${v.join('، ')}</td></tr>`).join('')}<tr><th>رمز المنتج</th><td dir="ltr">${p.sku}</td></tr></table></details>
+    <details><summary>الشحن والتوصيل<span class="ms" aria-hidden="true">expand_more</span></summary><p>نشحن إلى جميع المدن الإيرانية خلال ٢ إلى ٥ أيام عمل، وتظهر تكلفة الشحن قبل الدفع. لا يوجد شحن إلى خارج إيران حالياً. <a href="shipping.html">سياسة الشحن</a></p></details>
+   </div>
+  </div>`;
+ document.getElementById('opts').onclick=e=>{const b=e.target.closest('.chip');if(!b)return;document.querySelectorAll('#opts .chip').forEach(x=>{x.classList.remove('on');x.setAttribute('aria-pressed','false')});b.classList.add('on');b.setAttribute('aria-pressed','true');cur=varOf(p,b.dataset.v);document.getElementById('pr').innerHTML=ar(cur.p)+' <small>تومان</small>';drawBar()};
+ const qe=document.getElementById('qty'),bb=document.getElementById('buybar');
+ const drawBar=()=>{qe.textContent=ar(qty);document.getElementById('minus').disabled=qty<=1;document.getElementById('plus').disabled=qty>=99;bb.innerHTML=`<span class="p">${ar(cur.p*qty)} <small>تومان</small></span><button type="button" class="btn btn-gold" id="addBtn"><span class="ms" aria-hidden="true">add_shopping_cart</span>أضف إلى السلة</button>`;
+  document.getElementById('addBtn').onclick=()=>{Cart.add(p.id,qty,cur.label);flyToCart(document.querySelector('.gal img'));toast('<span class="ms" aria-hidden="true">check_circle</span> أضيف إلى السلة · <a href="cart.html">عرض السلة</a>',true)}};
+ document.getElementById('minus').onclick=()=>{if(qty>1){qty--;drawBar()}};document.getElementById('plus').onclick=()=>{if(qty<99){qty++;drawBar()}};drawBar();
+ const mq=matchMedia('(min-width:900px)'),home=bb.parentNode,col=document.querySelector('#pd>div:last-child'),place=()=>{if(mq.matches)col.appendChild(bb);else home.appendChild(bb)};place();mq.addEventListener('change',place);
+ document.getElementById('rel').innerHTML=PRODUCTS.filter(x=>x.id!==p.id&&(x.c===p.c||x.best)).slice(0,4).map(card).join('');
+};</script>
+</body>
+</html>
