@@ -112,6 +112,12 @@ PRODUCTS.forEach(x=>{const L=VAR[x.id]||[[(x.attrs['الوزن / الحجم']||x
 /* Homepage slots: isNew -> «وصل حديثاً» ([recent_products]); feature -> «عرض خاص» ([featured_product]) */
 ['abaya-gold','tasbih-set','gaz-esfahan','attar-rose'].forEach(id=>{const x=PRODUCTS.find(p=>p.id===id);if(x)x.isNew=true});
 (PRODUCTS.find(p=>p.id==='termeh-scarf')||{}).feature=true;
+/* Sample WooCommerce fields for the homepage slots (preview data only):
+   sales = total_sales, date = post_date (published), oldPrice = regular_price when the product is on sale (p = sale_price) */
+{const S={'saffron-sargol':48,'sohan-pistachio':41,'dates-mazafati':36,'rosewater-qamsar':30,'sharea-box':27,'tasbih-set':22,'saffron-negin':18,'gaz-esfahan':15,'attar-rose':11,'dates-box':9,'silk-rug-mina':6,'mina-plate':4,'abaya-gold':3,'termeh-scarf':2};
+ const D=['abaya-gold','tasbih-set','gaz-esfahan','attar-rose','termeh-scarf','mina-plate','dates-box','saffron-negin','silk-rug-mina','sharea-box','rosewater-qamsar','dates-mazafati','sohan-pistachio','saffron-sargol'];
+ const O={'rosewater-qamsar':225000,'mina-plate':1650000,'dates-box':760000};
+ PRODUCTS.forEach(x=>{x.sales=S[x.id]||0;const di=D.indexOf(x.id);x.date=new Date(Date.UTC(2026,11,26-(di<0?20:di))).toISOString().slice(0,10);if(O[x.id]&&O[x.id]>x.p)x.oldPrice=O[x.id]})}
 /* storage note only for food; gifts/clothing get a packing note */
 PRODUCTS.forEach(x=>{if(x.c!=='food')x.desc=x.desc.replace('يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.','يُغلف بعناية ويُشحن في علبة هدية.')});
 const defVar=x=>x.variations.find(v=>v.def)||x.variations[0];
