@@ -609,7 +609,8 @@ body:not(.home) .topbar:not(.scrolled) .lang-menu{color:var(--on-s)}
 .search-go:hover,.search-go:focus-visible{background:var(--s-highest);background:color-mix(in srgb,var(--gold-flat) 26%,var(--s-highest))}
 .search-go:active{transform:scale(.94);box-shadow:0 1px 4px rgba(0,0,0,.35)}
 /* support cards: arrow pinned to the card's left edge */
-.channel>span:nth-child(2){flex:1;min-width:0}
+.channel>span:not(.ic):not(.go):not(.rpl-host){flex:1;min-width:0}
+.channel .ic{flex:0 0 50px;width:50px;height:50px}
 .channel .go{margin-inline-start:0;flex:none;opacity:.65}
 @media (prefers-reduced-motion:reduce){.lang-menu,.search-go{transition:none}}
 /* 5 services: centred rows (2+2+1 on phones, 3+2 on desktop) */

@@ -355,7 +355,7 @@ function observeReveal(root=document){if(root._io)root._io.disconnect();const io
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.chip,.add,.fab-btn,.search-go,.f-btn,.stepper button,.icon-btn,.soc,.rm,.svc-tile,.channel,.navpill a,.desk-links a,.fab-menu a,.lang-menu [data-l]');
  if(!el||el.disabled||el.classList.contains('out')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
  if(getComputedStyle(el).position==='static')el.style.position='relative';
- let h=el.querySelector(':scope>.rpl-host');if(!h){h=document.createElement('span');h.className='rpl-host';h.setAttribute('aria-hidden','true');el.prepend(h)}
+ let h=el.querySelector(':scope>.rpl-host');if(!h){h=document.createElement('span');h.className='rpl-host';h.setAttribute('aria-hidden','true');el.append(h)}
  const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rpl';
  s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';h.appendChild(s);
  s.addEventListener('animationend',()=>s.remove())},{passive:true});
