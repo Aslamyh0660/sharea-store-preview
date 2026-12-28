@@ -1,5 +1,8 @@
+# GitHub Pages project site: paths include the /sharea-store-preview/ prefix.
 User-agent: *
 Allow: /
-Disallow: /checkout.html
+Disallow: /sharea-store-preview/checkout.html
+Disallow: /sharea-store-preview/cart.html
+Disallow: /sharea-store-preview/versions/
 
 Sitemap: https://aslamyh0660.github.io/sharea-store-preview/sitemap.xml

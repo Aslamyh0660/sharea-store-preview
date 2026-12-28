@@ -1,4 +1,5 @@
 /* Al-Sharea souvenir shop — shared shell, data and behaviour (design preview) */
+window.SHAREA_OK=true;document.documentElement.classList.add('js');
 /* Language: Arabic default; Persian loads its fonts only when chosen (saved in localStorage 'sharea-lang') */
 function setLang(l,save){
  l=l==='fa'?'fa':'ar';document.documentElement.lang=l;
@@ -128,7 +129,7 @@ PRODUCTS.forEach(x=>{const d=OPT[x.id];
 {const S={'saffron-sargol':48,'sohan-pistachio':41,'dates-mazafati':36,'rosewater-qamsar':30,'sharea-box':27,'tasbih-set':22,'saffron-negin':18,'gaz-esfahan':15,'attar-rose':11,'dates-box':9,'silk-rug-mina':6,'mina-plate':4,'abaya-gold':3,'termeh-scarf':2};
  const D=['abaya-gold','tasbih-set','gaz-esfahan','attar-rose','termeh-scarf','mina-plate','dates-box','saffron-negin','silk-rug-mina','sharea-box','rosewater-qamsar','dates-mazafati','sohan-pistachio','saffron-sargol'];
  const O={'rosewater-qamsar':225000,'mina-plate':1650000,'dates-box':760000};
- PRODUCTS.forEach(x=>{x.sales=S[x.id]||0;const di=D.indexOf(x.id);x.date=new Date(Date.UTC(2026,11,26-(di<0?20:di))).toISOString().slice(0,10);if(O[x.id]&&O[x.id]>x.p)x.oldPrice=O[x.id]})}
+ PRODUCTS.forEach(x=>{x.sales=S[x.id]||0;const di=D.indexOf(x.id);x.date=new Date(Date.UTC(2026,11,26-(di<0?20:di))).toISOString().slice(0,10);if(O[x.id]&&O[x.id]>x.p){x.oldPrice=O[x.id];const r=O[x.id]/x.p;x.variations.forEach(v=>v.reg=Math.round(v.p*r/1000)*1000)}})}
 /* storage note only for food; gifts/clothing get a packing note */
 PRODUCTS.forEach(x=>{if(x.c!=='food')x.desc=x.desc.replace('يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.','يُغلف بعناية ويُشحن في علبة هدية.')});
 const defVar=x=>x.variations.find(v=>v.def)||x.variations[0];
@@ -139,17 +140,58 @@ const selLabel=(x,v)=>x.options.length?x.options.map(o=>o.name+': '+v.attrs[o.na
 const inStock=v=>!!v&&v.stock>0;
 /* the most a customer can hold of one variation: stock when known, never above 99 */
 const maxQty=v=>Math.max(0,Math.min(99,v&&typeof v.stock==='number'?v.stock:99));
+/* HTML escaping for every text that comes from product data (WooCommerce content must never break the markup) */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+/* sale helpers: v.reg = regular price, v.p = sale price */
+const wasOf=v=>v&&v.reg>v.p?v.reg:0;
+const pctOf=v=>wasOf(v)?Math.round((1-v.p/v.reg)*100):0;
+/* card / sort price = lowest in-stock variation (all variations when everything is out) */
+const priceVar=x=>{const s=x.variations.filter(v=>v.stock>0),L=s.length?s:x.variations;return L.reduce((a,b)=>b.p<a.p?b:a)};
+const minP=x=>priceVar(x).p;
+const multiPrice=x=>new Set(x.variations.map(v=>v.p)).size>1;
+/* packaging text kept apart from the variation label (e.g. «علبة كريستال») */
+const packOf=x=>{const vals=new Set(x.options.flatMap(o=>o.values));return String(x.m||'').split(' · ').filter(s=>s&&!vals.has(s)&&x.options.length).join(' · ')};
+/* coupons (sample codes; WooCommerce coupons in the theme phase) */
+const COUPONS={
+ SHAREA10:{type:'percent',value:10,min:0,label:'خصم ١٠٪'},
+ WELCOME50:{type:'fixed',value:50000,min:300000,label:'خصم ٥٠٬٠٠٠ تومان'}
+};
+const Coupon={
+ code(){try{const c=localStorage.getItem('sharea-coupon');return c&&COUPONS[c]?c:''}catch(e){return''}},
+ set(c){try{c?localStorage.setItem('sharea-coupon',c):localStorage.removeItem('sharea-coupon');return true}catch(e){return false}},
+ disc(sub,c=Coupon.code()){const k=COUPONS[c];if(!k||sub<k.min)return 0;return Math.min(sub,k.type==='percent'?Math.round(sub*k.value/100):k.value)},
+ /* drop the coupon when the cart falls under its minimum */
+ check(sub){const c=Coupon.code();if(c&&sub<COUPONS[c].min){Coupon.set('');toast('أُزيل رمز الخصم '+c+' لأن المجموع أقل من الحد الأدنى');return false}return true}
+};
+/* coupon field inside a summary box (cart + checkout): apply, error, active chip with remove */
+function couponUI(host,sub,redraw){if(!host)return;const c=Coupon.code();
+ host.innerHTML=c?`<div class="cp-on"><span class="ms" aria-hidden="true">sell</span><span class="cp-t"><b dir="ltr" lang="en">${esc(c)}</b> · ${esc(COUPONS[c].label)}</span><button type="button" class="cp-x" aria-label="إزالة رمز الخصم ${esc(c)}">×</button></div>`
+  :`<div class="cp-form"><label class="cp-l" for="cpIn">رمز الخصم</label><div class="cp-row"><input id="cpIn" dir="ltr" lang="en" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="SHAREA10" aria-describedby="cpErr"><button type="button" class="btn btn-line btn-sm" id="cpGo">تطبيق</button></div><small class="err" id="cpErr" role="alert" hidden></small></div>`;
+ if(c){host.querySelector('.cp-x').onclick=()=>{Coupon.set('');redraw();toast('أُزيل رمز الخصم')};return}
+ const inp=host.querySelector('#cpIn'),er=host.querySelector('#cpErr');
+ const show=t=>{er.textContent=t;er.hidden=false;inp.setAttribute('aria-invalid','true');inp.focus()};
+ const go=()=>{const v=normDigits(inp.value).replace(/\s+/g,'').toUpperCase();
+  if(!v)return show('أدخل رمز الخصم.');const k=COUPONS[v];if(!k)return show('رمز الخصم غير صحيح.');
+  if(sub<k.min)return show('هذا الرمز يتطلب مشتريات بقيمة '+ar(k.min)+' تومان على الأقل.');
+  if(!Coupon.set(v))return show('تعذّر حفظ الرمز (تحقق من إعدادات المتصفح).');redraw();toast('تم تطبيق '+k.label)};
+ host.querySelector('#cpGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};inp.oninput=()=>{er.hidden=true;inp.removeAttribute('aria-invalid')}}
 const SHIP_NOTE='الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.';
 const SHIP_FEE=90000; /* sample shipping fee for the preview */
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const byId=id=>PRODUCTS.find(p=>p.id===id);
 /* Persian/Arabic digits -> Latin, and a clean Iranian mobile value */
 function normDigits(s){return String(s).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d))}
-function cleanPhone(s){return normDigits(s).replace(/\D/g,'').slice(0,11)}
+function cleanPhone(s){let d=normDigits(s).replace(/\D/g,'');if(d.startsWith('0098'))d='0'+d.slice(4);else if(d.startsWith('98')&&d.length>=12)d='0'+d.slice(2);else if(d.startsWith('9')&&d.length===10)d='0'+d;return d.slice(0,11)}
+function cleanPostal(s){return normDigits(s).replace(/\D/g,'').slice(0,10)}
 /* search normalisation: Arabic/Persian letter variants, digits, diacritics, ZWNJ */
-function norm(s){return normDigits(String(s||'')).toLowerCase().replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u200c\u200d]/g,'').replace(/[يىی]/g,'ي').replace(/[كک]/g,'ك').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()}
+function norm(s){return normDigits(String(s||'')).toLowerCase().replace(/[٫,]/g,'.').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\u200c\u200d]/g,'').replace(/[يىی]/g,'ي').replace(/[كک]/g,'ك').replace(/[أإآٱ]/g,'ا').replace(/ة/g,'ه').replace(/\s+/g,' ').trim()
+ .split(' ').map(w=>w.length>3&&w.startsWith('ال')?w.slice(2):w).join(' ')}
+/* every word of the query must appear somewhere in the text */
+const matchQ=(text,q)=>{const t=norm(text),Q=norm(q);return !Q||Q.split(' ').every(w=>t.includes(w))};
+/* searchable text of a product: name, subtitle, descriptions, category, SKU and every variation value/SKU */
+const searchText=p=>[p.n,p.m,p.short,p.sku,p.desc,(CATS.find(c=>c.id===p.c)||{}).n].concat(p.variations.flatMap(v=>[v.sku,v.label])).join(' ');
 /* Arabic plural for product counts */
-function countLabel(n){if(n===1)return 'منتج واحد';if(n===2)return 'منتجان';const m=n%100;if(m>=3&&m<=10)return ar(n)+' منتجات';return ar(n)+' منتجاً'}
+function countLabel(n){if(n===0)return 'لا توجد منتجات';if(n===1)return 'منتج واحد';if(n>=100&&n%100===0)return ar(n)+' منتج';if(n===2)return 'منتجان';const m=n%100;if(m>=3&&m<=10)return ar(n)+' منتجات';return ar(n)+' منتجاً'}
 
 /* ---- cart (localStorage) ---- */
 const Cart={
@@ -166,12 +208,12 @@ const Cart={
    return{k:[x.id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),id:x.id,a:{...v.attrs},o:selLabel(p,v),q:mx>0?Math.min(mx,q):q,out:!inStock(v)}}).filter(Boolean);
   if(dropped){try{localStorage.setItem('sharea-cart',JSON.stringify(out.map(({out:_,...r})=>r)))}catch(e){}setTimeout(()=>{if(typeof toast==='function'&&document.getElementById('toast'))toast('أُزيل من السلة منتج لم يعد خياره متوفراً')},0)}
   return out},
- set(c){try{localStorage.setItem('sharea-cart',JSON.stringify(c))}catch(e){}Cart.badge()},
+ set(c){let ok=true;try{localStorage.setItem('sharea-cart',JSON.stringify(c))}catch(e){ok=false}Cart.badge();return ok},
  /* key = id + every selected value in option order, so two combinations never merge */
  add(id,q=1,sel){const p=byId(id);if(!p)return false;const v=varOf(p,sel);if(!inStock(v))return false;const mx=maxQty(v);
   const c=Cart.get().map(({out:_,...r})=>r),k=[id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),f=c.find(x=>x.k===k),have=f?f.q:0,want=have+q,put=Math.min(mx,want);
   if(put<=have){toast('وصلت إلى الحد الأقصى المتوفر ('+ar(mx)+') في السلة');return false}
-  f?f.q=put:c.push({k,id,a:{...v.attrs},o:selLabel(p,v),q:put});Cart.set(c);
+  f?f.q=put:c.push({k,id,a:{...v.attrs},o:selLabel(p,v),q:put});if(!Cart.set(c)){toast('السلة غير متاحة حالياً (تحقق من إعدادات المتصفح)');return false}
   if(put<want)setTimeout(()=>toast('أُضيف الحد الأقصى المتوفر فقط ('+ar(mx)+')'),2300);return true},
  price(x){const p=byId(x.id);return p?varOf(p,x.a||x.o).p:0},
  count(){return Cart.get().reduce((a,b)=>a+b.q,0)},
@@ -182,12 +224,13 @@ const Cart={
 /* ---- product card ---- */
 /* cards never add to the cart: every available product opens its page first (simple or variable); add to cart happens only on product.html */
 const isAllOut=x=>!x.variations.some(v=>v.stock>0);
-function card(x){return `<article class="card rv">
- <a href="product.html?id=${x.id}" class="ph"><img src="${x.img}.webp" alt="${x.n}" loading="lazy" width="800" height="800" sizes="(max-width:600px) 50vw, (max-width:899px) 33vw, 25vw">${x.t?`<span class="tag">${x.t}</span>`:''}</a>
- <div class="info"><a href="product.html?id=${x.id}"><h3>${x.n}</h3></a><span class="meta">${x.m}</span>
- <div class="row"><span class="price">${ar(x.p)}<small>تومان</small></span>
+function card(x){const pv=priceVar(x),was=wasOf(pv),pc=pctOf(pv),id=encodeURIComponent(x.id);
+ return `<article class="card${was?' sale':''} rv">
+ <a href="product.html?id=${id}" class="ph" tabindex="-1" aria-hidden="true"><img src="${esc(x.img)}.webp" alt="" loading="lazy" width="800" height="800" sizes="(max-width:600px) 50vw, (max-width:899px) 33vw, 25vw">${was?`<span class="off" dir="ltr" aria-label="خصم ${ar(pc)}٪">-${ar(pc)}٪</span>`:x.t?`<span class="tag">${esc(x.t)}</span>`:''}</a>
+ <div class="info"><a href="product.html?id=${id}"><h3>${esc(x.n)}</h3></a><span class="meta">${esc(x.m)}</span>
+ <div class="row"><span class="price">${was?`<s class="was">${ar(was)}</s><span class="now">`:''}${multiPrice(x)?'<small class="from">من </small>':''}${ar(pv.p)}<small>تومان</small>${was?'</span>':''}</span>
  ${isAllOut(x)?'<button type="button" class="add" disabled aria-disabled="true" aria-label="غير متوفر حالياً"><span class="ms" aria-hidden="true">block</span></button>'
-   :`<a class="add is-opt" href="product.html?id=${x.id}" aria-label="عرض التفاصيل والطلب" title="عرض التفاصيل والطلب"><span class="ms" aria-hidden="true">arrow_back</span></a>`}</div></div></article>`}
+   :`<a class="add is-opt" href="product.html?id=${id}" aria-label="عرض التفاصيل والطلب: ${esc(x.n)}" title="عرض التفاصيل والطلب"><span class="ms" aria-hidden="true">arrow_back</span></a>`}</div></div></article>`}
 
 /* ---- shell ---- */
 const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة']];
@@ -197,6 +240,7 @@ const LEGAL=[['rules.html','القوانين والشروط'],['privacy.html','�
 const SVG_IG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor"/></svg>';
 const SVG_TG='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M21.5 4.2 2.9 11.4c-1 .4-1 1.6.1 1.9l4.6 1.4 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.8 3.5c.7.5 1.7.1 1.9-.8l3-14.8c.2-1-.8-1.8-1.9-1.4Zm-3.6 3.6-8.4 7.6-.4 3.3-1.3-4.1 10-6.8Z" fill="currentColor"/></svg>';
 const SVG_WA='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M12 2.5a9.4 9.4 0 0 0-8.1 14.2L2.6 21.5l4.9-1.3A9.4 9.4 0 1 0 12 2.5Zm0 17.1c-1.5 0-2.9-.4-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A7.7 7.7 0 1 1 12 19.6Zm4.3-5.8c-.2-.1-1.4-.7-1.6-.8-.2-.1-.4-.1-.5.1l-.7.9c-.1.2-.3.2-.5.1a6.3 6.3 0 0 1-3.1-2.7c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3-.2.2-.8.8-.8 2s.8 2.3 1 2.5c.1.2 1.6 2.5 4 3.5 1.5.6 2 .7 2.8.6.4-.1 1.4-.6 1.6-1.1.2-.6.2-1 .1-1.1l-.7-.5Z" fill="currentColor"/></svg>';
+function goBack(){let same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}if(same&&history.length>1)history.back();else location.href='shop.html'}
 function lockup(){return `<span class="lockup"><span class="av"><img src="logo.webp" alt="" width="38" height="38"></span><span class="names"><span class="lat">SHAREA</span><span class="ar">الشارع</span></span></span>`}
 function shell(){
  const page0=document.body.dataset.page||'home',page=page0==='checkout'?'cart':page0;
@@ -206,7 +250,7 @@ function shell(){
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="topbar" id="topbar"><div class="wrap in">
  <div class="tb-start">
-  <button type="button" class="icon-btn back-btn" aria-label="رجوع" onclick="history.length>1?history.back():location.href='index.html'"><span class="ms" aria-hidden="true">arrow_forward</span></button>
+  <button type="button" class="icon-btn back-btn" aria-label="رجوع" onclick="goBack()"><span class="ms" aria-hidden="true">arrow_forward</span></button>
   <a href="index.html" aria-label="الشارع، الصفحة الرئيسية">${lockup()}</a>
  </div>
  <nav class="desk-links" aria-label="الروابط الرئيسية">
@@ -222,7 +266,7 @@ function shell(){
    </div>
   </div>
   <!-- WooCommerce slot: replace with /my-account/ link in WP theme conversion -->
-  <button type="button" class="icon-btn" id="accountBtn" aria-label="حسابي" title="حسابي" data-woo-slot="my-account"><span class="ms" aria-hidden="true">person</span></button>
+  <button type="button" class="icon-btn" id="accountBtn" aria-label="حسابي (قريباً)" title="حسابي" data-woo-slot="my-account"><span class="ms" aria-hidden="true">person</span></button>
   <a class="icon-btn desk-only" href="cart.html" aria-label="السلة"><span class="ms" aria-hidden="true">shopping_bag</span><span class="badge cartCount"></span></a>
  </div>
 </div></header>
@@ -237,12 +281,12 @@ function shell(){
   <a class="soc" href="${WHATSAPP}" target="_blank" rel="noopener" aria-label="واتساب الشارع">${SVG_WA}</a>
  </div>
  <div class="f-contact">
-  <a href="${TEL}"><span class="ms" aria-hidden="true">call</span><span dir="ltr">${PHONE}</span></a>
+  <a href="${TEL}"><span class="ms" aria-hidden="true">call</span><span dir="ltr" lang="en">${PHONE}</span></a>
   <span><span class="ms" aria-hidden="true">location_on</span>${ADDRESS}</span>
   <a href="${BOT}" target="_blank" rel="noopener"><span class="ms" aria-hidden="true">send</span><span dir="ltr">@Sharea_qombot</span></a>
  </div>
  <div class="f-bottom">
-  <div class="badges"><span class="ph-box" role="img" aria-label="مكان محجوز لشعار نماد الثقة الإلكتروني"></span><span class="ph-box" role="img" aria-label="مكان محجوز لشعار بوابة الدفع"></span></div>
+  <div class="badges"><span class="ph-box" aria-hidden="true"></span><span class="ph-box" aria-hidden="true"></span></div>
   <span class="copy">© الشارع ٢٠٢٦</span>
  </div>
 </div></footer>
@@ -301,7 +345,7 @@ function flyToCart(img){
  setTimeout(()=>{f.remove();Cart.badge(true)},440);
 }
 /* scroll reveal: 24px + scale, soft stagger (55ms per item in the same batch, max 220ms) */
-function observeReveal(root=document){const io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){const d=Math.min(n++*55,220);setTimeout(()=>en.target.classList.add('in'),d);io.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+function observeReveal(root=document){if(root._io)root._io.disconnect();const io=root._io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){const d=Math.min(n++*55,220);setTimeout(()=>en.target.classList.add('in'),d);io.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
 /* M3 ripple: one light handler for every pressable control, spreading from the exact touch point */
 document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.chip,.add,.fab-btn,.search-go,.f-btn,.stepper button,.icon-btn,.soc,.rm,.svc-tile,.channel,.navpill a,.desk-links a,.fab-menu a,.lang-menu [data-l]');
  if(!el||el.disabled||el.classList.contains('out')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
@@ -334,16 +378,19 @@ document.addEventListener('DOMContentLoaded',()=>{
   },{passive:true});
   new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('covering','is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
   addEventListener('resize',check);setTimeout(check,400);})();
- // add-to-cart buttons on cards
-
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
-  ev.preventDefault();nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i);setTimeout(()=>location.href=a.href,260)}));
+  nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i)}));
  // scroll behaviour
  const tb=document.getElementById('topbar');let ly=0;
  const onS=()=>{const y=scrollY;tb.classList.toggle('scrolled',y>40||document.body.classList.contains('sub'));const down=y>ly&&y>200;tb.classList.toggle('hide',down&&!document.querySelector('.toolbar'));nav.classList.toggle('mini',down);ly=y};
  addEventListener('scroll',onS,{passive:true});onS();
+ document.getElementById('accountBtn').addEventListener('click',()=>toast('قريباً عند إطلاق المتجر'));
+ /* other tabs and back/forward cache: refresh the badge and redraw cart/checkout from storage */
+ const resync=()=>{Cart.badge();if(typeof window.REDRAW==='function')window.REDRAW()};
+ addEventListener('storage',e=>{if(!e.key||e.key==='sharea-cart'||e.key==='sharea-coupon')resync()});
+ addEventListener('pageshow',e=>{if(e.persisted)resync()});
  // page script
  try{if(window.PAGE)window.PAGE()}finally{observeReveal();accordions()}
 });
