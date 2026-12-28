@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /checkout.html
+
+Sitemap: https://aslamyh0660.github.io/sharea-store-preview/sitemap.xml

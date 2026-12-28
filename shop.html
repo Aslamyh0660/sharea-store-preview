@@ -13,16 +13,25 @@
 <meta property="og:title" content="المتجر | الشارع">
 <meta property="og:description" content="كل منتجات متجر الشارع: مأكولات وتذكارات وملابس مع الشحن إلى جميع المدن الإيرانية.">
 <meta property="og:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
+<meta property="og:image:alt" content="شعار متجر الشارع">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="المتجر | الشارع">
+<meta name="twitter:description" content="كل منتجات متجر الشارع: مأكولات وتذكارات وملابس مع الشحن إلى جميع المدن الإيرانية.">
+<meta name="twitter:image" content="https://aslamyh0660.github.io/sharea-store-preview/logo-512.png">
 <meta property="og:url" content="https://aslamyh0660.github.io/sharea-store-preview/shop.html">
 <link rel="canonical" href="https://aslamyh0660.github.io/sharea-store-preview/shop.html">
+<script>document.documentElement.classList.add('js')</script>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
+<link rel="preload" href="NotoKufiArabic-VF-arabic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="ms-rounded.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="fonts.css">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
-<script src="app.js"></script>
+<script src="app.js" defer></script>
 </head>
 <body data-page="shop">
 <main>
-<section class="wrap page-head"><div class="crumb"><a href="index.html">الرئيسية</a><span class="ms flip" aria-hidden="true">chevron_left</span><span>المتجر</span></div><h1>المتجر</h1><p>مأكولات وتذكارات وملابس مختارة من كل إيران.</p></section>
+<section class="wrap page-head"><nav class="crumb" aria-label="مسار التنقل"><a href="index.html">الرئيسية</a><span class="ms flip" aria-hidden="true">chevron_left</span><span aria-current="page">المتجر</span></nav><h1>المتجر</h1><p>مأكولات وتذكارات وملابس مختارة من كل إيران.</p></section>
 <div class="toolbar"><div class="wrap">
   <label class="search"><span class="ms" aria-hidden="true">search</span><input id="q" type="search" placeholder="ابحث باسم المنتج أو الوصف أو الرمز…" autocomplete="off" aria-label="ابحث في المتجر"></label>
   <div class="chips" id="chips" role="group" aria-label="الأقسام"></div>
@@ -38,17 +47,18 @@
 <script>window.PAGE=()=>{
  const u=new URLSearchParams(location.search);let cat=u.get('c')||'all';
  const chips=document.getElementById('chips'),grid=document.getElementById('grid'),q=document.getElementById('q'),sort=document.getElementById('sort');
- if(!CATS.some(c=>c.id===cat))cat='all';
+ if(!CATS.some(c=>c.id===cat))cat='all';if(['best','low','high'].includes(u.get('sort')))sort.value=u.get('sort');
  q.value=u.get('q')||'';
  chips.innerHTML=[{id:'all',n:'الكل'}].concat(CATS).map(c=>`<button type="button" class="chip" data-c="${c.id}">${c.n}</button>`).join('');
  grid.innerHTML=skeleton(8);
  function draw(){chips.querySelectorAll('.chip').forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
-  const t=q.value.trim().toLowerCase();
-  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!t||[p.n,p.short,p.sku,(CATS.find(c=>c.id===p.c)||{}).n].join(' ').toLowerCase().includes(t)));
+  const t=norm(q.value);
+  let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!t||norm([p.n,p.m,p.short,p.sku,p.desc,(CATS.find(c=>c.id===p.c)||{}).n].join(' ')).includes(t)));
   if(sort.value==='low')L.sort((a,b)=>a.p-b.p);if(sort.value==='high')L.sort((a,b)=>b.p-a.p);if(sort.value==='best')L.sort((a,b)=>(b.best||0)-(a.best||0));
-  grid.innerHTML=L.map(card).join('');grid.setAttribute('aria-busy','false');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=ar(L.length)+' منتج';observeReveal(grid)}
- chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;history.replaceState(null,'',cat==='all'?'shop.html':'shop.html?c='+cat);draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
- document.getElementById('reset').onclick=()=>{q.value='';cat='all';history.replaceState(null,'','shop.html');draw()};
+  grid.innerHTML=L.map(card).join('');grid.setAttribute('aria-busy','false');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=countLabel(L.length);observeReveal(grid);sync()}
+ function sync(){const p=new URLSearchParams();if(cat!=='all')p.set('c',cat);if(q.value.trim())p.set('q',q.value.trim());if(sort.value!=='best')p.set('sort',sort.value);const s=p.toString();history.replaceState(null,'','shop.html'+(s?'?'+s:''))}
+ chips.onclick=e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;draw();b.scrollIntoView({inline:'center',behavior:'smooth',block:'nearest'})};
+ document.getElementById('reset').onclick=()=>{q.value='';cat='all';draw()};
  q.oninput=draw;sort.onchange=draw;setTimeout(draw,250);
 };</script>
 </body>
