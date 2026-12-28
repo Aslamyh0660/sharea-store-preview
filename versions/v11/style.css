@@ -471,7 +471,7 @@ body.pdp .fab{bottom:calc(104px + env(safe-area-inset-bottom))}
 
 /* FAB: hides while scrolling on phones so it never sits on links */
 @media (max-width:899px){
-  .fab{left:12px;transition:opacity .2s var(--ease),transform .2s var(--ease)}
+  .fab{left:12px;transition:opacity .18s var(--ease),transform .18s var(--ease)}
   .fab.is-scrolling:not(.menu-open){opacity:0;transform:translateY(12px);pointer-events:none}
 }
 
