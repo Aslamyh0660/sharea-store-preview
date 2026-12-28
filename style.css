@@ -997,3 +997,10 @@ body.pdp .tb-end .desk-only{display:grid}
 .card .price .n{white-space:nowrap}
 .card.sale .price .now{flex-wrap:wrap;white-space:normal;column-gap:3px;gap:0 3px}
 @media (max-width:339px){.card .row{flex-wrap:wrap;row-gap:6px}.card .price{flex-basis:100%}}
+/* ===================== v19: toast ===================== */
+/* a fixed box anchored at left:50% shrinks to 50vw; give it its own width so short messages stay one line */
+.toast{width:max-content;max-width:calc(100vw - 32px);padding:12px 18px;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:10px;white-space:normal;text-align:center;line-height:1.4;box-sizing:border-box}
+.toast .ms,.toast a{flex:none;white-space:nowrap}
+body.pdp .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
+/* phones: the floating support button sits 98–160px from the bottom, so the toast goes just above it */
+@media (max-width:899px){.toast{bottom:calc(164px + env(safe-area-inset-bottom))}body.pdp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}}
