@@ -87,31 +87,42 @@ const PRODUCTS=[
   short:'تمور مختارة في علبة فاخرة مقسمة.',
   desc:'تمور مختارة في علبة فاخرة مقسمة. منتج أصلي يختاره فريق الشارع بنفسه من أفضل المصادر. يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.',
   attrs:{'الوزن / الحجم':['٢٤ حبة'],'بلد المنشأ':['بم، إيران']}},
- {id:'abaya-gold',sku:'SH-013',c:'clothing',n:'عباءة سوداء بتطريز ذهبي',m:'مقاس حر',p:2800000,img:'p_abaya',t:'جديد',best:1,
+ {id:'abaya-gold',sku:'SH-013',c:'clothing',n:'عباءة سوداء بتطريز ذهبي',m:'L · XL · XXL',p:2800000,img:'p_abaya',t:'جديد',best:1,
   short:'عباءة سوداء أنيقة بتطريز ذهبي ناعم على الأكمام.',
   desc:'عباءة سوداء أنيقة بتطريز ذهبي ناعم على الأكمام، قماش خفيف مريح.',
-  attrs:{'المقاس':['مقاس حر'],'بلد المنشأ':['إيران']}},
+  attrs:{'المقاس':['L','XL','XXL'],'اللون':['أسود مع ذهبي','أسود مع فضي'],'بلد المنشأ':['إيران']}},
  {id:'termeh-scarf',sku:'SH-014',c:'clothing',n:'وشاح حرير بنقش ترمه',m:'٩٠×٩٠ سم',p:950000,img:'p_scarf',
   short:'وشاح حريري بنقوش الترمه الإيرانية بالكحلي والفيروزي والذهبي.',
   desc:'وشاح حريري بنقوش الترمه الإيرانية بالكحلي والفيروزي والذهبي.',
   attrs:{'المقاس':['٩٠×٩٠ سم'],'بلد المنشأ':['إيران']}},
 ];
-/* Variations (WooCommerce variable product): label, price, sku, def = default.
-   Single-option products get one default variation. Prices of non-default options are SAMPLE values. */
-const VAR={'saffron-sargol':[['٢٫٣ غرام',760000],['٤٫٦ غرام',1450000,1],['١٠ غرام',3050000]],
- 'sohan-pistachio':[['٢٥٠ غرام',350000],['٥٠٠ غرام',650000,1],['١ كيلو',1250000]],
- 'dates-mazafati':[['٥٠٠ غرام',230000],['١ كيلو',420000,1]],
- 'rosewater-qamsar':[['١ لتر',180000,1],['٢ لتر',340000]],
- 'sharea-box':[['٤ أصناف',2350000,1],['٦ أصناف',3400000]],
- 'saffron-negin':[['٢٫٣ غرام',780000,1],['٤٫٦ غرام',1500000]],
- 'gaz-esfahan':[['٤٠٠ غرام',540000,1],['٨٠٠ غرام',1040000]],
- 'mina-plate':[['٢٠ سم',1250000,1],['٣٠ سم',2100000]]};
-PRODUCTS.forEach(x=>{const L=VAR[x.id]||[[(x.attrs['الوزن / الحجم']||x.attrs['المقاس']||[x.m])[0],x.p,1]];
- x.variations=L.map((v,i)=>({label:v[0],p:v[1],sku:x.sku+'-'+(i+1),def:!!v[2]}));
- const d=x.variations.find(v=>v.def)||x.variations[0];d.def=true;x.p=d.p});
+/* WooCommerce variable products — SAMPLE DATA ONLY.
+   options    = the product's attributes "used for variations" (row order + values). Any number of rows: 0, 1, 2, 3…
+   variations = every combination with its own price (p), sku and stock (0 = out of stock); def = default.
+   In WordPress both come automatically from the product's Attributes + Variations; the page code never looks at
+   product, category or attribute names. Products without options are simple products (one price, no chip rows).
+   Compact form here: [values in option order], price, stock, default? */
+const OPT={
+ 'saffron-sargol':{o:[['الوزن / الحجم',['٢٫٣ غرام','٤٫٦ غرام','١٠ غرام']]],v:[[['٢٫٣ غرام'],760000,8],[['٤٫٦ غرام'],1450000,12,1],[['١٠ غرام'],3050000,0]]},
+ 'sohan-pistachio':{o:[['الوزن / الحجم',['٢٥٠ غرام','٥٠٠ غرام','١ كيلو']]],v:[[['٢٥٠ غرام'],350000,9],[['٥٠٠ غرام'],650000,14,1],[['١ كيلو'],1250000,6]]},
+ 'dates-mazafati':{o:[['الوزن / الحجم',['٥٠٠ غرام','١ كيلو']]],v:[[['٥٠٠ غرام'],230000,0],[['١ كيلو'],420000,11,1]]},
+ 'rosewater-qamsar':{o:[['الوزن / الحجم',['١ لتر','٢ لتر']]],v:[[['١ لتر'],180000,20,1],[['٢ لتر'],340000,7]]},
+ 'sharea-box':{o:[['الوزن / الحجم',['٤ أصناف','٦ أصناف']]],v:[[['٤ أصناف'],2350000,5,1],[['٦ أصناف'],3400000,3]]},
+ 'saffron-negin':{o:[['الوزن / الحجم',['٢٫٣ غرام','٤٫٦ غرام']]],v:[[['٢٫٣ غرام'],780000,10,1],[['٤٫٦ غرام'],1500000,4]]},
+ 'gaz-esfahan':{o:[['الوزن / الحجم',['٤٠٠ غرام','٨٠٠ غرام']]],v:[[['٤٠٠ غرام'],540000,12,1],[['٨٠٠ غرام'],1040000,5]]},
+ 'mina-plate':{o:[['الوزن / الحجم',['٢٠ سم','٣٠ سم']]],v:[[['٢٠ سم'],1250000,4,1],[['٣٠ سم'],2100000,2]]},
+ 'abaya-gold':{o:[['المقاس',['L','XL','XXL']],['اللون',['أسود مع ذهبي','أسود مع فضي']]],
+  v:[[['L','أسود مع ذهبي'],2800000,5,1],[['L','أسود مع فضي'],2800000,3],[['XL','أسود مع ذهبي'],2800000,4],[['XL','أسود مع فضي'],2800000,2],[['XXL','أسود مع ذهبي'],2950000,2],[['XXL','أسود مع فضي'],2950000,0]]}};
+PRODUCTS.forEach(x=>{const d=OPT[x.id];
+ x.options=d?d.o.map(([name,values])=>({name,values})):[];
+ x.variations=d?d.v.map((v,i)=>({attrs:Object.fromEntries(x.options.map((o,k)=>[o.name,v[0][k]])),p:v[1],sku:x.sku+'-'+(i+1),stock:v[2],def:!!v[3]}))
+  :[{attrs:{},p:x.p,sku:x.sku,stock:10,def:true}];
+ x.variations.forEach(v=>v.label=x.options.map(o=>v.attrs[o.name]).join(' · '));
+ const dv=x.variations.find(v=>v.def&&v.stock>0)||x.variations.find(v=>v.stock>0)||x.variations[0];x.variations.forEach(v=>v.def=v===dv);x.p=dv.p});
 /* Homepage slots: isNew -> «وصل حديثاً» ([recent_products]); feature -> «عرض خاص» ([featured_product]) */
 ['abaya-gold','tasbih-set','gaz-esfahan','attar-rose'].forEach(id=>{const x=PRODUCTS.find(p=>p.id===id);if(x)x.isNew=true});
-(PRODUCTS.find(p=>p.id==='termeh-scarf')||{}).feature=true;
+/* Featured ★ (preview: 3 products so the slider can be tested; with 1 featured product the slider hides itself) */
+['termeh-scarf','silk-rug-mina','saffron-negin'].forEach(id=>{const x=PRODUCTS.find(p=>p.id===id);if(x)x.feature=true});
 /* Sample WooCommerce fields for the homepage slots (preview data only):
    sales = total_sales, date = post_date (published), oldPrice = regular_price when the product is on sale (p = sale_price) */
 {const S={'saffron-sargol':48,'sohan-pistachio':41,'dates-mazafati':36,'rosewater-qamsar':30,'sharea-box':27,'tasbih-set':22,'saffron-negin':18,'gaz-esfahan':15,'attar-rose':11,'dates-box':9,'silk-rug-mina':6,'mina-plate':4,'abaya-gold':3,'termeh-scarf':2};
@@ -121,7 +132,11 @@ PRODUCTS.forEach(x=>{const L=VAR[x.id]||[[(x.attrs['الوزن / الحجم']||x
 /* storage note only for food; gifts/clothing get a packing note */
 PRODUCTS.forEach(x=>{if(x.c!=='food')x.desc=x.desc.replace('يُحفظ في مكان بارد وجاف بعيداً عن الضوء والرطوبة.','يُغلف بعناية ويُشحن في علبة هدية.')});
 const defVar=x=>x.variations.find(v=>v.def)||x.variations[0];
-const varOf=(x,label)=>x.variations.find(v=>v.label===label)||defVar(x);
+/* generic variation helpers: a selection is {attribute name: value} */
+const matchVar=(x,sel)=>x.variations.find(v=>x.options.every(o=>v.attrs[o.name]===sel[o.name]));
+const varOf=(x,s)=>{if(s&&typeof s==='object')return matchVar(x,s)||defVar(x);if(typeof s==='string'){const m=x.variations.find(v=>v.label===s);if(m)return m}return defVar(x)};
+const selLabel=(x,v)=>x.options.length?x.options.map(o=>o.name+': '+v.attrs[o.name]).join(' · '):x.m;
+const inStock=v=>!!v&&v.stock>0;
 const SHIP_NOTE='الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.';
 const SHIP_FEE=90000; /* sample shipping fee for the preview */
 const ar=n=>Number(n).toLocaleString('ar-EG');
@@ -138,10 +153,11 @@ function countLabel(n){if(n===1)return 'منتج واحد';if(n===2)return 'من
 const Cart={
  get(){let c;try{c=JSON.parse(localStorage.getItem('sharea-cart'))}catch(e){c=null}
   if(!Array.isArray(c))return[];
-  return c.filter(x=>x&&byId(x.id)&&Number.isFinite(+x.q)&&+x.q>0).map(x=>{const p=byId(x.id),o=varOf(p,x.o).label;return{k:x.id+'|'+o,id:x.id,o,q:Math.min(99,Math.max(1,Math.floor(+x.q)))}})},
+  return c.filter(x=>x&&byId(x.id)&&Number.isFinite(+x.q)&&+x.q>0).map(x=>{const p=byId(x.id),v=varOf(p,x.a||x.o);return{k:[x.id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),id:x.id,a:{...v.attrs},o:selLabel(p,v),q:Math.min(99,Math.max(1,Math.floor(+x.q)))}})},
  set(c){try{localStorage.setItem('sharea-cart',JSON.stringify(c))}catch(e){}Cart.badge()},
- add(id,q=1,o){const p=byId(id);if(!p)return;o=varOf(p,o).label;const c=Cart.get(),k=id+'|'+o,f=c.find(x=>x.k===k);f?f.q=Math.min(99,f.q+q):c.push({k,id,q:Math.min(99,q),o});Cart.set(c)},
- price(x){const p=byId(x.id);return p?varOf(p,x.o).p:0},
+ /* key = id + every selected value in option order, so two combinations never merge */
+ add(id,q=1,sel){const p=byId(id);if(!p)return false;const v=varOf(p,sel);if(!inStock(v))return false;const c=Cart.get(),k=[id].concat(p.options.map(o=>v.attrs[o.name])).join('|'),f=c.find(x=>x.k===k);f?f.q=Math.min(99,f.q+q):c.push({k,id,a:{...v.attrs},o:selLabel(p,v),q:Math.min(99,q)});Cart.set(c);return true},
+ price(x){const p=byId(x.id);return p?varOf(p,x.a||x.o).p:0},
  count(){return Cart.get().reduce((a,b)=>a+b.q,0)},
  total(){return Cart.get().reduce((a,b)=>a+Cart.price(b)*b.q,0)},
  badge(bump){document.querySelectorAll('.cartCount').forEach(e=>{const n=Cart.count();e.textContent=ar(n);e.style.display=n?'':'none';if(bump){e.classList.remove('bump');void e.offsetWidth;e.classList.add('bump')}})}
@@ -235,13 +251,27 @@ function popup(panel,btn,onOpen,trap,noLock){
  let last=null,tm=0;
  const setInert=v=>{if(!trap)return;[...document.body.children].forEach(el=>{if(el!==panel&&el.tagName!=='SCRIPT'){if(v)el.setAttribute('inert','');else el.removeAttribute('inert')}})};
  const open=()=>{clearTimeout(tm);last=document.activeElement;panel.hidden=false;requestAnimationFrame(()=>panel.classList.add('open'));btn.setAttribute('aria-expanded','true');if(!noLock)lockScroll(true);setInert(true);onOpen&&onOpen()};
- const close=()=>{if(panel.hidden)return;panel.classList.remove('open');btn.setAttribute('aria-expanded','false');setInert(false);if(!noLock)lockScroll(false);clearTimeout(tm);tm=setTimeout(()=>{panel.hidden=true},200);(last||btn).focus()};
+ const close=()=>{if(panel.hidden)return;panel.classList.remove('open');btn.setAttribute('aria-expanded','false');setInert(false);if(!noLock)lockScroll(false);clearTimeout(tm);tm=setTimeout(()=>{panel.hidden=true},260);(last||btn).focus()};
  btn.addEventListener('click',e=>{e.stopPropagation();panel.hidden||!panel.classList.contains('open')?open():close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)close()});
  document.addEventListener('click',e=>{if(!panel.hidden&&!panel.contains(e.target)&&!btn.contains(e.target))close()});
  return {open,close};
 }
 /* ---- behaviours ---- */
+/* ---- motion helpers (v12): one wavy loader everywhere, number pop ---- */
+function wavyLoader(){return '<svg class="wavy" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><path d="M34.50,20.00 L35.53,21.02 L35.86,22.09 L35.26,23.04 L34.01,23.75 L32.73,24.32 L32.01,24.97 L32.05,25.94 L32.56,27.25 L32.94,28.65 L32.69,29.74 L31.70,30.26 L30.25,30.25 L28.86,30.10 L27.91,30.31 L27.47,31.17 L27.25,32.56 L26.88,33.96 L26.12,34.78 L25.00,34.73 L23.75,34.01 L22.62,33.18 L21.70,32.89 L20.88,33.41 L20.00,34.50 L18.98,35.53 L17.91,35.86 L16.96,35.26 L16.25,34.01 L15.68,32.73 L15.03,32.01 L14.06,32.05 L12.75,32.56 L11.35,32.94 L10.26,32.69 L9.74,31.70 L9.75,30.25 L9.90,28.86 L9.69,27.91 L8.83,27.47 L7.44,27.25 L6.04,26.88 L5.22,26.12 L5.27,25.00 L5.99,23.75 L6.82,22.62 L7.11,21.70 L6.59,20.88 L5.50,20.00 L4.47,18.98 L4.14,17.91 L4.74,16.96 L5.99,16.25 L7.27,15.68 L7.99,15.03 L7.95,14.06 L7.44,12.75 L7.06,11.35 L7.31,10.26 L8.30,9.74 L9.75,9.75 L11.14,9.90 L12.09,9.69 L12.53,8.83 L12.75,7.44 L13.12,6.04 L13.88,5.22 L15.00,5.27 L16.25,5.99 L17.38,6.82 L18.30,7.11 L19.12,6.59 L20.00,5.50 L21.02,4.47 L22.09,4.14 L23.04,4.74 L23.75,5.99 L24.32,7.27 L24.97,7.99 L25.94,7.95 L27.25,7.44 L28.65,7.06 L29.74,7.31 L30.26,8.30 L30.25,9.75 L30.10,11.14 L30.31,12.09 L31.17,12.53 L32.56,12.75 L33.96,13.12 L34.78,13.88 L34.73,15.00 L34.01,16.25 L33.18,17.38 L32.89,18.30 L33.41,19.12 L34.50,20.00Z"/></svg>'}
+function popEl(el){if(!el)return;el.classList.remove('pop');void el.offsetWidth;el.classList.add('pop')}
+/* accordions: smooth height + fade (services rows, FAQ, product info) */
+function accordions(){const rm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const T=v=>parseFloat(getComputedStyle(document.documentElement).getPropertyValue(v))||260,STD='cubic-bezier(.2,0,0,1)';
+ const tog=(d,open)=>{if(d._a){d._a.cancel();d._a=null}const s=d.querySelector('summary'),body=[...d.children].filter(c=>c!==s),h0=d.offsetHeight,o={duration:T('--t-med'),easing:STD};
+  d.style.overflow='hidden';
+  if(open){if(d.classList.contains('svc-row'))document.querySelectorAll('details.svc-row[open]').forEach(x=>{if(x!==d&&!x.classList.contains('closing'))tog(x,false)});
+   d.classList.remove('closing');d.open=true;const h1=d.offsetHeight;d._a=d.animate({height:[h0+'px',h1+'px']},o);body.forEach(c=>c.animate([{opacity:0},{opacity:1}],o));
+   d._a.onfinish=()=>{d.style.overflow='';d._a=null}}
+  else{d.classList.add('closing');const h1=s.offsetHeight+(d.offsetHeight-d.clientHeight);d._a=d.animate({height:[h0+'px',h1+'px']},o);body.forEach(c=>c.animate([{opacity:1},{opacity:0}],o));
+   d._a.onfinish=()=>{d.open=false;d.classList.remove('closing');d.style.overflow='';d._a=null}}};
+ document.querySelectorAll('details.svc-row, .acc details').forEach(d=>d.querySelector('summary').addEventListener('click',e=>{if(rm())return;e.preventDefault();tog(d,!(d.open&&!d.classList.contains('closing')))}))}
 function toast(t,html){const e=document.getElementById('toast');if(html)e.innerHTML=t;else e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),2200)}
 function flyToCart(img){
  const cand=[document.querySelector('.navpill a[href="cart.html"]'),document.querySelector('.tb-end a[href="cart.html"]')],target=cand.find(el=>el&&el.offsetParent!==null&&getComputedStyle(el).display!=='none');
@@ -249,7 +279,7 @@ function flyToCart(img){
  const r=img.getBoundingClientRect(),t=target.getBoundingClientRect(),f=img.cloneNode();
  f.className='fly';f.style.left=r.left+r.width/2-28+'px';f.style.top=r.top+r.height/2-28+'px';document.body.appendChild(f);
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-14+'px';f.style.top=t.top+4+'px';f.style.width=f.style.height='28px';f.style.opacity='.4'});
- setTimeout(()=>{f.remove();Cart.badge(true)},760);
+ setTimeout(()=>{f.remove();Cart.badge(true)},440);
 }
 function observeReveal(root=document){const io=new IntersectionObserver(es=>es.forEach((en,k)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('in'),(k%4)*50);io.unobserve(en.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
 function skeleton(n){return Array.from({length:n},()=>'<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div>').join('')}
@@ -278,17 +308,17 @@ document.addEventListener('DOMContentLoaded',()=>{
   addEventListener('resize',check);setTimeout(check,400);})();
  // add-to-cart buttons on cards
  document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(!b)return;e.preventDefault();
-  Cart.add(b.dataset.id,1);flyToCart(b.closest('.card')?.querySelector('img'));
-  b.classList.add('done');b.innerHTML='<span class="ms" aria-hidden="true">check</span>';if(navigator.vibrate)navigator.vibrate(12);
+  if(!Cart.add(b.dataset.id,1)){toast('غير متوفر حالياً');return}flyToCart(b.closest('.card')?.querySelector('img'));
+  b.classList.add('done');b.innerHTML='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';if(navigator.vibrate)navigator.vibrate(12);
   setTimeout(()=>{b.classList.remove('done');b.innerHTML='<span class="ms" aria-hidden="true">add_shopping_cart</span>'},1400)});
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
-  ev.preventDefault();nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i);setTimeout(()=>location.href=a.href,300)}));
+  ev.preventDefault();nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i);setTimeout(()=>location.href=a.href,260)}));
  // scroll behaviour
  const tb=document.getElementById('topbar');let ly=0;
  const onS=()=>{const y=scrollY;tb.classList.toggle('scrolled',y>40||document.body.classList.contains('sub'));const down=y>ly&&y>200;tb.classList.toggle('hide',down&&!document.querySelector('.toolbar'));nav.classList.toggle('mini',down);ly=y};
  addEventListener('scroll',onS,{passive:true});onS();
  // page script
- try{if(window.PAGE)window.PAGE()}finally{observeReveal()}
+ try{if(window.PAGE)window.PAGE()}finally{observeReveal();accordions()}
 });

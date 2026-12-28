@@ -50,7 +50,7 @@
    <button type="submit" class="btn btn-gold"><span class="ms" aria-hidden="true">check</span>تسجيل الطلب</button>
   </form>
   <div class="sum co-done" id="coDone" tabindex="-1" role="status" hidden>
-   <div class="ok-ic"><span class="ms" aria-hidden="true">check</span></div>
+   <div class="ok-badge" aria-hidden="true"><svg class="ok-shape" viewBox="0 0 1 1"><path d="M0.500,0.000 L0.526,0.008 L0.550,0.029 L0.571,0.055 L0.590,0.077 L0.610,0.089 L0.633,0.089 L0.662,0.079 L0.693,0.067 L0.724,0.061 L0.750,0.067 L0.768,0.087 L0.779,0.117 L0.784,0.150 L0.789,0.179 L0.800,0.200 L0.821,0.211 L0.850,0.216 L0.883,0.221 L0.913,0.232 L0.933,0.250 L0.939,0.276 L0.933,0.307 L0.921,0.338 L0.911,0.366 L0.910,0.390 L0.923,0.410 L0.945,0.429 L0.972,0.450 L0.992,0.474 L1.000,0.500 L0.992,0.526 L0.972,0.550 L0.945,0.571 L0.923,0.590 L0.910,0.610 L0.911,0.633 L0.921,0.662 L0.933,0.693 L0.939,0.724 L0.933,0.750 L0.913,0.768 L0.883,0.779 L0.850,0.784 L0.821,0.789 L0.800,0.800 L0.789,0.821 L0.784,0.850 L0.779,0.883 L0.768,0.913 L0.750,0.933 L0.724,0.939 L0.693,0.933 L0.662,0.921 L0.633,0.911 L0.610,0.910 L0.590,0.923 L0.571,0.945 L0.550,0.972 L0.526,0.992 L0.500,1.000 L0.474,0.992 L0.450,0.972 L0.429,0.945 L0.410,0.923 L0.390,0.910 L0.366,0.911 L0.338,0.921 L0.307,0.933 L0.276,0.939 L0.250,0.933 L0.232,0.913 L0.221,0.883 L0.216,0.850 L0.211,0.821 L0.200,0.800 L0.179,0.789 L0.150,0.784 L0.117,0.779 L0.087,0.768 L0.067,0.750 L0.061,0.724 L0.067,0.693 L0.079,0.662 L0.089,0.633 L0.089,0.610 L0.077,0.590 L0.055,0.571 L0.029,0.550 L0.008,0.526 L0.000,0.500 L0.008,0.474 L0.029,0.450 L0.055,0.429 L0.077,0.410 L0.089,0.390 L0.089,0.366 L0.079,0.338 L0.067,0.307 L0.061,0.276 L0.067,0.250 L0.087,0.232 L0.117,0.221 L0.150,0.216 L0.179,0.211 L0.200,0.200 L0.211,0.179 L0.216,0.150 L0.221,0.117 L0.232,0.087 L0.250,0.067 L0.276,0.061 L0.307,0.067 L0.338,0.079 L0.366,0.089 L0.390,0.089 L0.410,0.077 L0.429,0.055 L0.450,0.029 L0.474,0.008 Z"/></svg><svg class="tick" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
    <b>يُسجَّل طلبك الآن</b>
    <p class="muted">بعدها تنتقل إلى بوابة الدفع الآمنة لإتمام الدفع.</p>
    <a class="btn btn-line" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>متابعة التسوق</a>
@@ -70,7 +70,9 @@ window.PAGE=()=>{if(new URLSearchParams(location.search).get('demo')==='1')seed(
   if(!/^09\d{9}$/.test(ph.value)){er.hidden=false;ph.setAttribute('aria-invalid','true');ph.focus();return}
   if(!/^\d{10}$/.test(pc.value)){pe.hidden=false;pc.setAttribute('aria-invalid','true');pc.focus();return}
   if(!f.checkValidity()){f.reportValidity();return}
-  f.hidden=true;const d=document.getElementById('coDone');d.hidden=false;d.focus();
-  document.querySelectorAll('.flow-steps li').forEach(li=>{li.classList.add('on');li.classList.remove('cur');li.removeAttribute('aria-current');li.querySelector('span').textContent='✓'})}};</script>
+  const sb=f.querySelector('button[type=submit]');if(sb.classList.contains('loading'))return;
+  const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;sb.classList.add('loading');sb.disabled=true;sb.setAttribute('aria-busy','true');sb.innerHTML=wavyLoader()+'<span>تسجيل الطلب</span>';
+  setTimeout(()=>{f.hidden=true;const d=document.getElementById('coDone');d.hidden=false;d.focus();
+  document.querySelectorAll('.flow-steps li').forEach(li=>{li.classList.add('on');li.classList.remove('cur');li.removeAttribute('aria-current');li.querySelector('span').textContent='✓'})},rm?0:700)}};</script>
 </body>
 </html>

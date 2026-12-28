@@ -62,9 +62,11 @@
  q.oninput=draw;sort.onchange=draw;setTimeout(draw,250);
  function submitSearch(e){if(e)e.preventDefault();
   if(!q.value.trim()){q.focus({preventScroll:true});return}
-  draw();q.blur();const rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const t=document.getElementById('empty').hidden?document.querySelector('.sortbar'):document.getElementById('empty');
-  t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})}
+  q.blur();const rm=matchMedia('(prefers-reduced-motion: reduce)').matches,go=document.getElementById('qGo');
+  if(go.classList.contains('loading'))return;go.classList.add('loading');go.setAttribute('aria-busy','true');go.innerHTML=wavyLoader();
+  setTimeout(()=>{draw();go.classList.remove('loading');go.removeAttribute('aria-busy');go.innerHTML='<span class="ms" aria-hidden="true">search</span>';
+   const t=document.getElementById('empty').hidden?document.querySelector('.sortbar'):document.getElementById('empty');
+   t.scrollIntoView({behavior:rm?'auto':'smooth',block:'start'})},rm?0:300)}
  document.getElementById('searchForm').addEventListener('submit',submitSearch);
  if(u.get('focus')==='1'){const f=()=>{q.focus({preventScroll:true});q.scrollIntoView({block:'center',behavior:'instant'})};f();setTimeout(f,60)}
 };</script>

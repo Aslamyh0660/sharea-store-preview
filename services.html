@@ -45,7 +45,7 @@
 <p class="svc-more">لأي سؤال آخر: <a href="support.html">صفحة الدعم</a></p></section>
 </main>
 <script>window.PAGE=()=>{const rows=[...document.querySelectorAll('details.svc-row')];
- rows.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)rows.forEach(o=>{if(o!==d&&o.open)o.open=false})}));
+ rows.forEach(d=>d.addEventListener('toggle',()=>{if(d.open)rows.forEach(o=>{if(o!==d&&o.open&&!o.classList.contains('closing'))o.open=false})}));
  const go=()=>{if(!location.hash)return;let e=null;try{e=document.getElementById(decodeURIComponent(location.hash.slice(1)))}catch(err){}
   if(e&&e.matches('details.svc-row')){rows.forEach(o=>o.classList.remove('hl'));e.open=true;e.classList.add('in','hl');setTimeout(()=>e.scrollIntoView({behavior:'smooth',block:'center'}),200)}};
  go();addEventListener('hashchange',go)};</script>

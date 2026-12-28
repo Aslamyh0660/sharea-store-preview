@@ -54,8 +54,8 @@
    <div class="c-acts"><button type="button" class="rm" data-rm="${i}" aria-label="حذف ${p.n}"><span class="ms" aria-hidden="true">delete</span></button>
    <div class="stepper"><button type="button" data-m="${i}" aria-label="إنقاص" ${x.q<=1?'disabled':''}><span class="ms" aria-hidden="true">remove</span></button><span>${ar(x.q)}</span><button type="button" data-p="${i}" aria-label="زيادة" ${x.q>=99?'disabled':''}><span class="ms" aria-hidden="true">add</span></button></div></div></div>`}).join('');
   document.getElementById('sub').textContent=ar(Cart.total())+' تومان';document.getElementById('tot').textContent=ar(Cart.total())+' تومان'}
- box.onclick=e=>{const c=Cart.get(),b=e.target.closest('button');if(!b)return;
-  if(b.dataset.rm)c.splice(+b.dataset.rm,1);if(b.dataset.p){const k=+b.dataset.p;c[k].q=Math.min(99,c[k].q+1)}if(b.dataset.m){const k=+b.dataset.m;if(c[k].q>1)c[k].q--}Cart.set(c);draw()};
+ box.onclick=e=>{const c=Cart.get(),b=e.target.closest('button');if(!b)return;let pk=-1;
+  if(b.dataset.rm)c.splice(+b.dataset.rm,1);if(b.dataset.p){const k=+b.dataset.p;c[k].q=Math.min(99,c[k].q+1);pk=k}if(b.dataset.m){const k=+b.dataset.m;if(c[k].q>1){c[k].q--;pk=k}}Cart.set(c);draw();if(pk>=0){const s=box.querySelectorAll('.stepper>span')[pk];if(s)popEl(s)}};
  draw();
 };</script>
 </body>
