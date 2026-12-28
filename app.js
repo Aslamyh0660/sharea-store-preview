@@ -164,11 +164,14 @@ const Cart={
 };
 
 /* ---- product card ---- */
+/* cards never add to the cart: every available product opens its page first (simple or variable); add to cart happens only on product.html */
+const isAllOut=x=>!x.variations.some(v=>v.stock>0);
 function card(x){return `<article class="card rv">
  <a href="product.html?id=${x.id}" class="ph"><img src="${x.img}.webp" alt="${x.n}" loading="lazy" width="800" height="800" sizes="(max-width:600px) 50vw, (max-width:899px) 33vw, 25vw">${x.t?`<span class="tag">${x.t}</span>`:''}</a>
  <div class="info"><a href="product.html?id=${x.id}"><h3>${x.n}</h3></a><span class="meta">${x.m}</span>
  <div class="row"><span class="price">${ar(x.p)}<small>تومان</small></span>
- <button type="button" class="add" aria-label="أضف إلى السلة" data-id="${x.id}"><span class="ms">add_shopping_cart</span></button></div></div></article>`}
+ ${isAllOut(x)?'<button type="button" class="add" disabled aria-disabled="true" aria-label="غير متوفر حالياً"><span class="ms" aria-hidden="true">block</span></button>'
+   :`<a class="add is-opt" href="product.html?id=${x.id}" aria-label="عرض التفاصيل والطلب" title="عرض التفاصيل والطلب"><span class="ms" aria-hidden="true">arrow_back</span></a>`}</div></div></article>`}
 
 /* ---- shell ---- */
 const NAV=[['home','index.html','home','الرئيسية'],['shop','shop.html','storefront','المتجر'],['services','services.html','support_agent','الخدمات'],['cart','cart.html','shopping_bag','السلة']];
@@ -281,7 +284,16 @@ function flyToCart(img){
  requestAnimationFrame(()=>{f.style.left=t.left+t.width/2-14+'px';f.style.top=t.top+4+'px';f.style.width=f.style.height='28px';f.style.opacity='.4'});
  setTimeout(()=>{f.remove();Cart.badge(true)},440);
 }
-function observeReveal(root=document){const io=new IntersectionObserver(es=>es.forEach((en,k)=>{if(en.isIntersecting){setTimeout(()=>en.target.classList.add('in'),(k%4)*50);io.unobserve(en.target)}}),{threshold:.1,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+/* scroll reveal: 24px + scale, soft stagger (55ms per item in the same batch, max 220ms) */
+function observeReveal(root=document){const io=new IntersectionObserver(es=>{let n=0;es.forEach(en=>{if(en.isIntersecting){const d=Math.min(n++*55,220);setTimeout(()=>en.target.classList.add('in'),d);io.unobserve(en.target)}})},{threshold:.08,rootMargin:'0px 0px -30px 0px'});root.querySelectorAll('.rv:not(.in)').forEach(el=>io.observe(el))}
+/* M3 ripple: one light handler for every pressable control, spreading from the exact touch point */
+document.addEventListener('pointerdown',e=>{const el=e.target.closest('.btn,.chip,.add,.fab-btn,.search-go,.f-btn,.stepper button,.icon-btn,.soc,.rm,.svc-tile,.channel,.navpill a,.desk-links a,.fab-menu a,.lang-menu [data-l]');
+ if(!el||el.disabled||el.classList.contains('out')||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+ if(getComputedStyle(el).position==='static')el.style.position='relative';
+ let h=el.querySelector(':scope>.rpl-host');if(!h){h=document.createElement('span');h.className='rpl-host';h.setAttribute('aria-hidden','true');el.prepend(h)}
+ const r=el.getBoundingClientRect(),d=Math.max(r.width,r.height),s=document.createElement('span');s.className='rpl';
+ s.style.width=s.style.height=d+'px';s.style.left=(e.clientX-r.left-d/2)+'px';s.style.top=(e.clientY-r.top-d/2)+'px';h.appendChild(s);
+ s.addEventListener('animationend',()=>s.remove())},{passive:true});
 function skeleton(n){return Array.from({length:n},()=>'<div class="card sk" aria-hidden="true"><div class="ph"></div><div class="info"><i></i><i></i><i></i></div></div>').join('')}
 
 document.addEventListener('DOMContentLoaded',()=>{
@@ -307,10 +319,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('covering','is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
   addEventListener('resize',check);setTimeout(check,400);})();
  // add-to-cart buttons on cards
- document.addEventListener('click',e=>{const b=e.target.closest('.add[data-id]');if(!b)return;e.preventDefault();
-  if(!Cart.add(b.dataset.id,1)){toast('غير متوفر حالياً');return}flyToCart(b.closest('.card')?.querySelector('img'));
-  b.classList.add('done');b.innerHTML='<svg class="tick" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';if(navigator.vibrate)navigator.vibrate(12);
-  setTimeout(()=>{b.classList.remove('done');b.innerHTML='<span class="ms" aria-hidden="true">add_shopping_cart</span>'},1400)});
+
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
