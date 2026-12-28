@@ -188,6 +188,11 @@ function norm(s){return normDigits(String(s||'')).toLowerCase().replace(/[٫,]/g
  .split(' ').map(w=>w.length>3&&w.startsWith('ال')?w.slice(2):w).join(' ')}
 /* every word of the query must appear somewhere in the text */
 const matchQ=(text,q)=>{const t=norm(text),Q=norm(q);return !Q||Q.split(' ').every(w=>t.includes(w))};
+/* relevance: 100 title starts with the query, 75 all words in the title, 45 category/SKU/variation, 15 subtitle or description only, 0 no match */
+function searchScore(p,q){const Q=norm(q);if(!Q||!matchQ(searchText(p),q))return 0;const W=Q.split(' '),t=norm(p.n);
+ if(t.startsWith(Q))return 100;if(W.every(w=>t.includes(w)))return 75;
+ const mid=norm([(CATS.find(c=>c.id===p.c)||{}).n,p.sku].concat(p.variations.flatMap(v=>[v.sku,v.label])).join(' '));
+ if(W.some(w=>mid.includes(w)))return 45;return 15}
 /* searchable text of a product: name, subtitle, descriptions, category, SKU and every variation value/SKU */
 const searchText=p=>[p.n,p.m,p.short,p.sku,p.desc,(CATS.find(c=>c.id===p.c)||{}).n].concat(p.variations.flatMap(v=>[v.sku,v.label])).join(' ');
 /* Arabic plural for product counts */
@@ -228,7 +233,7 @@ function card(x){const pv=priceVar(x),was=wasOf(pv),pc=pctOf(pv),id=encodeURICom
  return `<article class="card${was?' sale':''} rv">
  <a href="product.html?id=${id}" class="ph" tabindex="-1" aria-hidden="true"><img src="${esc(x.img)}.webp" alt="" loading="lazy" width="800" height="800" sizes="(max-width:600px) 50vw, (max-width:899px) 33vw, 25vw">${was?`<span class="off" dir="ltr" aria-label="خصم ${ar(pc)}٪">-${ar(pc)}٪</span>`:x.t?`<span class="tag">${esc(x.t)}</span>`:''}</a>
  <div class="info"><a href="product.html?id=${id}"><h3>${esc(x.n)}</h3></a><span class="meta">${esc(x.m)}</span>
- <div class="row"><span class="price">${was?`<s class="was">${ar(was)}</s><span class="now">`:''}${multiPrice(x)?'<small class="from">من </small>':''}${ar(pv.p)}<small>تومان</small>${was?'</span>':''}</span>
+ <div class="row"><span class="price">${was?`<s class="was">${ar(was)}</s>`:''}<span class="${was?'now':'p-amt'}"><span class="amt">${multiPrice(x)?'<small class="from">من </small>':''}<span class="n">${ar(pv.p)}</span></span><small>تومان</small></span></span>
  ${isAllOut(x)?'<button type="button" class="add" disabled aria-disabled="true" aria-label="غير متوفر حالياً"><span class="ms" aria-hidden="true">block</span></button>'
    :`<a class="add is-opt" href="product.html?id=${id}" aria-label="عرض التفاصيل والطلب: ${esc(x.n)}" title="عرض التفاصيل والطلب"><span class="ms" aria-hidden="true">arrow_back</span></a>`}</div></div></article>`}
 
@@ -364,23 +369,24 @@ document.addEventListener('DOMContentLoaded',()=>{
  document.querySelectorAll('#langMenu [data-l]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLang(b.dataset.l,true);lm.close()}));
  setLang(document.documentElement.lang,false);
  popup(document.getElementById('fabMenu'),document.getElementById('fabBtn'),null,false,true);
- (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let ly=Math.max(0,scrollY),tm;
-  /* never sit on a control: if a link/button/field is under the FAB, keep it out of the way */
-  const covers=()=>{if(b.getAttribute('aria-expanded')==='true')return false;const r0=b.getBoundingClientRect(),dy=new DOMMatrix(getComputedStyle(f).transform).m42||0,r={left:r0.left,right:r0.right,top:r0.top-dy,bottom:r0.bottom-dy},m=4;
-   return [...document.querySelectorAll('main a,main button,main input,main textarea,main select,footer a,footer button')].some(el=>{if(!el.offsetParent)return false;const q=el.getBoundingClientRect();return q.width&&q.left<r.right+m&&q.right>r.left-m&&q.top<r.bottom+m&&q.bottom>r.top-m})};
-  const check=()=>f.classList.toggle('covering',covers());
+ (()=>{const f=document.getElementById('fab'),b=document.getElementById('fabBtn');if(!f)return;let ly=Math.max(0,scrollY);
   /* scroll down → hide; any slight scroll up or near the top → show at once (no wait); menu open → always visible */
   addEventListener('scroll',()=>{const y=Math.max(0,scrollY),dy=y-ly;
-   if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');f.classList.remove('is-scrolling','covering');ly=y;return}
+   if(b.getAttribute('aria-expanded')==='true'){f.classList.add('menu-open');f.classList.remove('is-scrolling');ly=y;return}
    f.classList.remove('menu-open');
-   if(y<=80||dy<-6){f.classList.remove('is-scrolling','covering');ly=y;clearTimeout(tm);tm=setTimeout(check,220)}
-   else if(dy>8){f.classList.add('is-scrolling');ly=y;clearTimeout(tm)}
+   if(y<=80||dy<-6){f.classList.remove('is-scrolling');ly=y}
+   else if(dy>8&&y>80){f.classList.add('is-scrolling');ly=y}
   },{passive:true});
-  new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('covering','is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});
-  addEventListener('resize',check);setTimeout(check,400);})();
+  new MutationObserver(()=>{const o=b.getAttribute('aria-expanded')==='true';f.classList.toggle('menu-open',o);if(o)f.classList.remove('is-scrolling')}).observe(b,{attributes:true,attributeFilter:['aria-expanded']});})();
  // nav indicator morph before leaving
  const nav=document.getElementById('nav'),ind=document.getElementById('ind');
+ const curI=[...nav.querySelectorAll('a[data-i]')].findIndex(a=>a.classList.contains('on'));
+ {let from=null;try{from=sessionStorage.getItem('sharea-nav-from');sessionStorage.removeItem('sharea-nav-from')}catch(e){}
+  const fi=from===null?-1:parseInt(from,10);
+  if(fi>=0&&fi<=3&&curI>=0&&fi!==curI&&!matchMedia('(prefers-reduced-motion: reduce)').matches){ind.style.transition='none';ind.style.setProperty('--i',fi);void ind.offsetWidth;
+   requestAnimationFrame(()=>{ind.style.transition='';ind.style.setProperty('--i',curI)})}}
  nav.querySelectorAll('a').forEach(a=>a.addEventListener('click',ev=>{if(a.classList.contains('on')){ev.preventDefault();scrollTo({top:0,behavior:'smooth'});return}
+  if(curI>=0)try{sessionStorage.setItem('sharea-nav-from',String(curI))}catch(e){}
   nav.querySelectorAll('a').forEach(x=>x.classList.remove('on'));a.classList.add('on');ind.style.opacity=1;ind.style.setProperty('--i',a.dataset.i)}));
  // scroll behaviour
  const tb=document.getElementById('topbar');let ly=0;

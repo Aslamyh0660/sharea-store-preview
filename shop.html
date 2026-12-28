@@ -54,9 +54,12 @@
  const IDX=new Map(PRODUCTS.map(p=>[p.id,searchText(p)]));
  function draw(){chips.querySelectorAll('.chip[data-c]').forEach(b=>{const on=b.dataset.c===cat;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});
   let L=PRODUCTS.filter(p=>(cat==='all'||p.c===cat)&&(!saleOnly||wasOf(priceVar(p)))&&matchQ(IDX.get(p.id),q.value));
+  /* with a query: relevance first (title > category/SKU/variation > description), the chosen sort only breaks ties */
+  const hasQ=!!q.value.trim(),SC=new Map(hasQ?L.map(p=>[p.id,searchScore(p,q.value)]):[]);
   if(sort.value==='low')L.sort((a,b)=>minP(a)-minP(b));if(sort.value==='high')L.sort((a,b)=>minP(b)-minP(a));
   if(sort.value==='new')L.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
   if(sort.value==='best')L.sort((a,b)=>(b.sales||0)-(a.sales||0)||String(b.date).localeCompare(String(a.date)));
+  if(hasQ)L.sort((a,b)=>SC.get(b.id)-SC.get(a.id));
   grid.innerHTML=L.map(card).join('');grid.setAttribute('aria-busy','false');document.getElementById('empty').hidden=!!L.length;document.getElementById('count').textContent=countLabel(L.length);observeReveal(grid);sync()}
  /* keep unrelated URL parameters; only c / q / sort / sale are owned here */
  function sync(){const p=new URLSearchParams(location.search);p.delete('focus');

@@ -109,7 +109,7 @@ h1,h2,h3{font-family:var(--ff-ar);margin:0;line-height:1.35}
 
 /* ---------- floating bottom nav ---------- */
 .navpill{position:fixed;z-index:50;bottom:calc(14px + env(safe-area-inset-bottom));inset-inline:14px;margin-inline:auto;max-width:460px;height:70px;border-radius:var(--r-full);background:var(--s-high);background:color-mix(in srgb,var(--s-high) 88%,transparent);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:0 8px 30px rgba(0,0,0,.28);display:grid;grid-template-columns:repeat(4,1fr);padding:7px;transition:height var(--t-slow) var(--m-spring),max-width var(--t-slow) var(--m-spring),bottom var(--t-slow) var(--m-spring);background:#16233a;background:color-mix(in srgb,#16233a 90%,transparent);border:1px solid rgba(212,162,76,.18)}
-.navpill .ind{position:absolute;top:7px;bottom:7px;width:calc((100% - 14px)/4);right:7px;border-radius:var(--r-full);background:var(--gold-flat);transition:transform var(--t-slow) var(--m-spring),border-radius var(--t-med) var(--m-std);z-index:0}
+.navpill .ind{position:absolute;top:7px;bottom:7px;width:calc((100% - 14px)/4);right:7px;border-radius:var(--r-full);background:var(--gold-flat);z-index:0}
 .navpill a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-family:var(--ff-ar);font-weight:600;color:var(--on-sv);transition:color var(--t-med) var(--m-std)}
 .navpill a.on{color:#1d1400}
 .navpill a .lbl{transition:opacity var(--t-med) var(--m-std),max-height var(--t-med) var(--m-std);max-height:20px;overflow:hidden}
@@ -272,7 +272,7 @@ body>main{flex:1 0 auto}
 .attrs th{color:var(--on-sv);font-weight:500;width:40%;font-family:var(--ff-ar)}
 /* nav indicator: smooth, no overshoot, never leaves the bar */
 .navpill{overflow:hidden}
-.navpill .ind{transform:translateX(calc(var(--i,0) * -100%));transition:transform var(--t-slow) var(--m-std),opacity var(--t-fast) var(--m-std);border-radius:var(--r-full)}
+.navpill .ind{transform:translateX(calc(var(--i,0) * -100%));border-radius:var(--r-full)}
 /* desktop: only the top header nav (no duplicate bottom/side nav) */
 @media (min-width:900px){
   .narrow{justify-items:start}
@@ -500,7 +500,6 @@ input:focus-visible,textarea:focus-visible,select:focus-visible{outline:2px soli
   .card.sk{animation:none}.fab-menu{transition:none}
   .btn,.chip,.add,.fab-btn,.soc{transition:none}
 }
-.fab.covering:not(.menu-open){opacity:0;transform:translateY(12px);pointer-events:none}
 /* v8 */
 .channel .ic svg{color:var(--gold-hi)}
 .svc-more{margin-top:var(--s3);font-size:14px;color:var(--on-sv)}
@@ -779,6 +778,7 @@ body:not(.home) .topbar:not(.scrolled) .lang-menu{color:var(--on-s)}
 @keyframes rpl{to{transform:scale(2.2);opacity:0}}
 /* bottom nav: indicator glides, new tab icon pops */
 .navpill .ind{transition:transform var(--t-med) var(--m-spring),opacity var(--t-fast) var(--m-std)}
+@media (prefers-reduced-motion:reduce){.navpill .ind{transition:none}}
 .navpill a.on .ms{animation:tab-pop var(--t-med) var(--m-spring)}
 @keyframes tab-pop{from{transform:scale(1.12)}to{transform:none}}
 /* product cards: soft press; gentle photo zoom on desktop hover */
@@ -972,3 +972,27 @@ body.pdp .tb-end .desk-only{display:grid}
 .toast{white-space:normal;text-align:center;line-height:1.5}
 @media (max-width:400px){.topbar .wrap.in{padding-left:max(8px,env(safe-area-inset-left));padding-right:max(12px,env(safe-area-inset-right))}}
 @media (min-width:900px){.topbar .wrap.in{padding-left:max(36px,env(safe-area-inset-left));padding-right:max(36px,env(safe-area-inset-right))}}
+
+/* ===================== v17 ===================== */
+/* card price: amount stays together, «تومان» drops under it, never under the round button */
+.card .row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:nowrap}
+.card .price{flex:1 1 0%;min-width:0;white-space:normal;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;line-height:1.25}
+.card .price .now,.card .price .p-amt{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:3px;row-gap:0;max-width:100%}
+.card .price .amt{white-space:nowrap}
+.card .price small{white-space:nowrap;margin-inline-start:0}
+.card .price .from{margin-inline-end:2px}
+.card .add{flex:0 0 44px;width:44px;height:44px;position:relative;z-index:1}
+@media (max-width:339px){.card .add{flex-basis:40px;width:40px;height:40px}}
+/* narrow rail cards on phones (best sellers, offers): slightly smaller price so the amount fits beside the button */
+@media (max-width:599px){
+ .bs-track .card .info,.sale-grid .card .info{padding-inline:10px}
+ .bs-track .card .row,.sale-grid .card .row{gap:8px}
+ .bs-track .card .price,.sale-grid .card .price{font-size:12.5px}
+ .bs-track .card .price small,.sale-grid .card .price small{font-size:11px}
+ .bs-track .card .was,.sale-grid .card .was{font-size:11px}
+}
+/* «من» may sit on its own line above the amount when the card is very narrow; the amount itself never breaks */
+.card .price .amt{display:inline-flex;flex-wrap:wrap;align-items:baseline;column-gap:2px;white-space:normal;max-width:100%}
+.card .price .n{white-space:nowrap}
+.card.sale .price .now{flex-wrap:wrap;white-space:normal;column-gap:3px;gap:0 3px}
+@media (max-width:339px){.card .row{flex-wrap:wrap;row-gap:6px}.card .price{flex-basis:100%}}
