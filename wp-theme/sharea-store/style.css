@@ -1,0 +1,23 @@
+/*
+Theme Name: Sharea Store
+Theme URI: https://mysharea.com
+Author: Al-Sharea (الشارع | SHAREA)
+Author URI: https://mysharea.com
+Description: Custom Arabic-first RTL WordPress + WooCommerce theme for «الشارع | SHAREA» — souvenirs, gifts, food and clothing from all over Iran. Dark navy / gold design ported 1:1 from the approved v21 static design: morph featured slider, best-seller rail, photo category frames, mobile bottom navigation, contact FAB and a compact footer with eNamad / Zarinpal slots.
+Version: 1.0.0
+Requires at least: 6.5
+Tested up to: 7.2
+Requires PHP: 8.2
+WC requires at least: 8.0
+WC tested up to: 11.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: sharea-store
+Tags: e-commerce, rtl-language-support, custom-menu, custom-logo, featured-images, theme-options, two-columns, translation-ready
+*/
+
+/*
+ * The design CSS lives in assets/css/sharea.css (the approved v21 style.css),
+ * assets/css/woocommerce.css bridges WooCommerce markup to it, and
+ * assets/css/fonts.css loads the local fonts. All are enqueued from functions.php.
+ */
