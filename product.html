@@ -25,10 +25,10 @@
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 <link rel="preload" href="NotoKufiArabic-VF-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="ms-rounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css?v=20">
-<link rel="stylesheet" href="style.css?v=20">
+<link rel="stylesheet" href="fonts.css?v=21">
+<link rel="stylesheet" href="style.css?v=21">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
-<script src="app.js?v=20" defer></script>
+<script src="app.js?v=21" defer></script>
 </head>
 <body data-page="product">
 <main>
@@ -51,7 +51,7 @@ window.PAGE=()=>{
  /* canonical + og:url per product (WooCommerce prints these server-side) */
  {let c=document.head.querySelector('link[rel=canonical]');if(!c){c=document.createElement('link');c.rel='canonical';document.head.appendChild(c)}c.href=purl}meta('property','og:url',purl);
  meta('name','description',p.short);meta('property','og:title',p.n+' | الشارع');meta('property','og:description',p.short);meta('property','og:image',img);meta('property','og:image:alt',p.n);meta('property','og:type','product');meta('name','twitter:title',p.n+' | الشارع');meta('name','twitter:description',p.short);meta('name','twitter:image',img);
- const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.n,sku:defVar(p).sku,image:img,description:p.short,brand:{'@type':'Brand',name:'الشارع'},category:(CATS.find(c=>c.id===p.c)||{}).n,offers:V.map(v=>({'@type':'Offer',sku:v.sku,name:v.label,price:v.p*10,priceCurrency:'IRR',availability:'https://schema.org/'+(v.stock>0?'InStock':'OutOfStock'),url:location.href}))});document.head.appendChild(ld);
+ const ld=document.createElement('script');ld.type='application/ld+json';ld.textContent=JSON.stringify({'@context':'https://schema.org','@type':'Product',name:p.n,sku:defVar(p).sku,image:img,description:p.short,brand:{'@type':'Brand',name:'الشارع'},category:(CATS.find(c=>c.id===p.c)||{}).n,offers:V.map(v=>({'@type':'Offer',sku:v.sku,name:v.label,price:v.p*10,priceCurrency:'IRR',availability:'https://schema.org/'+(v.stock>0?'InStock':'OutOfStock'),url:purl+(O.length?'&v='+encodeURIComponent(v.sku):'')}))});document.head.appendChild(ld);
  document.getElementById('pd').innerHTML=`
   <div class="gal rv in"><img src="${esc(p.img)}.webp" alt="${esc(p.n)}" width="800" height="800">${p.t?`<span class="tag">${esc(p.t)}</span>`:''}</div>
   <div style="display:grid;gap:14px">

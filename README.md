@@ -10,7 +10,8 @@ Every version is kept: a Git tag on its commit and a frozen copy under `versions
 
 | Version | Git tag | Commit | Live preview | What changed |
 |---|---|---|---|---|
-| v20 | `v20` | latest v20 commit | https://aslamyh0660.github.io/sharea-store-preview/versions/v20/ | Audit fixes: 404 skip link, «من» counts in-stock only, clickable dashed option chips with toast, stale ?v / JSON-LD sku, rail sale cards, noindex + robots Disallow, checkout fallback, order wording, ?v=20 cache-bust, 12px card prices |
+| v21 | `v21` | latest v21 commit | https://aslamyh0660.github.io/sharea-store-preview/versions/v21/ | Micro-fixes: JSON-LD offer URLs use the clean product link, empty preview sitemap, README launch checklist + `?v=X` rule, `?v=21` cache-bust |
+| v20 | `v20` | `33e4cb1` | https://aslamyh0660.github.io/sharea-store-preview/versions/v20/ | Audit fixes: 404 skip link, «من» counts in-stock only, clickable dashed option chips with toast, stale ?v / JSON-LD sku, rail sale cards, noindex + robots Disallow, checkout fallback, order wording, ?v=20 cache-bust, 12px card prices |
 | v19 | `v19` | `c3dc028` | https://aslamyh0660.github.io/sharea-store-preview/versions/v19/ | Hotfix: toast is one clean line (own width, wraps only past 100vw−32px) and sits above the floating support button and buy bar on phones |
 | v18 | `v18` | `2abb11f` | https://aslamyh0660.github.io/sharea-store-preview/versions/v18/ | Hotfix: support-page channel icons stay 50×50 circles when tapped (ripple host appended instead of prepended; text column selected by class, not nth-child) |
 | v17 | `v17` | `a24b238` | https://aslamyh0660.github.io/sharea-store-preview/versions/v17/ | UX polish: «تومان» drops under the amount and never slides under the round card button, floating support button no longer flickers away after scrolling, search ranks title matches first (chosen sort breaks ties), bottom-nav gold pill glides from the previous tab across pages |
@@ -34,3 +35,11 @@ Archived copies are `noindex` and self-contained (own images, fonts, CSS and JS)
 
 ## Rule
 New versions never just overwrite `main`: tag the previous state first, add `versions/vX/`, update this table.
+On every release, bump the `?v=X` query string on `fonts.css`, `style.css` and `app.js` in every HTML file (cache-bust), so browsers never mix old CSS/JS with new HTML.
+
+## Launch Checklist (WooCommerce / Real Domain)
+1. Restore `index, follow` (let WordPress / the SEO plugin control robots) and remove the preview `noindex, nofollow`.
+2. Restore `robots.txt` (`Allow: /` + the real sitemap URL) and regenerate `sitemap.xml`.
+3. Replace every `aslamyh0660.github.io/sharea-store-preview` URL using WordPress `home_url()`, and grep for `github.io` and `noindex` before going live.
+4. Remove the preview JS coupons (`COUPONS` / `couponUI`), the custom `#coTerms`, and the `?v=SKU` `replaceState` in favour of native WooCommerce features.
+5. Verify the real phone/landline, the Enamad code, and the final legal pages (`privacy.html`, `returns.html`, `rules.html`).
