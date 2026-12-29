@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>الشارع | كل احتياجاتك في مكان واحد</title>
 <meta name="description" content="متجر الشارع: هدايا وتذكارات ومأكولات وملابس من كل إيران، مع الشحن إلى جميع المدن الإيرانية.">
-<meta name="robots" content="index, follow">
+<!-- preview only: restore "index, follow" (and robots.txt Allow) on the real domain -->
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#091423">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الشارع">
@@ -24,12 +25,12 @@
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 <link rel="preload" href="NotoKufiArabic-VF-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="ms-rounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css?v=20">
+<link rel="stylesheet" href="style.css?v=20">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
 <link rel="preload" as="image" href="hero-gifts.webp" fetchpriority="high">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://aslamyh0660.github.io/sharea-store-preview/#org", "name": "الشارع", "alternateName": "SHAREA", "url": "https://aslamyh0660.github.io/sharea-store-preview/", "logo": "https://aslamyh0660.github.io/sharea-store-preview/logo-512.png", "telephone": "+989112197022", "address": {"@type": "PostalAddress", "streetAddress": "بلوار أمين، زقاق ١٠، فرعي ٧، رقم ٦", "addressLocality": "قم", "postalCode": "3716633479", "addressCountry": "IR"}, "sameAs": ["https://instagram.com/sharea_org", "https://t.me/sharea_org"]}, {"@type": "WebSite", "@id": "https://aslamyh0660.github.io/sharea-store-preview/#site", "url": "https://aslamyh0660.github.io/sharea-store-preview/", "name": "الشارع", "inLanguage": "ar", "publisher": {"@id": "https://aslamyh0660.github.io/sharea-store-preview/#org"}, "potentialAction": {"@type": "SearchAction", "target": "https://aslamyh0660.github.io/sharea-store-preview/shop.html?q={search_term_string}", "query-input": "required name=search_term_string"}}]}</script>
-<script src="app.js" defer></script>
+<script src="app.js?v=20" defer></script>
 </head>
 <body data-page="home">
 <main>
@@ -127,7 +128,7 @@
  /* [best_selling_products limit=10]: total_sales DESC, random if no sales yet */
  const hasSales=PRODUCTS.some(p=>(p.sales||0)>0);
  const best=(hasSales?[...PRODUCTS].sort((a,b)=>(b.sales||0)-(a.sales||0)||String(b.date).localeCompare(String(a.date))):[...PRODUCTS].sort(()=>Math.random()-.5)).slice(0,10);
- document.getElementById('grid').innerHTML=best.map((p,i)=>`<div class="bs-item" role="listitem"><span class="rank" aria-label="المرتبة ${ar(i+1)}">${ar(i+1)}</span>${card(p).replace('class="card rv"','class="card"')}</div>`).join('');
+ document.getElementById('grid').innerHTML=best.map((p,i)=>`<div class="bs-item" role="listitem"><span class="rank" aria-label="المرتبة ${ar(i+1)}">${ar(i+1)}</span>${card(p).replace('class="card sale rv"','class="card sale"').replace('class="card rv"','class="card"')}</div>`).join('');
  /* [recent_products limit=8]: date DESC */
  const recent=[...PRODUCTS].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
  document.getElementById('newGrid').innerHTML=recent.map(p=>card({...p,t:''}).replace('class="card rv"','class="card lite rv"')).join('');

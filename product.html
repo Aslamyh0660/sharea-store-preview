@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>منتج | الشارع</title>
 <meta name="description" content="تفاصيل المنتج في متجر الشارع.">
-<meta name="robots" content="index, follow">
+<!-- preview only: restore "index, follow" (and robots.txt Allow) on the real domain -->
+<meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#091423">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="الشارع">
@@ -24,10 +25,10 @@
 <noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 <link rel="preload" href="NotoKufiArabic-VF-arabic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="ms-rounded.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="fonts.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="fonts.css?v=20">
+<link rel="stylesheet" href="style.css?v=20">
 <link rel="icon" href="favicon.png" type="image/png"><link rel="apple-touch-icon" href="logo-512.png">
-<script src="app.js" defer></script>
+<script src="app.js?v=20" defer></script>
 </head>
 <body data-page="product">
 <main>
@@ -36,7 +37,7 @@
 <script>document.body.classList.add('pdp');
 window.PAGE=()=>{
  const p=byId(new URLSearchParams(location.search).get('id'));
- if(!p){document.title='المنتج غير موجود | الشارع';document.querySelector('meta[name=robots]').content='noindex, follow';
+ if(!p){document.title='المنتج غير موجود | الشارع';document.querySelector('meta[name=robots]').content='noindex, nofollow';
   document.getElementById('pd').outerHTML='<div class="empty"><span class="ms" aria-hidden="true">inventory_2</span><h1>المنتج غير موجود</h1><p>ربما تغيّر الرابط أو لم يعد المنتج متوفراً.</p><a class="btn btn-gold" href="shop.html"><span class="ms" aria-hidden="true">storefront</span>العودة إلى المتجر</a></div>';
   document.getElementById('buybar').remove();document.getElementById('rel').innerHTML=PRODUCTS.filter(x=>x.best).slice(0,4).map(card).join('');return}
  const V=p.variations,O=p.options;let qty=1,cur=defVar(p);
@@ -84,8 +85,11 @@ window.PAGE=()=>{
   const was=ok?wasOf(cur):0;prEl.innerHTML=ok?(was?`<s class="was">${ar(was)}</s> <span class="off-pill" dir="ltr">-${ar(pctOf(cur))}٪</span> `:'')+ar(cur.p)+' <small>تومان</small>':'<span class="na">غير متوفر حالياً</span>';prEl.classList.toggle('is-out',!ok);if(pp&&ok)popEl(prEl);
   const sk=document.getElementById('skuCell');if(sk)sk.textContent=mv?mv.sku:'—';
   if(pp&&mv&&O.length){const u=new URLSearchParams(location.search);u.set('v',mv.sku);history.replaceState(null,'','product.html?'+u.toString())}};
- document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('.chip[data-o]');if(!b||b.disabled)return;const o=O[+b.dataset.o];if(sel[o.name]===b.dataset.v)return;sel[o.name]=b.dataset.v;fixSel(o.name);drawOpts(1);drawBar()});
+ document.getElementById('pd').addEventListener('click',e=>{const b=e.target.closest('.chip[data-o]');if(!b||b.disabled)return;const o=O[+b.dataset.o];if(sel[o.name]===b.dataset.v)return;const prev={...sel};sel[o.name]=b.dataset.v;fixSel(o.name);const changed=O.filter(x=>x.name!==o.name&&sel[x.name]!==prev[x.name]).map(x=>x.name+' إلى '+sel[x.name]);if(changed.length)toast('تم تغيير '+changed.join(' و '));drawOpts(1);drawBar()});
  fixSel();drawOpts();
+ /* v20: JSON-LD sku and ?v follow the variation actually shown */
+ {const mv0=matchVar(p,sel)||cur,d=JSON.parse(ld.textContent);d.sku=mv0.sku;ld.textContent=JSON.stringify(d);
+  const u=new URLSearchParams(location.search),vq=u.get('v');if(vq!==null){if(inStock(matchVar(p,sel))){if(vq!==mv0.sku){u.set('v',mv0.sku);history.replaceState(null,'','product.html?'+u.toString())}}else if(!V.some(v=>v.sku===vq)){u.delete('v');history.replaceState(null,'','product.html?'+u.toString())}}}
  const qe=document.getElementById('qty'),bb=document.getElementById('buybar');
  const drawBar=(pp)=>{const mv=matchVar(p,sel),ok=inStock(mv),mx=ok?maxQty(mv):0;if(ok&&qty>mx)qty=Math.max(1,mx);if(!ok)qty=1;
   qe.textContent=ar(qty);if(pp)popEl(qe);document.getElementById('minus').disabled=allOut||!ok||qty<=1;document.getElementById('plus').disabled=allOut||!ok||qty>=mx;

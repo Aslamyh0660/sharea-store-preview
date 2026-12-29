@@ -1004,3 +1004,9 @@ body.pdp .tb-end .desk-only{display:grid}
 body.pdp .toast{bottom:calc(158px + env(safe-area-inset-bottom))}
 /* phones: the floating support button sits 98–160px from the bottom, so the toast goes just above it */
 @media (max-width:899px){.toast{bottom:calc(164px + env(safe-area-inset-bottom))}body.pdp .toast{bottom:calc(170px + env(safe-area-inset-bottom))}}
+/* ===================== v20: audit fixes ===================== */
+/* option that works with another choice: clickable look, no strike line (strike stays on dead chips only) */
+.chip.out.alt{text-decoration:none;border-style:dashed;opacity:.75;cursor:pointer}
+/* card price text never below 12px */
+@media (max-width:480px){.card .price small{font-size:12px}}
+@media (max-width:599px){.bs-track .card .price small,.sale-grid .card .price small,.bs-track .card .was,.sale-grid .card .was{font-size:12px}}

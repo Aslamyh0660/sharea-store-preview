@@ -148,7 +148,7 @@ const pctOf=v=>wasOf(v)?Math.round((1-v.p/v.reg)*100):0;
 /* card / sort price = lowest in-stock variation (all variations when everything is out) */
 const priceVar=x=>{const s=x.variations.filter(v=>v.stock>0),L=s.length?s:x.variations;return L.reduce((a,b)=>b.p<a.p?b:a)};
 const minP=x=>priceVar(x).p;
-const multiPrice=x=>new Set(x.variations.map(v=>v.p)).size>1;
+const multiPrice=x=>{const s=x.variations.filter(v=>v.stock>0),L=s.length?s:x.variations;return new Set(L.map(v=>v.p)).size>1};
 /* packaging text kept apart from the variation label (e.g. «علبة كريستال») */
 const packOf=x=>{const vals=new Set(x.options.flatMap(o=>o.values));return String(x.m||'').split(' · ').filter(s=>s&&!vals.has(s)&&x.options.length).join(' · ')};
 /* coupons (sample codes; WooCommerce coupons in the theme phase) */
@@ -175,7 +175,6 @@ function couponUI(host,sub,redraw){if(!host)return;const c=Coupon.code();
   if(sub<k.min)return show('هذا الرمز يتطلب مشتريات بقيمة '+ar(k.min)+' تومان على الأقل.');
   if(!Coupon.set(v))return show('تعذّر حفظ الرمز (تحقق من إعدادات المتصفح).');redraw();toast('تم تطبيق '+k.label)};
  host.querySelector('#cpGo').onclick=go;inp.onkeydown=e=>{if(e.key==='Enter'){e.preventDefault();go()}};inp.oninput=()=>{er.hidden=true;inp.removeAttribute('aria-invalid')}}
-const SHIP_NOTE='الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.';
 const SHIP_FEE=90000; /* sample shipping fee for the preview */
 const ar=n=>Number(n).toLocaleString('ar-EG');
 const byId=id=>PRODUCTS.find(p=>p.id===id);
@@ -309,6 +308,9 @@ function shell(){
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>`);
  const m=document.querySelector('main');if(m)m.id='main';
+ /* v20: <base> on 404 makes #main point to the home page; move focus in place instead */
+ const sk=document.querySelector('.skip');
+ if(sk)sk.addEventListener('click',e=>{const m=document.getElementById('main');if(m){e.preventDefault();if(!m.hasAttribute('tabindex'))m.tabIndex=-1;m.focus();m.scrollIntoView({behavior:'auto'})}});
  if(page!=='home')document.body.classList.add('sub');else document.body.classList.add('home');
 }
 /* ---- popups: scroll lock, Escape, outside click, focus return ---- */
