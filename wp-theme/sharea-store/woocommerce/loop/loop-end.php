@@ -1,0 +1,11 @@
+<?php
+/**
+ * Product loop end.
+ *
+ * @package sharea-store
+ * @version 2.0.0
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+</div>
