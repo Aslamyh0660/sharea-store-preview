@@ -1027,3 +1027,23 @@ html[lang="fa"]{--ff-body:"Vazirmatn","Noto Kufi Arabic",system-ui,sans-serif;--
 /* TranslatePress floating language switcher: hidden (the header switch replaces it; it covered the bottom nav) */
 #trp-floater-ls,.trp-floater-ls-codes,.trp-floater-ls-names,.trp-floater-ls-flags,#trp-floater-ls-current-language,#trp-floater-ls-language-list,
 .trp-language-switcher.trp-floating-switcher,.trp-floating-switcher,.trp-ls-dropdown.trp-floating,[class*="trp-floater-ls"]{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* ===================== v2.0.1 ===================== */
+/* featured card: price + CTA may wrap; translated (longer) CTA labels never push past the card edge */
+.f-tx{min-width:0}
+.f-row{flex-wrap:wrap;row-gap:10px;min-width:0}
+.f-row .price{min-width:0;max-width:100%}
+.f-row .btn{max-width:100%;min-width:0}
+/* phones: price on its own line, full-width CTA under it; a long label wraps inside the button */
+@media (max-width:520px){
+ .f-row{flex-direction:column;align-items:stretch;justify-content:flex-start;gap:10px}
+ .f-row .price{align-self:flex-start;white-space:nowrap}
+ .f-row .btn{flex:none;width:100%;height:auto;min-height:52px;padding-block:10px;padding-inline:18px;white-space:normal;text-align:center;line-height:1.35;overflow-wrap:anywhere}
+ .f-row .btn .ms{flex:none}
+}
+/* my account on phones / tablets: the fixed bottom nav (70px + 14px gap + safe area) never covers the last card */
+@media (max-width:899px){
+ body.woocommerce-account{--sharea-nav-clear:calc(70px + 14px + 24px + env(safe-area-inset-bottom))}
+ body.woocommerce-account .sharea-wc-account{padding-bottom:var(--sharea-nav-clear)!important}
+ body.woocommerce-account .acct-main>:last-child{margin-bottom:0}
+ body.woocommerce-account footer{padding-bottom:var(--sharea-nav-clear)}
+}

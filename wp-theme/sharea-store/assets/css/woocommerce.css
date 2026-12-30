@@ -776,3 +776,10 @@ a.co-t-btn[aria-expanded="true"] .ms{transform:rotate(180deg)}
 .woocommerce .woocommerce-customer-details .woocommerce-customer-details--phone,.woocommerce .woocommerce-customer-details .woocommerce-customer-details--email{direction:ltr;text-align:right;padding:0 1.9em 0 0!important;margin:4px 0 0}
 .woocommerce .woocommerce-customer-details .woocommerce-customer-details--phone::before,.woocommerce .woocommerce-customer-details .woocommerce-customer-details--email::before{left:auto!important;right:0!important;margin:0!important}
 .woocommerce-checkout .sharea-alert--error a:not(.button),.woocommerce .sharea-alert--error a:not(.button){color:#ffd2cc}
+/* ---------- v2.0.1: stat cards on small phones (even padding, long Persian labels wrap, no clipped city) ---------- */
+@media (max-width:420px){
+ .acct-stats{gap:10px}
+ .stat{padding:14px}
+ .st-l{overflow-wrap:anywhere}
+ .acct-stats .stat:last-child .st-n{white-space:normal;overflow-wrap:anywhere}
+}
