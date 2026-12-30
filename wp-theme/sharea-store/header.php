@@ -1,6 +1,6 @@
 <?php
 /**
- * Header: top app bar (v21 shell()). No hamburger, no language switch, no splash.
+ * Header: top app bar (v21 shell()). No hamburger, no splash. v2: Arabic ↔ Persian switch (TranslatePress) in .tb-end.
  *
  * @package sharea-store
  */
@@ -33,6 +33,7 @@ $sharea_cart  = sharea_cart_url();
 		<?php endforeach; ?>
 	</nav>
 	<div class="tb-end">
+		<?php echo sharea_language_switcher(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- built with esc_* in inc/template-tags.php. ?>
 		<a class="icon-btn" id="searchBtn" href="<?php echo esc_url( add_query_arg( 'focus', '1', $sharea_shop ) ); ?>" aria-label="<?php esc_attr_e( 'بحث', 'sharea-store' ); ?>"><?php echo sharea_ms( 'search' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<a class="icon-btn" id="accountBtn" href="<?php echo esc_url( sharea_account_url() ); ?>" aria-label="<?php esc_attr_e( 'حسابي', 'sharea-store' ); ?>" title="<?php esc_attr_e( 'حسابي', 'sharea-store' ); ?>"><?php echo sharea_ms( 'person' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 		<a class="icon-btn desk-only" href="<?php echo esc_url( $sharea_cart ); ?>" aria-label="<?php esc_attr_e( 'السلة', 'sharea-store' ); ?>"><?php echo sharea_ms( 'shopping_bag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="badge cartCount"<?php echo $sharea_count ? '' : ' style="display:none"'; ?>><?php echo esc_html( sharea_ar_digits( (string) $sharea_count ) ); ?></span></a>

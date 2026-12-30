@@ -98,9 +98,9 @@ $sharea_shapes = array( 'sh-scallop', 'sh-clover', 'sh-arch' );
 	<div class="bg"></div>
 	<?php get_template_part( 'parts/hero-star' ); ?>
 	<div class="wrap content">
-		<span class="eyebrow rv in"><span class="ms fill" aria-hidden="true">redeem</span><?php esc_html_e( 'متجر الشارع للهدايا والتذكارات', 'sharea-store' ); ?></span>
+		<span class="eyebrow rv in"><span class="ms notranslate fill" translate="no" data-no-translation aria-hidden="true">redeem</span><?php esc_html_e( 'متجر الشارع للهدايا والتذكارات', 'sharea-store' ); ?></span>
 		<h1 class="big rv in"><?php esc_html_e( 'كل احتياجاتك', 'sharea-store' ); ?> <span class="l2"><?php esc_html_e( 'في مكان واحد', 'sharea-store' ); ?></span></h1>
-		<span class="wm rv in" aria-hidden="true">SHAREA</span>
+		<span class="wm rv in notranslate" translate="no" data-no-translation aria-hidden="true">SHAREA</span>
 		<p class="intro rv in"><?php esc_html_e( 'مأكولات وتذكارات وملابس مختارة من كل إيران، نشحنها إلى أي مدينة إيرانية.', 'sharea-store' ); ?></p>
 		<div class="ctas rv in">
 			<a class="btn btn-gold" href="<?php echo esc_url( $sharea_shop ); ?>"><?php echo sharea_ms( 'storefront' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'تسوّق الآن', 'sharea-store' ); ?></a>
@@ -163,7 +163,7 @@ if ( $sharea_feats ) :
 	<div class="wrap"><div class="feat2 rv" id="feat" data-cur="<?php echo esc_attr( sharea_currency_label() ); ?>"<?php if ( $sharea_multi ) : ?> data-slides="<?php echo esc_attr( (string) wp_json_encode( $sharea_slides ) ); ?>"<?php endif; ?>>
 		<div class="f-art"><svg class="f-ring" viewBox="0 0 1 1" aria-hidden="true" focusable="false"><use href="#fRing-sh-scallop"/></svg><a class="f-img" href="<?php echo esc_url( $sharea_f0['url'] ); ?>" style="clip-path:url(#sh-scallop)" aria-label="<?php echo esc_attr( $sharea_f0['n'] ); ?>"><img src="<?php echo esc_url( $sharea_f0['img'] ); ?>" alt="<?php echo esc_attr( $sharea_f0['n'] ); ?>" width="800" height="800" loading="lazy"></a></div>
 		<div class="f-tx" aria-live="off">
-			<span class="kicker"><span class="ms fill" aria-hidden="true">workspace_premium</span><?php esc_html_e( 'مختار هذا الأسبوع', 'sharea-store' ); ?></span>
+			<span class="kicker"><span class="ms notranslate fill" translate="no" data-no-translation aria-hidden="true">workspace_premium</span><?php esc_html_e( 'مختار هذا الأسبوع', 'sharea-store' ); ?></span>
 			<h2><?php echo esc_html( $sharea_f0['n'] ); ?></h2>
 			<p><?php echo esc_html( $sharea_f0['short'] ); ?></p>
 			<div class="f-row"><span class="price"><?php if ( $sharea_f0['was'] ) : ?><s class="was"><?php echo esc_html( $sharea_f0['was'] ); ?></s> <?php endif; ?><?php if ( $sharea_f0['from'] ) : ?><small class="from"><?php esc_html_e( 'من', 'sharea-store' ); ?> </small><?php endif; ?><?php echo esc_html( $sharea_f0['price'] ); ?><small><?php echo esc_html( sharea_currency_label() ); ?></small></span><a class="btn btn-gold" href="<?php echo esc_url( $sharea_f0['url'] ); ?>"><?php echo sharea_ms( 'arrow_back' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'اطلب الآن', 'sharea-store' ); ?></a></div>

@@ -38,7 +38,7 @@ $sharea_i   = $sharea_map[ $sharea_page ] ?? -1;
 ?>
 </main>
 <footer><div class="wrap">
-	<div class="f-top"><?php echo sharea_lockup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="slog"><?php esc_html_e( 'كل احتياجاتك في مكان واحد', 'sharea-store' ); ?></span></div>
+	<div class="f-top"><?php echo sharea_lockup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="slog"><?php echo esc_html( '' !== sharea_tagline() ? sharea_tagline() : __( 'كل احتياجاتك في مكان واحد', 'sharea-store' ) ); ?></span></div>
 	<nav class="f-links" aria-label="<?php esc_attr_e( 'الصفحات القانونية', 'sharea-store' ); ?>">
 		<?php foreach ( sharea_footer_links() as $sharea_link ) : ?>
 			<a href="<?php echo esc_url( $sharea_link['url'] ); ?>"<?php echo $sharea_link['active'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $sharea_link['label'] ); ?></a>
@@ -85,7 +85,7 @@ $sharea_i   = $sharea_map[ $sharea_page ] ?? -1;
 				<span class="ph-box" aria-hidden="true"></span>
 			<?php endif; ?>
 		</div>
-		<span class="copy">© <?php esc_html_e( 'الشارع', 'sharea-store' ); ?> <?php echo esc_html( sharea_ar_digits( wp_date( 'Y' ) ) ); ?></span>
+		<span class="copy">© <?php echo sharea_brand(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <?php echo esc_html( sharea_ar_digits( wp_date( 'Y' ) ) ); ?></span>
 	</div>
 </div></footer>
 
@@ -102,12 +102,12 @@ $sharea_i   = $sharea_map[ $sharea_page ] ?? -1;
 			<a role="menuitem" href="<?php echo esc_url( sharea_tel_href( $sharea_phone ), array( 'tel' ) ); ?>"><?php echo sharea_ms( 'call' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'اتصال', 'sharea-store' ); ?></a>
 		<?php endif; ?>
 	</div>
-	<button type="button" class="fab-btn" id="fabBtn" aria-label="<?php esc_attr_e( 'تواصل معنا', 'sharea-store' ); ?>" aria-expanded="false" aria-controls="fabMenu"><span class="ms fill ic-open" aria-hidden="true">chat</span><span class="ms ic-close" aria-hidden="true">close</span></button>
+	<button type="button" class="fab-btn" id="fabBtn" aria-label="<?php esc_attr_e( 'تواصل معنا', 'sharea-store' ); ?>" aria-expanded="false" aria-controls="fabMenu"><span class="ms notranslate fill ic-open" translate="no" data-no-translation aria-hidden="true">chat</span><span class="ms notranslate ic-close" translate="no" data-no-translation aria-hidden="true">close</span></button>
 </div>
 
 <nav class="navpill" id="nav" aria-label="<?php esc_attr_e( 'التنقل', 'sharea-store' ); ?>"><span class="ind" id="ind" style="--i:<?php echo esc_attr( (string) max( $sharea_i, 0 ) ); ?>;<?php echo $sharea_i < 0 ? 'opacity:0' : ''; ?>"></span>
 	<?php foreach ( $sharea_nav as $sharea_k => $sharea_n ) : $sharea_on = $sharea_k === $sharea_i; ?>
-		<a href="<?php echo esc_url( $sharea_n[1] ); ?>" class="<?php echo $sharea_on ? 'on' : ''; ?>" data-i="<?php echo esc_attr( (string) $sharea_k ); ?>"<?php echo $sharea_on ? ' aria-current="page"' : ''; ?>><span class="ms<?php echo $sharea_on ? ' fill' : ''; ?>" aria-hidden="true"><?php echo esc_html( $sharea_n[2] ); ?></span><span class="lbl"><?php echo esc_html( $sharea_n[3] ); ?></span><?php if ( 'cart' === $sharea_n[0] ) : ?><span class="badge cartCount"<?php echo $sharea_count ? '' : ' style="display:none"'; ?>><?php echo esc_html( sharea_ar_digits( (string) $sharea_count ) ); ?></span><?php endif; ?></a>
+		<a href="<?php echo esc_url( $sharea_n[1] ); ?>" class="<?php echo $sharea_on ? 'on' : ''; ?>" data-i="<?php echo esc_attr( (string) $sharea_k ); ?>"<?php echo $sharea_on ? ' aria-current="page"' : ''; ?>><span class="ms notranslate<?php echo $sharea_on ? ' fill' : ''; ?>" translate="no" data-no-translation aria-hidden="true"><?php echo esc_html( $sharea_n[2] ); ?></span><span class="lbl"><?php echo esc_html( $sharea_n[3] ); ?></span><?php if ( 'cart' === $sharea_n[0] ) : ?><span class="badge cartCount"<?php echo $sharea_count ? '' : ' style="display:none"'; ?>><?php echo esc_html( sharea_ar_digits( (string) $sharea_count ) ); ?></span><?php endif; ?></a>
 	<?php endforeach; ?>
 </nav>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>

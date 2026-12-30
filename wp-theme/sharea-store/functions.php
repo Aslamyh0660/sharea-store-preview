@@ -11,6 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'SHAREA_DIR', get_template_directory() );
 define( 'SHAREA_URI', get_template_directory_uri() );
+define( 'SHAREA_VERSION', '2.0.0' );
 
 require_once SHAREA_DIR . '/inc/helpers.php';
 require_once SHAREA_DIR . '/inc/setup.php';
@@ -19,3 +20,4 @@ require_once SHAREA_DIR . '/inc/template-tags.php';
 require_once SHAREA_DIR . '/inc/pages.php';
 require_once SHAREA_DIR . '/inc/search.php';
 require_once SHAREA_DIR . '/inc/woocommerce.php';
+require_once SHAREA_DIR . '/inc/account.php';
