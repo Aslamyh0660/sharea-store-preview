@@ -153,7 +153,7 @@ do_action( 'woocommerce_before_cart' ); ?>
 </div>
 
 <div id="side" class="cart-side">
-	<p class="ship-note"><?php echo sharea_ms( 'local_shipping' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( sharea_opt( 'ship_note' ) ); ?></p>
+	<p class="ship-note"><?php echo sharea_ms( 'local_shipping' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo sharea_protect_brand( esc_html( sharea_opt( 'ship_note' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 
 	<?php do_action( 'woocommerce_before_cart_collaterals' ); ?>
 
