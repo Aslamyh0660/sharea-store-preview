@@ -11,7 +11,7 @@ defined( 'ABSPATH' ) || exit;
 
 define( 'SHAREA_DIR', get_template_directory() );
 define( 'SHAREA_URI', get_template_directory_uri() );
-define( 'SHAREA_VERSION', '2.0.1' );
+define( 'SHAREA_VERSION', '2.0.2' );
 
 require_once SHAREA_DIR . '/inc/helpers.php';
 require_once SHAREA_DIR . '/inc/setup.php';
