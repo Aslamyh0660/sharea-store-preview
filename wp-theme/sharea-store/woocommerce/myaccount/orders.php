@@ -117,7 +117,7 @@ do_action( 'woocommerce_before_account_orders', $has_orders ); ?>
 	<div class="acct-empty empty">
 		<?php echo sharea_ms( 'shopping_bag' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 		<h2><?php esc_html_e( 'لا توجد طلبات بعد', 'sharea-store' ); ?></h2>
-		<p><?php esc_html_e( 'عندما تطلب من الشارع ستظهر طلباتك وحالتها هنا.', 'sharea-store' ); ?></p>
+		<p><?php echo sharea_protect_brand( esc_html__( 'عندما تطلب من الشارع ستظهر طلباتك وحالتها هنا.', 'sharea-store' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 		<a class="btn btn-gold wc-forward" href="<?php echo esc_url( apply_filters( 'woocommerce_return_to_shop_redirect', wc_get_page_permalink( 'shop' ) ) ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment ?>"><?php echo sharea_ms( 'storefront' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'المتجر', 'sharea-store' ); ?></a>
 	</div>
 

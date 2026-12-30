@@ -83,7 +83,7 @@ do_action( 'woocommerce_before_customer_login_form' ); ?>
 	<div class="auth-pane u-column2 col-2<?php echo 'register' === $sharea_start_tab ? ' is-on' : ''; ?>" id="sharea-pane-register" data-pane="register" role="tabpanel" aria-labelledby="sharea-tab-register">
 
 		<h2 class="auth-h"><?php esc_html_e( 'إنشاء حساب جديد', 'sharea-store' ); ?></h2>
-		<p class="auth-help muted"><?php esc_html_e( 'جديد في الشارع؟ أنشئ حسابك بالبريد الإلكتروني، ورقم الجوال اختياري.', 'sharea-store' ); ?></p>
+		<p class="auth-help muted"><?php echo sharea_protect_brand( esc_html__( 'جديد في الشارع؟ أنشئ حسابك بالبريد الإلكتروني، ورقم الجوال اختياري.', 'sharea-store' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 
 		<form method="post" class="woocommerce-form woocommerce-form-register register" <?php do_action( 'woocommerce_register_form_tag' ); ?> >
 
