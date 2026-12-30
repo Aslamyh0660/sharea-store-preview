@@ -8,8 +8,7 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-/* translators: %s: support hours. */
-sharea_page_head( __( 'الدعم', 'sharea-store' ), sprintf( __( 'فريقنا يجيبك بالعربية، %s', 'sharea-store' ), sharea_opt( 'hours' ) ) );
+sharea_page_head( __( 'الدعم', 'sharea-store' ), sprintf( /* translators: %s: support hours text. */ __( 'فريقنا يجيبك بالعربية، %s', 'sharea-store' ), sharea_opt( 'hours' ) ) );
 
 $sharea_phone = sharea_opt( 'phone' );
 $sharea_chan  = array();
