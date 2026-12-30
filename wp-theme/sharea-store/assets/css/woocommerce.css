@@ -820,3 +820,30 @@ body.woocommerce-checkout .navpill a,body.woocommerce-account .navpill a{color:v
 .woocommerce-product-gallery .woocommerce-product-gallery__trigger::after{background:#C89B3C!important;left:24px!important;top:20px!important}
 .woocommerce-product-gallery .woocommerce-product-gallery__trigger img,.woocommerce-product-gallery .woocommerce-product-gallery__trigger span{display:none!important}
 .woocommerce-product-gallery{position:relative;z-index:0}
+
+/* ===== v2.0.4: Iran (+98) SMS OTP login inside the account card ===== */
+.otp-login{border-style:solid;border-color:rgba(200,155,60,.35);background:rgba(11,27,48,.55)}
+.otp-login .otp-step{display:grid;gap:10px;margin:0}
+.otp-login .otp-step[hidden]{display:none}
+.otp-login .otp-send,.otp-login .otp-verify{width:100%;min-height:48px;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:var(--r-full);background:var(--gold-flat);color:#1d1400;font-family:var(--ff-ar);font-weight:700;font-size:15px;cursor:pointer}
+.otp-login .otp-send .ms,.otp-login .otp-verify .ms{color:#1d1400;font-size:20px}
+.otp-login .otp-send:disabled,.otp-login .otp-verify:disabled{opacity:.5;cursor:not-allowed}
+.otp-login .otp-input{width:100%;min-height:52px;padding:0 14px;border-radius:16px;border:1px solid var(--outline-v);background:var(--s-low);color:var(--on-s);font-size:24px;letter-spacing:.45em;text-align:center;direction:ltr;font-family:system-ui,sans-serif}
+.otp-login .otp-input:focus{outline:none;border-color:var(--gold-flat)}
+.otp-login .otp-sent-to{margin:0;font-size:13.5px;line-height:1.8;color:var(--on-sv)}
+.otp-login .otp-num{color:var(--gold-hi);font-weight:600;font-family:system-ui,sans-serif}
+.otp-login .link-btn{background:none;border:0;padding:4px 6px;color:var(--gold-hi);font-family:var(--ff-ar);font-size:13px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.otp-login .otp-resend{justify-self:center;min-height:40px}
+.otp-login .otp-resend:disabled{color:var(--on-sv);text-decoration:none;cursor:default}
+.otp-login .otp-iq-note{margin:0;font-size:12.5px;line-height:1.7;color:var(--on-sv);display:flex;gap:8px;align-items:flex-start}
+.otp-login .otp-iq-note[hidden]{display:none}
+.otp-login .otp-iq-note .soon-badge{margin:0;flex:none}
+.otp-login .otp-msg{margin:10px 0 0;min-height:1.4em;font-size:13px;line-height:1.7;text-align:center;color:var(--on-sv)}
+.otp-login .otp-msg.is-err{color:#ffb4ab}
+.otp-login .otp-msg.is-ok{color:var(--gold-hi)}
+.otp-login{min-width:0;max-width:100%;box-sizing:border-box}
+.otp-login .otp-step{grid-template-columns:minmax(0,1fr)}
+.otp-login .ph-field{min-width:0;max-width:100%}
+.woocommerce .otp-login button.otp-send,.woocommerce .otp-login button.otp-verify,.otp-login button.button.otp-send,.otp-login button.button.otp-verify{background:var(--gold-flat)!important;color:#1d1400!important;border:0!important;box-shadow:none}
+.woocommerce .otp-login button.otp-send:disabled,.woocommerce .otp-login button.otp-verify:disabled{background:rgba(200,155,60,.35)!important;color:rgba(29,20,0,.7)!important}
+.otp-login .otp-msg:empty{display:none}
