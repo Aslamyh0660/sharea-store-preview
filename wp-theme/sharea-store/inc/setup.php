@@ -108,7 +108,7 @@ function sharea_head_early(): void {
 	wp_print_inline_script_tag( "document.documentElement.classList.add('js');setTimeout(function(){if(!window.SHAREA_OK)document.documentElement.classList.remove('js')},2000);" );
 	echo "<noscript><style>.rv{opacity:1;transform:none}</style></noscript>\n";
 	printf( "<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n", esc_url( sharea_asset( 'fonts/NotoKufiArabic-VF-arabic.woff2' ) ) );
-	printf( "<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n", esc_url( sharea_asset( 'fonts/ms-rounded.woff2' ) ) );
+	printf( "<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n", esc_url( sharea_asset( 'fonts/ms-rounded.woff2?v=' . SHAREA_VERSION ) ) );
 	if ( is_front_page() ) {
 		printf( "<link rel=\"preload\" as=\"image\" href=\"%s\" fetchpriority=\"high\">\n", esc_url( sharea_asset( 'images/hero-gifts.webp' ) ) );
 	}
@@ -120,8 +120,9 @@ function sharea_head_early(): void {
 add_action( 'wp_head', 'sharea_head_early', 1 );
 
 /**
- * The storefront is Arabic RTL even when the admin / site language is Persian.
- * Only the <html> attributes on the front end are changed; the site locale is not forced.
+ * The storefront is RTL in both languages: lang="ar" for Arabic (default), lang="fa" when TranslatePress serves
+ * the Persian version (fonts.css then switches to Vazirmatn / Estedad). Only the <html> attributes on the front
+ * end are changed; the site locale is not forced.
  *
  * @param string $output Attributes.
  */
@@ -129,7 +130,7 @@ function sharea_language_attributes( string $output ): string {
 	if ( is_admin() ) {
 		return $output;
 	}
-	return 'dir="rtl" lang="ar"';
+	return 'dir="rtl" lang="' . ( sharea_is_persian() ? 'fa' : 'ar' ) . '"';
 }
 add_filter( 'language_attributes', 'sharea_language_attributes', 20 );
 
@@ -196,3 +197,54 @@ add_filter( 'body_class', 'sharea_body_class' );
  * Excerpt length for the blog fallback.
  */
 add_filter( 'excerpt_length', static fn() => 30 );
+
+/**
+ * Meta description from the site tagline (front page only, and only when no SEO plugin prints its own).
+ */
+function sharea_meta_description(): void {
+	if ( ! is_front_page() || defined( 'WPSEO_VERSION' ) || defined( 'RANK_MATH_VERSION' ) || defined( 'AIOSEO_VERSION' ) || defined( 'SEOPRESS_VERSION' ) ) {
+		return;
+	}
+	$tagline = sharea_tagline();
+	if ( '' !== $tagline ) {
+		printf( "<meta name=\"description\" content=\"%s\">\n", esc_attr( $tagline ) );
+	}
+}
+add_action( 'wp_head', 'sharea_meta_description', 2 );
+
+/* ---------------------------------------------------------------------------
+ * wp-login.php: light Sharea branding (logo, navy / gold). Only CSS + the logo link/text are changed:
+ * forms, redirects (Google OAuth via Nextend), password reset and interim login are untouched.
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Login screen styles.
+ */
+function sharea_login_styles(): void {
+	$logo = sharea_logo_url();
+	$css  = 'body.login{background:#091423;color:#F5EEDC}'
+		. 'body.login #login h1 a,body.login .wp-login-logo a{background-image:url(' . esc_url( $logo ) . ');background-size:84px 84px;width:84px;height:84px;border-radius:50%;box-shadow:0 0 0 3px rgba(201,162,75,.55)}'
+		. 'body.login form{background:#111c2b;border:1px solid #39475e;border-radius:24px;box-shadow:0 18px 50px rgba(0,0,0,.35);color:#F5EEDC}'
+		. 'body.login label{color:#b8c7e2}'
+		. 'body.login form .input,body.login input[type=text],body.login input[type=password],body.login input[type=email]{background:#16202f;border:1px solid #39475e;color:#F5EEDC;border-radius:14px;min-height:44px}'
+		. 'body.login form .input:focus{border-color:#C9A24B;box-shadow:0 0 0 1px #C9A24B}'
+		. 'body.login .button-primary{background:#C9A24B;border-color:#C9A24B;color:#1d1400;border-radius:22px;min-height:40px;padding:0 18px;font-weight:600;text-shadow:none;box-shadow:none}'
+		. 'body.login .button-primary:hover,body.login .button-primary:focus{background:#E3C36F;border-color:#E3C36F;color:#1d1400}'
+		. 'body.login .button.wp-hide-pw .dashicons{color:#E3C36F}'
+		. 'body.login #nav a,body.login #backtoblog a,body.login .privacy-policy-page-link a{color:#E3C36F}'
+		. 'body.login #nav a:hover,body.login #backtoblog a:hover{color:#F5EEDC}'
+		. 'body.login .message,body.login .notice,body.login .success,body.login #login_error{background:#16202f;color:#F5EEDC;border-inline-start:4px solid #C9A24B;border-radius:14px;box-shadow:none}'
+		. 'body.login #login_error{border-inline-start-color:#ffb4ab}'
+		. 'body.login .language-switcher label .dashicons{color:#b8c7e2}'
+		. 'body.login .language-switcher select{background:#16202f;color:#F5EEDC;border-color:#39475e}';
+	wp_register_style( 'sharea-login', false, array(), SHAREA_VERSION );
+	wp_enqueue_style( 'sharea-login' );
+	wp_add_inline_style( 'sharea-login', $css );
+}
+add_action( 'login_enqueue_scripts', 'sharea_login_styles' );
+
+/**
+ * Logo on wp-login.php links to the store, titled with the site name.
+ */
+add_filter( 'login_headerurl', static fn() => home_url( '/' ) );
+add_filter( 'login_headertext', static fn() => get_bloginfo( 'name', 'display' ) );

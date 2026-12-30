@@ -151,7 +151,7 @@ function sharea_cart_fragment( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'sharea_cart_fragment' );
 
 /* ---------------------------------------------------------------------------
- * Checkout: Iranian mobile (09xxxxxxxxx), Arabic error, required phone.
+ * Checkout: Iranian (09xxxxxxxxx / +989…) or Iraqi (+9647…) mobile, Arabic error, required phone.
  * ------------------------------------------------------------------------- */
 
 /**
@@ -163,7 +163,7 @@ function sharea_billing_fields( $fields ) {
 	if ( isset( $fields['billing_phone'] ) ) {
 		$fields['billing_phone']['required']          = true;
 		$fields['billing_phone']['type']              = 'tel';
-		$fields['billing_phone']['placeholder']       = '09xxxxxxxxx';
+		$fields['billing_phone']['placeholder']       = '09xxxxxxxxx / +9647xxxxxxxxx';
 		$fields['billing_phone']['custom_attributes'] = array_merge(
 			(array) ( $fields['billing_phone']['custom_attributes'] ?? array() ),
 			array(
@@ -234,18 +234,24 @@ function sharea_country_locales_phone( $locales ) {
 add_filter( 'woocommerce_get_country_locale', 'sharea_country_locales_phone', 20 );
 
 /**
- * Store the phone normalised (Persian/Arabic digits → Latin, +98/0098 → 0).
+ * Store the phone normalised: Iranian mobiles as 09xxxxxxxxx (unchanged from v1), Iraqi mobiles in E.164
+ * (+9647xxxxxxxxx). Persian / Arabic digits, spaces, +98 / 0098 / +964 / 00964 are understood.
  *
  * @param string $value Posted value.
  */
 function sharea_process_phone( $value ) {
-	$clean = sharea_clean_mobile( (string) $value );
-	return '' !== $clean ? $clean : $value;
+	$parsed = sharea_parse_phone( (string) $value );
+	if ( ! $parsed ) {
+		$clean = sharea_clean_mobile( (string) $value );
+		return '' !== $clean ? $clean : $value;
+	}
+	return '98' === $parsed['cc'] ? '0' . $parsed['national'] : $parsed['e164'];
 }
 add_filter( 'woocommerce_process_checkout_field_billing_phone', 'sharea_process_phone' );
 
 /**
- * Validate the billing phone after WooCommerce's own validation.
+ * Validate the billing phone after WooCommerce's own validation: Iranian 09xxxxxxxxx / +989xxxxxxxxx or
+ * Iraqi +9647xxxxxxxxx (so a number saved in the account in E.164 is accepted).
  *
  * @param array    $data   Posted data.
  * @param WP_Error $errors Errors.
@@ -254,11 +260,14 @@ function sharea_validate_phone( $data, $errors ): void {
 	if ( ! is_array( $data ) || ! array_key_exists( 'billing_phone', $data ) ) {
 		return;
 	}
-	$phone = sharea_clean_mobile( (string) $data['billing_phone'] );
-	if ( ! preg_match( '/^09\d{9}$/', $phone ) ) {
+	$raw = (string) $data['billing_phone'];
+	if ( '' === trim( $raw ) ) {
+		return; // WooCommerce already reports a missing required phone.
+	}
+	if ( ! sharea_parse_phone( $raw ) ) {
 		$errors->add(
 			'billing_phone_validation',
-			__( 'رقم الجوال غير صحيح. أدخل ١١ رقماً يبدأ بـ 09 (مثال: 09123456789).', 'sharea-store' ),
+			__( 'رقم الجوال غير صحيح. أدخل رقماً إيرانياً (مثال: 09123456789 أو +989123456789) أو رقماً عراقياً بالرمز الدولي (مثال: +9647712345678).', 'sharea-store' ),
 			array( 'id' => 'billing_phone' )
 		);
 	}
@@ -476,3 +485,17 @@ function sharea_category_image( WP_Term $term, int $i ): string {
 	}
 	return sharea_asset( 'images/placeholders/' . $file . '.webp' );
 }
+
+/**
+ * The locale rule above makes "phone" required for every address type; the optional shipping phone
+ * («عنوان الشحن» in My Account) must stay optional so saving a shipping address never fails on it.
+ *
+ * @param array $fields Shipping fields.
+ */
+function sharea_shipping_phone_optional( $fields ) {
+	if ( is_array( $fields ) && isset( $fields['shipping_phone'] ) ) {
+		$fields['shipping_phone']['required'] = false;
+	}
+	return $fields;
+}
+add_filter( 'woocommerce_shipping_fields', 'sharea_shipping_phone_optional', 999 );

@@ -229,3 +229,159 @@ function sharea_logo_url(): string {
 	}
 	return sharea_asset( 'images/logo.webp' );
 }
+
+/**
+ * Current storefront language code: TranslatePress' current language when it is active, else the WordPress locale.
+ */
+function sharea_current_language(): string {
+	global $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase -- TranslatePress global.
+	if ( is_string( $TRP_LANGUAGE ) && '' !== $TRP_LANGUAGE ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+		return $TRP_LANGUAGE; // phpcs:ignore WordPress.NamingConventions.ValidVariableName.VariableNotSnakeCase
+	}
+	return (string) get_locale();
+}
+
+/**
+ * Is the visitor reading the Persian (fa / fa_IR) version?
+ */
+function sharea_is_persian(): bool {
+	return str_starts_with( strtolower( sharea_current_language() ), 'fa' );
+}
+
+/**
+ * The site tagline (Settings → General), ignoring WordPress' default placeholder text.
+ */
+function sharea_tagline(): string {
+	$tagline = trim( wp_strip_all_tags( (string) get_bloginfo( 'description', 'display' ) ) );
+	if ( '' === $tagline || __( 'Just another WordPress site' ) === $tagline || 'Just another WordPress site' === $tagline ) { // phpcs:ignore WordPress.WP.I18n.MissingArgDomain -- core string.
+		return '';
+	}
+	return $tagline;
+}
+
+/* ---------------------------------------------------------------------------
+ * Phone numbers (v2): Iran (+98, mobile 9xxxxxxxxx) and Iraq (+964, mobile 7xxxxxxxxx).
+ * ------------------------------------------------------------------------- */
+
+/**
+ * Country codes offered next to phone inputs (strictly Iraq and Iran).
+ *
+ * @return array<string,array{label:string,pattern:string,example:string}>
+ */
+function sharea_phone_countries(): array {
+	return array(
+		'964' => array(
+			'label'   => __( 'العراق', 'sharea-store' ),
+			'pattern' => '/^7\d{9}$/',
+			'example' => '7712345678',
+		),
+		'98'  => array(
+			'label'   => __( 'إيران', 'sharea-store' ),
+			'pattern' => '/^9\d{9}$/',
+			'example' => '9123456789',
+		),
+	);
+}
+
+/**
+ * Default country code of a new phone field: Iran on the Persian version, Iraq on the Arabic version.
+ */
+function sharea_phone_default_cc(): string {
+	return (string) apply_filters( 'sharea_phone_default_cc', sharea_is_persian() ? '98' : '964' );
+}
+
+/**
+ * Parse a mobile number into country code + national number. Accepts Persian / Arabic digits, spaces,
+ * dashes, a leading 0 (Iran 09…, Iraq 07… only when the Iraq code is chosen), +98 / 0098 / +964 / 00964.
+ *
+ * @param string $raw Typed number.
+ * @param string $cc  Country code chosen in the selector ('98' | '964' | '' = detect).
+ * @return array{cc:string,national:string,e164:string}|null Null when it is not a valid Iranian / Iraqi mobile.
+ */
+function sharea_parse_phone( string $raw, string $cc = '' ): ?array {
+	$raw = trim( sharea_latin_digits( $raw ) );
+	if ( '' === $raw ) {
+		return null;
+	}
+	$intl = str_starts_with( $raw, '+' ) || str_starts_with( preg_replace( '/\D+/', '', $raw ), '00' );
+	$d    = preg_replace( '/\D+/', '', $raw );
+	if ( str_starts_with( $d, '00' ) ) {
+		$d = substr( $d, 2 );
+	}
+	$countries = sharea_phone_countries();
+	if ( $intl || ( strlen( $d ) >= 12 && ( str_starts_with( $d, '98' ) || str_starts_with( $d, '964' ) ) ) ) {
+		if ( str_starts_with( $d, '964' ) ) {
+			$cc = '964';
+			$d  = substr( $d, 3 );
+		} elseif ( str_starts_with( $d, '98' ) ) {
+			$cc = '98';
+			$d  = substr( $d, 2 );
+		} else {
+			return null;
+		}
+	} elseif ( '' === $cc ) {
+		if ( preg_match( '/^09\d{9}$/', $d ) || preg_match( '/^9\d{9}$/', $d ) ) {
+			$cc = '98';
+		} else {
+			return null;
+		}
+	}
+	if ( ! isset( $countries[ $cc ] ) ) {
+		return null;
+	}
+	$d = ltrim( $d, '0' );
+	if ( ! preg_match( $countries[ $cc ]['pattern'], $d ) ) {
+		return null;
+	}
+	return array(
+		'cc'       => $cc,
+		'national' => $d,
+		'e164'     => '+' . $cc . $d,
+	);
+}
+
+/**
+ * Selector + number input (LTR) for Iran / Iraq mobiles.
+ *
+ * @param array $args { name, id, value (saved number), cc (posted code), required, disabled, describedby }.
+ */
+function sharea_phone_field_html( array $args ): string {
+	$a = wp_parse_args(
+		$args,
+		array(
+			'name'        => 'sharea_phone',
+			'id'          => 'sharea_phone',
+			'value'       => '',
+			'cc'          => '',
+			'required'    => false,
+			'disabled'    => false,
+			'describedby' => '',
+		)
+	);
+	$countries = sharea_phone_countries();
+	$cc        = (string) $a['cc'];
+	$number    = (string) $a['value'];
+	if ( '' !== $number ) {
+		$parsed = sharea_parse_phone( $number, isset( $countries[ $cc ] ) ? $cc : '' );
+		if ( $parsed ) {
+			$cc     = $parsed['cc'];
+			$number = $parsed['national'];
+		}
+	}
+	if ( ! isset( $countries[ $cc ] ) ) {
+		$cc = sharea_phone_default_cc();
+	}
+	$dis  = $a['disabled'] ? ' disabled' : '';
+	$html = '<span class="ph-field" dir="ltr">';
+	$html .= '<select class="ph-cc" name="' . esc_attr( $a['name'] . '_cc' ) . '" id="' . esc_attr( $a['id'] . '_cc' ) . '" aria-label="' . esc_attr__( 'رمز الدولة', 'sharea-store' ) . '"' . $dis . '>';
+	foreach ( $countries as $code => $c ) {
+		$html .= '<option value="' . esc_attr( $code ) . '" data-example="' . esc_attr( $c['example'] ) . '"' . selected( $cc, $code, false ) . '>+' . esc_html( $code ) . ' ' . esc_html( $c['label'] ) . '</option>';
+	}
+	$html .= '</select>';
+	$html .= '<input type="tel" class="woocommerce-Input input-text ph-num" name="' . esc_attr( $a['name'] ) . '" id="' . esc_attr( $a['id'] ) . '" dir="ltr" inputmode="numeric" autocomplete="tel-national" maxlength="16" placeholder="' . esc_attr( $countries[ $cc ]['example'] ) . '" value="' . esc_attr( $number ) . '"'
+		. ( $a['required'] ? ' required aria-required="true"' : '' )
+		. ( $a['describedby'] ? ' aria-describedby="' . esc_attr( $a['describedby'] ) . '"' : '' )
+		. $dis . ' />';
+	$html .= '</span>';
+	return $html;
+}

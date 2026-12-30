@@ -22,20 +22,69 @@ function sharea_svg( string $name ): string {
 }
 
 /**
- * Material Symbols icon span.
+ * Material Symbols icon span. translate="no" + data-no-translation + .notranslate keep TranslatePress / browser
+ * translators from turning the ligature name (e.g. «search») into words, which breaks the icon.
  *
  * @param string $name  Ligature name.
  * @param string $extra Extra classes.
  */
 function sharea_ms( string $name, string $extra = '' ): string {
-	return '<span class="ms' . ( $extra ? ' ' . esc_attr( $extra ) : '' ) . '" aria-hidden="true">' . esc_html( $name ) . '</span>';
+	return '<span class="ms notranslate' . ( $extra ? ' ' . esc_attr( $extra ) : '' ) . '" translate="no" data-no-translation aria-hidden="true">' . esc_html( $name ) . '</span>';
 }
 
 /**
- * Brand lockup «SHAREA / الشارع».
+ * Brand name text that translators must leave alone (TranslatePress turned «الشارع» into «خیابان»).
+ * Only for visible text — never inside attributes (alt / title / aria-label / meta).
+ *
+ * @param string $text  Brand text («الشارع» or «SHAREA»).
+ * @param string $class Extra classes.
+ */
+function sharea_brand( string $text = '', string $class = '' ): string {
+	$text = '' !== $text ? $text : __( 'الشارع', 'sharea-store' );
+	return '<span class="notranslate' . ( $class ? ' ' . esc_attr( $class ) : '' ) . '" translate="no" data-no-translation>' . esc_html( $text ) . '</span>';
+}
+
+/**
+ * Brand lockup «SHAREA / الشارع» (never translated).
  */
 function sharea_lockup(): string {
-	return '<span class="lockup"><span class="av"><img src="' . esc_url( sharea_logo_url() ) . '" alt="" width="38" height="38"></span><span class="names"><span class="lat">SHAREA</span><span class="ar">' . esc_html__( 'الشارع', 'sharea-store' ) . '</span></span></span>';
+	return '<span class="lockup"><span class="av"><img src="' . esc_url( sharea_logo_url() ) . '" alt="" width="38" height="38"></span><span class="names notranslate" translate="no" data-no-translation><span class="lat">SHAREA</span><span class="ar">' . esc_html__( 'الشارع', 'sharea-store' ) . '</span></span></span>';
+}
+
+/**
+ * Arabic ↔ Persian switch for the header (TranslatePress). Shows «فارسی» on the Arabic version and «العربية» on
+ * the Persian version, linking to the same page in the other language (TranslatePress' current_page_url).
+ * Prints nothing when TranslatePress is inactive or only one language is published.
+ */
+function sharea_language_switcher(): string {
+	if ( ! function_exists( 'trp_custom_language_switcher' ) ) {
+		return '';
+	}
+	$langs = trp_custom_language_switcher();
+	if ( ! is_array( $langs ) || count( $langs ) < 2 ) {
+		return '';
+	}
+	$is_fa  = sharea_is_persian();
+	$target = null;
+	foreach ( $langs as $code => $lang ) {
+		if ( ! is_array( $lang ) || empty( $lang['current_page_url'] ) ) {
+			continue;
+		}
+		$lc = strtolower( (string) ( $lang['language_code'] ?? $code ) );
+		if ( $is_fa ? str_starts_with( $lc, 'ar' ) : str_starts_with( $lc, 'fa' ) ) {
+			$target = $lang;
+			break;
+		}
+	}
+	if ( null === $target ) {
+		return '';
+	}
+	$label    = $is_fa ? 'العربية' : 'فارسی';
+	$hreflang = $is_fa ? 'ar' : 'fa';
+	$aria     = $is_fa ? 'التبديل إلى العربية' : 'تغییر زبان به فارسی';
+	$html     = '<a class="lang-switch" href="' . esc_url( (string) $target['current_page_url'] ) . '" hreflang="' . esc_attr( $hreflang ) . '" aria-label="' . esc_attr( $aria ) . '" title="' . esc_attr( $aria ) . '" data-no-translation data-no-auto-translation>'
+		. sharea_ms( 'translate' ) . '<span class="ls-l">' . esc_html( $label ) . '</span></a>';
+	return (string) apply_filters( 'sharea_language_switcher_html', $html, $langs, $is_fa );
 }
 
 /**

@@ -65,6 +65,26 @@ function sharea_customize_register( WP_Customize_Manager $wp_customize ): void {
 		'zarinpal'      => array( __( 'کد نشان اعتماد زرین‌پال (اختیاری)', 'sharea-store' ), 'textarea', 'sharea_sanitize_embed' ),
 	);
 
+	$wp_customize->add_setting(
+		'sharea_phone_login_slot',
+		array(
+			'default'           => true,
+			'type'              => 'theme_mod',
+			'capability'        => 'edit_theme_options',
+			'sanitize_callback' => 'wp_validate_boolean',
+			'transport'         => 'refresh',
+		)
+	);
+	$wp_customize->add_control(
+		'sharea_phone_login_slot',
+		array(
+			'label'       => __( 'نمایش بخش «ورود با شماره موبایل» (غیرفعال، با برچسب «به‌زودی») در کارت ورود', 'sharea-store' ),
+			'description' => __( 'تا وقتی درگاه پیامک وصل نشده، این بخش فقط اطلاع‌رسانی است و کدی ارسال نمی‌کند.', 'sharea-store' ),
+			'section'     => 'sharea_store',
+			'type'        => 'checkbox',
+		)
+	);
+
 	foreach ( $fields as $key => $f ) {
 		$wp_customize->add_setting(
 			'sharea_' . $key,
