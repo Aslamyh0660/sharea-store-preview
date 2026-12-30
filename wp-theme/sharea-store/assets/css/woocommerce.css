@@ -792,3 +792,31 @@ a.co-t-btn[aria-expanded="true"] .ms{transform:rotate(180deg)}
 #nsl-redirect-overlay-text,#nsl-redirect-overlay .nsl-redirect-overlay-text,.nsl-redirect-overlay-text{font-family:var(--ff-ar)!important;color:rgba(243,234,215,.72)!important;font-size:14px;line-height:1.7}
 @keyframes sharea-nsl-spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){#nsl-redirect-overlay-spinner,.nsl-redirect-overlay-spinner{animation-duration:2.4s!important}}
+
+/* ===== v2.0.3: checkout single-column flow, nav colours on checkout, gallery trigger ===== */
+/* WooCommerce core floats h3#ship-to-different-address (left / right in RTL), which pulled the order-notes block beside it. */
+.woocommerce-checkout #customer_details,.woocommerce-checkout #customer_details.col2-set{display:flex!important;flex-direction:column!important;gap:14px}
+.woocommerce-checkout #customer_details .col-1,.woocommerce-checkout #customer_details .col-2,
+.woocommerce-checkout .woocommerce-billing-fields,.woocommerce-checkout .woocommerce-shipping-fields,.woocommerce-checkout .woocommerce-additional-fields,
+.woocommerce-checkout .woocommerce-account-fields,.woocommerce-checkout .shipping_address{width:100%!important;max-width:none!important;float:none!important;clear:both!important;display:block;box-sizing:border-box}
+.woocommerce-checkout .checkout .col-2 h3#ship-to-different-address,.woocommerce-checkout h3#ship-to-different-address{float:none!important;clear:both!important;width:100%;display:block;margin:6px 0 4px;font-size:14px;font-weight:600}
+.woocommerce-checkout .woocommerce-additional-fields{margin-top:12px;padding-top:16px;border-top:1px solid var(--outline-v)}
+.woocommerce-checkout .woocommerce-additional-fields__field-wrapper{display:block!important}
+.woocommerce-checkout .woocommerce-additional-fields .form-row,.woocommerce-checkout #order_comments_field{width:100%!important;float:none!important;margin:0}
+.woocommerce-checkout .woocommerce-additional-fields textarea,.woocommerce-checkout #order_comments{width:100%!important;max-width:100%;min-height:110px;box-sizing:border-box;resize:vertical;display:block}
+.woocommerce-checkout .woocommerce-account-fields{margin-top:6px}
+.woocommerce form .form-row label.woocommerce-form__label-for-checkbox,.woocommerce-checkout #ship-to-different-address label{display:flex!important;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;width:100%;min-height:48px;margin:0;line-height:1.5;text-align:start}
+.woocommerce form .form-row label.woocommerce-form__label-for-checkbox input[type=checkbox],.woocommerce-checkout #ship-to-different-address input[type=checkbox]{flex:none;width:22px!important;height:22px!important;min-height:0!important;padding:0!important;margin:0!important;position:static;float:none}
+.woocommerce form .form-row label.woocommerce-form__label-for-checkbox span,.woocommerce-checkout #ship-to-different-address label span{flex:1 1 auto;min-width:0}
+/* the checkout link colour (gold) leaked into the floating nav: keep nav colours as everywhere else */
+body.woocommerce-checkout .navpill a,body.woocommerce-account .navpill a{color:var(--on-sv)!important}
+.navpill a.on,.navpill a.on .ms,.navpill a.on span,body.woocommerce-checkout .navpill a.on,body.woocommerce-account .navpill a.on{color:#1d1400!important}
+.navpill a.on svg{fill:currentColor;stroke:currentColor}
+.navpill a .badge,.navpill a.on .badge{background:#0B1B30!important;color:var(--gold-hi)!important;box-shadow:0 0 0 2px var(--gold-flat)}
+.navpill a:not(.on) .badge{background:var(--gold-flat)!important;color:#1d1400!important;box-shadow:0 0 0 2px #16233a}
+/* product gallery zoom trigger: under the header, navy & gold */
+.woocommerce-product-gallery .woocommerce-product-gallery__trigger,.pd-gal .woocommerce-product-gallery__trigger{z-index:5!important;top:12px!important;inset-inline-start:12px!important;inset-inline-end:auto!important;left:auto;right:auto;width:40px!important;height:40px!important;background:rgba(11,27,48,.78)!important;border:1px solid rgba(200,155,60,.45)!important;border-radius:50%!important;box-sizing:border-box!important;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.woocommerce-product-gallery .woocommerce-product-gallery__trigger::before{border-color:#C89B3C!important;left:11px!important;top:10px!important}
+.woocommerce-product-gallery .woocommerce-product-gallery__trigger::after{background:#C89B3C!important;left:24px!important;top:20px!important}
+.woocommerce-product-gallery .woocommerce-product-gallery__trigger img,.woocommerce-product-gallery .woocommerce-product-gallery__trigger span{display:none!important}
+.woocommerce-product-gallery{position:relative;z-index:0}
