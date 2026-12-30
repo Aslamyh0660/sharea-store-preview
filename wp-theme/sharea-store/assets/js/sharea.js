@@ -392,12 +392,27 @@ document.addEventListener('DOMContentLoaded', function () {
 	/* top bar: solid after scrolling (always on sub pages), hides while scrolling down */
 	var tb = document.getElementById('topbar'), lastY = 0;
 	if (tb) {
-		var onS = function () {
-			var y = scrollY; tb.classList.toggle('scrolled', y > 40 || body.classList.contains('sub'));
-			var down = y > lastY && y > 200; tb.classList.toggle('hide', down && !document.querySelector('.toolbar'));
-			if (nav) nav.classList.toggle('mini', down); lastY = y;
+		/* v2.0.2: rAF-throttled, with hysteresis, so thumb jitter and overscroll bounce never flip the state */
+		var collapsed = false, ticking = false, hasToolbar = !!document.querySelector('.toolbar');
+		lastY = Math.max(0, scrollY);
+		var setC = function (c) {
+			if (c === collapsed) return; collapsed = c;
+			tb.classList.toggle('hide', c && !hasToolbar);
+			if (nav) nav.classList.toggle('mini', c);
 		};
-		addEventListener('scroll', onS, {passive: true}); onS();
+		var onS = function () {
+			ticking = false;
+			var max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+			var y = Math.min(Math.max(0, scrollY), max);
+			tb.classList.toggle('scrolled', y > 40 || body.classList.contains('sub'));
+			if (y <= 120) { setC(false); lastY = y; return; }
+			/* lastY = turning point: lowest y while expanded, highest y while collapsed.
+			   Collapse after 14px+ of real downward travel past 220px; expand after 10px+ upward. */
+			if (!collapsed) { if (y < lastY) lastY = y; else if (y - lastY > 14 && y > 220) { setC(true); lastY = y; } }
+			else { if (y > lastY) lastY = y; else if (lastY - y > 10) { setC(false); lastY = y; } }
+		};
+		addEventListener('scroll', function () { if (!ticking) { ticking = true; requestAnimationFrame(onS); } }, {passive: true});
+		onS();
 	}
 	/* skip link: move focus into main */
 	var sk = document.querySelector('.skip');
