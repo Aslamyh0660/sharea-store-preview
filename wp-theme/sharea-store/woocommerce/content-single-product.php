@@ -115,7 +115,7 @@ $sharea_sku_filter = static function ( $attrs ) use ( $product ) {
 				</div>
 			</details>
 			<details><summary><?php esc_html_e( 'الشحن والتوصيل', 'sharea-store' ); ?><?php echo sharea_ms( 'expand_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary>
-				<p><?php echo esc_html( sharea_opt( 'shipping_text' ) ); ?> <a href="<?php echo esc_url( sharea_page_url( 'shipping' ) ); ?>"><?php esc_html_e( 'سياسة الشحن', 'sharea-store' ); ?></a></p>
+				<p><?php echo sharea_protect_brand( esc_html( sharea_opt( 'shipping_text' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?> <a href="<?php echo esc_url( sharea_page_url( 'shipping' ) ); ?>"><?php esc_html_e( 'سياسة الشحن', 'sharea-store' ); ?></a></p>
 			</details>
 		</div>
 	</div>
