@@ -1,0 +1,1712 @@
+# Copyright (C) 2026 Al-Sharea (الشارع | SHAREA)
+# This file is distributed under the GNU General Public License v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-30T08:13:27+00:00\n"
+"Project-Id-Version: Sharea Store 2.0.2\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/sharea-store\n"
+"X-Domain: sharea-store\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Theme Name of the theme
+#: style.css:2
+msgid "Sharea Store"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css:3
+#: style.css:5
+msgid "https://mysharea.com"
+msgstr ""
+
+#. Description of the theme
+#: style.css:6
+msgid "Custom Arabic-first RTL WordPress + WooCommerce theme for «الشارع | SHAREA» — souvenirs, gifts, food and clothing from all over Iran. Dark navy / gold design ported 1:1 from the approved v21 static design: morph featured slider, best-seller rail, photo category frames, mobile bottom navigation, contact FAB and a compact footer with eNamad / Zarinpal slots. v2: designed My Account suite (Google sign-in card, dashboard, orders, addresses), Arabic ↔ Persian header switcher for TranslatePress, branded checkout / thank-you / notices. v2.0.1: featured-card CTA stacks on phones, brand name protected from translation everywhere, language-prefix-safe links, no Downloads tab, account bottom clearance. v2.0.2: calm, flicker-free top bar / bottom nav on scroll; Nextend Google redirect overlay in Sharea navy and gold."
+msgstr ""
+
+#. Author of the theme
+#: style.css:4
+msgid "Al-Sharea (الشارع | SHAREA)"
+msgstr ""
+
+#: 404.php:14
+msgid "الصفحة غير موجودة"
+msgstr ""
+
+#: 404.php:15
+msgid "ربما تغيّر الرابط أو حُذفت الصفحة."
+msgstr ""
+
+#: 404.php:16
+msgid "العودة إلى الرئيسية"
+msgstr ""
+
+#: footer.php:24
+#: inc/template-tags.php:191
+#: inc/template-tags.php:250
+msgid "الرئيسية"
+msgstr ""
+
+#. translators: %s: search query.
+#: footer.php:25
+#: inc/template-tags.php:192
+#: index.php:55
+#: woocommerce/archive-product.php:43
+#: woocommerce/archive-product.php:46
+#: woocommerce/archive-product.php:48
+#: woocommerce/content-single-product.php:83
+#: woocommerce/myaccount/orders.php:121
+msgid "المتجر"
+msgstr ""
+
+#: footer.php:26
+#: front-page.php:107
+#: inc/template-tags.php:193
+#: page-services.php:11
+msgid "الخدمات"
+msgstr ""
+
+#: footer.php:27
+#: header.php:39
+#: page.php:28
+#: page.php:30
+#: page.php:32
+msgid "السلة"
+msgstr ""
+
+#: footer.php:41
+msgid "كل احتياجاتك في مكان واحد"
+msgstr ""
+
+#: footer.php:42
+msgid "الصفحات القانونية"
+msgstr ""
+
+#: footer.php:49
+msgid "إنستغرام الشارع"
+msgstr ""
+
+#: footer.php:52
+#: page-support.php:19
+msgid "قناة الشارع على تلغرام"
+msgstr ""
+
+#: footer.php:55
+msgid "واتساب الشارع"
+msgstr ""
+
+#: footer.php:69
+#: page-contact.php:43
+msgid "الرمز البريدي:"
+msgstr ""
+
+#: footer.php:93
+#: footer.php:105
+msgid "تواصل معنا"
+msgstr ""
+
+#: footer.php:94
+#: inc/template-tags.php:194
+#: page-support.php:11
+#: woocommerce/checkout/thankyou.php:61
+msgid "الدعم"
+msgstr ""
+
+#: footer.php:96
+msgid "بوت تلغرام"
+msgstr ""
+
+#: footer.php:99
+#: page-support.php:22
+msgid "واتساب"
+msgstr ""
+
+#: footer.php:102
+msgid "اتصال"
+msgstr ""
+
+#: footer.php:108
+msgid "التنقل"
+msgstr ""
+
+#: front-page.php:101
+msgid "متجر الشارع للهدايا والتذكارات"
+msgstr ""
+
+#: front-page.php:102
+msgid "كل احتياجاتك"
+msgstr ""
+
+#: front-page.php:102
+msgid "في مكان واحد"
+msgstr ""
+
+#: front-page.php:104
+msgid "مأكولات وتذكارات وملابس مختارة من كل إيران، نشحنها إلى أي مدينة إيرانية."
+msgstr ""
+
+#: front-page.php:106
+#: woocommerce/cart/cart-empty.php:25
+msgid "تسوّق الآن"
+msgstr ""
+
+#: front-page.php:116
+msgid "تسوّق حسب القسم"
+msgstr ""
+
+#: front-page.php:117
+msgid "أقسام المتجر"
+msgstr ""
+
+#: front-page.php:129
+#: front-page.php:131
+#: inc/woocommerce.php:95
+msgid "الأكثر مبيعاً"
+msgstr ""
+
+#: front-page.php:129
+#: front-page.php:182
+#: front-page.php:194
+msgid "عرض الكل"
+msgstr ""
+
+#. translators: %s rank
+#: front-page.php:133
+#, php-format
+msgid "المرتبة %s"
+msgstr ""
+
+#: front-page.php:137
+msgid "المنتجات في الطريق"
+msgstr ""
+
+#: front-page.php:137
+msgid "نضيف منتجاتنا المختارة قريباً. تابعنا على تلغرام لتعرف أولاً."
+msgstr ""
+
+#: front-page.php:137
+msgid "قناة الشارع"
+msgstr ""
+
+#: front-page.php:166
+msgid "مختار هذا الأسبوع"
+msgstr ""
+
+#: front-page.php:169
+#: inc/setup.php:94
+#: inc/template-tags.php:415
+#: woocommerce/content-single-product.php:49
+msgid "من"
+msgstr ""
+
+#: front-page.php:169
+msgid "اطلب الآن"
+msgstr ""
+
+#: front-page.php:172
+#: inc/setup.php:92
+msgid "إيقاف العرض التلقائي"
+msgstr ""
+
+#: front-page.php:172
+msgid "العرض السابق"
+msgstr ""
+
+#: front-page.php:172
+msgid "العرض التالي"
+msgstr ""
+
+#: front-page.php:182
+msgid "وصل حديثاً"
+msgstr ""
+
+#: front-page.php:194
+msgid "عروض وتخفيضات"
+msgstr ""
+
+#: front-page.php:205
+msgid "لماذا تشتري من الشارع؟"
+msgstr ""
+
+#: front-page.php:209
+msgid "منتجات أصلية"
+msgstr ""
+
+#: front-page.php:209
+msgid "نختار كل منتج من مصدره الموثوق."
+msgstr ""
+
+#: front-page.php:210
+msgid "شحن إلى كل إيران"
+msgstr ""
+
+#: front-page.php:210
+msgid "نوصل طلبك إلى أي مدينة إيرانية."
+msgstr ""
+
+#: front-page.php:211
+msgid "تغليف هدايا"
+msgstr ""
+
+#: front-page.php:211
+msgid "تغليف أنيق جاهز للإهداء."
+msgstr ""
+
+#: front-page.php:212
+msgid "دفع آمن"
+msgstr ""
+
+#: front-page.php:212
+msgid "عبر بوابة دفع بنكية مرخّصة."
+msgstr ""
+
+#: front-page.php:213
+msgid "دعم بالعربية"
+msgstr ""
+
+#: front-page.php:213
+msgid "فريقنا يجيبك بالعربية كل يوم."
+msgstr ""
+
+#: front-page.php:214
+msgid "اختيار بعناية"
+msgstr ""
+
+#: front-page.php:214
+msgid "منتجات مختارة تليق بأهلك."
+msgstr ""
+
+#: front-page.php:227
+msgid "خدمات أخرى"
+msgstr ""
+
+#: front-page.php:227
+msgid "كل الخدمات"
+msgstr ""
+
+#: front-page.php:228
+msgid "خدمات الشارع"
+msgstr ""
+
+#: header.php:23
+msgid "تخطَّ إلى المحتوى"
+msgstr ""
+
+#: header.php:27
+msgid "رجوع"
+msgstr ""
+
+#: header.php:28
+msgid "الشارع، الصفحة الرئيسية"
+msgstr ""
+
+#: header.php:30
+msgid "الروابط الرئيسية"
+msgstr ""
+
+#: header.php:37
+#: woocommerce/archive-product.php:53
+msgid "بحث"
+msgstr ""
+
+#: header.php:38
+#: inc/account.php:475
+#: inc/account.php:487
+#: inc/account.php:491
+#: page.php:36
+#: page.php:37
+#: woocommerce/checkout/thankyou.php:59
+msgid "حسابي"
+msgstr ""
+
+#: inc/account.php:22
+msgid "نظرة عامة"
+msgstr ""
+
+#: inc/account.php:23
+msgid "طلباتي"
+msgstr ""
+
+#: inc/account.php:24
+msgid "التنزيلات"
+msgstr ""
+
+#: inc/account.php:25
+#: woocommerce/myaccount/form-edit-address.php:26
+msgid "العناوين"
+msgstr ""
+
+#: inc/account.php:26
+msgid "طرق الدفع"
+msgstr ""
+
+#: inc/account.php:27
+#: woocommerce/myaccount/dashboard.php:98
+msgid "إعدادات الحساب"
+msgstr ""
+
+#: inc/account.php:28
+#: woocommerce/myaccount/dashboard.php:107
+msgid "تسجيل الخروج"
+msgstr ""
+
+#: inc/account.php:197
+msgid "مكتمل"
+msgstr ""
+
+#: inc/account.php:198
+msgid "قيد التجهيز"
+msgstr ""
+
+#: inc/account.php:199
+msgid "بانتظار التأكيد"
+msgstr ""
+
+#: inc/account.php:200
+msgid "بانتظار الدفع"
+msgstr ""
+
+#: inc/account.php:201
+msgid "ملغى"
+msgstr ""
+
+#: inc/account.php:202
+msgid "فشل الدفع"
+msgstr ""
+
+#: inc/account.php:203
+msgid "مسترجع"
+msgstr ""
+
+#: inc/account.php:240
+#: inc/template-tags.php:599
+msgid "منتج واحد"
+msgstr ""
+
+#: inc/account.php:243
+#: inc/template-tags.php:602
+msgid "منتجان"
+msgstr ""
+
+#: inc/account.php:248
+#: inc/template-tags.php:610
+msgid "منتجات"
+msgstr ""
+
+#: inc/account.php:250
+#: inc/template-tags.php:612
+msgid "منتجاً"
+msgstr ""
+
+#: inc/account.php:292
+msgid "أو"
+msgstr ""
+
+#: inc/account.php:326
+msgid "رقم الجوال غير صحيح. للعراق (+964) أدخل ١٠ أرقام تبدأ بـ 7، ولإيران (+98) أدخل ١٠ أرقام تبدأ بـ 9 (بدون الصفر في البداية)."
+msgstr ""
+
+#: inc/account.php:384
+#: woocommerce/myaccount/dashboard.php:21
+#: woocommerce/myaccount/form-edit-account.php:59
+msgid "رقم الجوال"
+msgstr ""
+
+#: inc/account.php:384
+#: woocommerce/myaccount/form-edit-account.php:59
+msgid "(اختياري)"
+msgstr ""
+
+#: inc/account.php:394
+msgid "بدون الصفر في البداية. يُملأ تلقائياً عند إتمام الطلب."
+msgstr ""
+
+#: inc/account.php:451
+msgid "الدخول برقم الجوال"
+msgstr ""
+
+#: inc/account.php:451
+msgid "قريبًا"
+msgstr ""
+
+#: inc/account.php:452
+msgid "الدخول برقم الجوال (غير متاح حالياً)"
+msgstr ""
+
+#: inc/account.php:462
+msgid "قريبًا — الدخول برمز SMS، يمكنك الآن استخدام Google أو البريد الإلكتروني"
+msgstr ""
+
+#: inc/account.php:473
+msgid "استعادة كلمة المرور"
+msgstr ""
+
+#: inc/account.php:479
+#: woocommerce/order/order-details.php:48
+msgid "تفاصيل الطلب"
+msgstr ""
+
+#: inc/account.php:485
+msgid "إضافة طريقة دفع"
+msgstr ""
+
+#: inc/customizer.php:46
+msgid "اطلاعات فروشگاه الشارع"
+msgstr ""
+
+#: inc/customizer.php:47
+msgid "این مقادیر در فوتر، صفحه‌ی «اتصل بنا»، «الدعم» و دکمه‌ی شناور نمایش داده می‌شوند (متن‌ها به عربی نوشته شوند)."
+msgstr ""
+
+#: inc/customizer.php:53
+msgid "شماره موبایل / واتساپ نمایشی"
+msgstr ""
+
+#: inc/customizer.php:54
+msgid "شماره تلفن ثابت (خالی = نمایش داده نمی‌شود)"
+msgstr ""
+
+#: inc/customizer.php:55
+msgid "شماره واتساپ بین‌المللی (مثل 989112197022)"
+msgstr ""
+
+#: inc/customizer.php:56
+msgid "نشانی (عربی)"
+msgstr ""
+
+#: inc/customizer.php:57
+msgid "کد پستی"
+msgstr ""
+
+#: inc/customizer.php:58
+msgid "لینک اینستاگرام"
+msgstr ""
+
+#: inc/customizer.php:59
+msgid "لینک کانال تلگرام"
+msgstr ""
+
+#: inc/customizer.php:60
+msgid "لینک ربات تلگرام"
+msgstr ""
+
+#: inc/customizer.php:61
+msgid "ساعات پاسخ‌گویی (عربی)"
+msgstr ""
+
+#: inc/customizer.php:62
+msgid "نوار اطلاع‌رسانی ارسال در سبد خرید و تسویه (عربی)"
+msgstr ""
+
+#: inc/customizer.php:63
+msgid "متن تب «الشحن والتوصيل» در صفحه محصول (عربی)"
+msgstr ""
+
+#: inc/customizer.php:64
+msgid "کد نماد اینماد (HTML کامل که سایت اینماد می‌دهد)"
+msgstr ""
+
+#: inc/customizer.php:65
+msgid "کد نشان اعتماد زرین‌پال (اختیاری)"
+msgstr ""
+
+#: inc/customizer.php:81
+msgid "نمایش بخش «ورود با شماره موبایل» (غیرفعال، با برچسب «به‌زودی») در کارت ورود"
+msgstr ""
+
+#: inc/customizer.php:82
+msgid "تا وقتی درگاه پیامک وصل نشده، این بخش فقط اطلاع‌رسانی است و کدی ارسال نمی‌کند."
+msgstr ""
+
+#: inc/helpers.php:66
+msgid "كل يوم من ٩ صباحاً حتى ١١ مساءً (بتوقيت طهران)."
+msgstr ""
+
+#: inc/helpers.php:67
+msgid "الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران."
+msgstr ""
+
+#: inc/helpers.php:68
+msgid "نشحن إلى جميع المدن الإيرانية خلال ٢ إلى ٥ أيام عمل، وتظهر تكلفة الشحن قبل الدفع. لا يوجد شحن إلى خارج إيران حالياً."
+msgstr ""
+
+#: inc/helpers.php:122
+msgid "ريال"
+msgstr ""
+
+#: inc/helpers.php:299
+msgid "العراق"
+msgstr ""
+
+#: inc/helpers.php:304
+msgid "إيران"
+msgstr ""
+
+#: inc/helpers.php:401
+msgid "رمز الدولة"
+msgstr ""
+
+#: inc/setup.php:43
+msgid "القائمة الرئيسية (الهيدر)"
+msgstr ""
+
+#: inc/setup.php:44
+msgid "روابط الفوتر (الصفحات القانونية)"
+msgstr ""
+
+#: inc/setup.php:83
+msgid "تم تغيير"
+msgstr ""
+
+#: inc/setup.php:84
+#: woocommerce/myaccount/dashboard.php:39
+msgid "و"
+msgstr ""
+
+#: inc/setup.php:85
+msgid "إلى"
+msgstr ""
+
+#: inc/setup.php:86
+msgid "الخيارات ذات الإطار المنقّط غير متوفرة حالياً."
+msgstr ""
+
+#: inc/setup.php:87
+#: inc/setup.php:89
+#: inc/template-tags.php:481
+#: woocommerce/content-single-product.php:46
+#: woocommerce/content-single-product.php:127
+msgid "غير متوفر حالياً"
+msgstr ""
+
+#: inc/setup.php:88
+msgid "غير متوفر مع الاختيار الحالي — اضغط للتبديل"
+msgstr ""
+
+#: inc/setup.php:90
+msgid "إنقاص"
+msgstr ""
+
+#: inc/setup.php:91
+msgid "زيادة"
+msgstr ""
+
+#: inc/setup.php:93
+msgid "تشغيل العرض التلقائي"
+msgstr ""
+
+#: inc/template-tags.php:43
+#: inc/template-tags.php:122
+msgid "الشارع"
+msgstr ""
+
+#: inc/template-tags.php:224
+#: page-rules.php:11
+msgid "القوانين والشروط"
+msgstr ""
+
+#: inc/template-tags.php:225
+#: page-privacy.php:11
+msgid "سياسة الخصوصية"
+msgstr ""
+
+#: inc/template-tags.php:226
+#: page-shipping.php:11
+#: woocommerce/content-single-product.php:118
+msgid "سياسة الشحن"
+msgstr ""
+
+#: inc/template-tags.php:227
+msgid "الإلغاء والإرجاع"
+msgstr ""
+
+#: inc/template-tags.php:228
+#: page-contact.php:11
+msgid "اتصل بنا"
+msgstr ""
+
+#: inc/template-tags.php:229
+#: page-guide.php:11
+msgid "دليل الشراء"
+msgstr ""
+
+#: inc/template-tags.php:249
+msgid "مسار التنقل"
+msgstr ""
+
+#: inc/template-tags.php:283
+msgid "خدمات الطلاب"
+msgstr ""
+
+#: inc/template-tags.php:283
+msgid "التسجيل والسكن"
+msgstr ""
+
+#: inc/template-tags.php:283
+msgid "مساعدة في التسجيل الجامعي والسكن والإقامة."
+msgstr ""
+
+#: inc/template-tags.php:284
+msgid "تحويل العملات"
+msgstr ""
+
+#: inc/template-tags.php:284
+msgid "الدينار والدولار"
+msgstr ""
+
+#: inc/template-tags.php:284
+msgid "تصريف الدينار والدولار بأسعار يومية تقريبية."
+msgstr ""
+
+#: inc/template-tags.php:285
+msgid "خدمات داخل المدينة"
+msgstr ""
+
+#: inc/template-tags.php:285
+msgid "تنقّل وزيارات"
+msgstr ""
+
+#: inc/template-tags.php:285
+msgid "مساعدة في التنقل والزيارات والأسواق والمطاعم داخل المدينة."
+msgstr ""
+
+#: inc/template-tags.php:286
+msgid "حجز الفنادق"
+msgstr ""
+
+#: inc/template-tags.php:286
+msgid "غرف للعائلات"
+msgstr ""
+
+#: inc/template-tags.php:286
+msgid "فنادق لكل الميزانيات، غرف عائلية وحجوزات للمجموعات."
+msgstr ""
+
+#: inc/template-tags.php:287
+msgid "السياحة والعلاج"
+msgstr ""
+
+#: inc/template-tags.php:287
+msgid "أطباء ومرافقة"
+msgstr ""
+
+#: inc/template-tags.php:287
+msgid "أطباء ومستشفيات موثوقة، ومرافقة بالعربية."
+msgstr ""
+
+#. translators: %s: discount percent in Arabic digits.
+#: inc/template-tags.php:465
+#, php-format
+msgid "خصم %s٪"
+msgstr ""
+
+#. translators: %s: product name.
+#: inc/template-tags.php:484
+#, php-format
+msgid "عرض التفاصيل والطلب: %s"
+msgstr ""
+
+#: inc/template-tags.php:484
+msgid "عرض التفاصيل والطلب"
+msgstr ""
+
+#: inc/template-tags.php:596
+msgid "لا توجد منتجات"
+msgstr ""
+
+#: inc/template-tags.php:606
+msgid "منتج"
+msgstr ""
+
+#: inc/woocommerce.php:84
+#: inc/woocommerce.php:85
+msgid "قد يعجبك أيضاً"
+msgstr ""
+
+#: inc/woocommerce.php:94
+msgid "الترتيب الافتراضي"
+msgstr ""
+
+#: inc/woocommerce.php:96
+msgid "الأعلى تقييماً"
+msgstr ""
+
+#: inc/woocommerce.php:97
+msgid "الأحدث"
+msgstr ""
+
+#: inc/woocommerce.php:98
+msgid "السعر: من الأقل"
+msgstr ""
+
+#: inc/woocommerce.php:99
+msgid "السعر: من الأعلى"
+msgstr ""
+
+#: inc/woocommerce.php:100
+msgid "الأكثر صلة"
+msgstr ""
+
+#: inc/woocommerce.php:283
+msgid "رقم الجوال غير صحيح. أدخل رقماً إيرانياً (مثال: 09123456789 أو +989123456789) أو رقماً عراقياً بالرمز الدولي (مثال: +9647712345678)."
+msgstr ""
+
+#: inc/woocommerce.php:400
+msgid "زیرعنوان کارت (عربی)"
+msgstr ""
+
+#: inc/woocommerce.php:403
+msgid "یک خط کوتاه زیر نام محصول در کارت‌ها. اگر خالی بماند، مقادیر اولین ویژگی متغیر نشان داده می‌شود."
+msgstr ""
+
+#: inc/woocommerce.php:426
+msgid "الكمية"
+msgstr ""
+
+#: inc/woocommerce.php:437
+msgid "اختر"
+msgstr ""
+
+#. translators: %s: search query.
+#: index.php:34
+#: woocommerce/archive-product.php:46
+#, php-format
+msgid "نتائج البحث عن: %s"
+msgstr ""
+
+#: index.php:38
+msgid "المقالات"
+msgstr ""
+
+#: index.php:50
+#: woocommerce/myaccount/orders.php:106
+msgid "السابق"
+msgstr ""
+
+#: index.php:51
+#: woocommerce/myaccount/orders.php:110
+msgid "التالي"
+msgstr ""
+
+#: index.php:55
+msgid "لا توجد نتائج"
+msgstr ""
+
+#: index.php:55
+msgid "جرّب كلمة أخرى أو تصفّح المتجر."
+msgstr ""
+
+#: page-contact.php:11
+msgid "طرق التواصل مع متجر الشارع."
+msgstr ""
+
+#: page-contact.php:18
+msgid "الهاتف الثابت:"
+msgstr ""
+
+#: page-contact.php:21
+msgid "الجوال:"
+msgstr ""
+
+#: page-contact.php:25
+msgid "بوت تلغرام:"
+msgstr ""
+
+#: page-contact.php:28
+msgid "قناة تلغرام:"
+msgstr ""
+
+#: page-contact.php:31
+msgid "إنستغرام:"
+msgstr ""
+
+#: page-contact.php:34
+msgid "واتساب:"
+msgstr ""
+
+#: page-contact.php:39
+msgid "العنوان"
+msgstr ""
+
+#: page-contact.php:49
+msgid "الهاتف"
+msgstr ""
+
+#: page-contact.php:51
+msgid "ساعات الرد"
+msgstr ""
+
+#: page-contact.php:53
+msgid "قنوات أخرى"
+msgstr ""
+
+#: page-guide.php:11
+msgid "خطوات الشراء من متجر الشارع."
+msgstr ""
+
+#: page-guide.php:14
+msgid "١. اختيار المنتج"
+msgstr ""
+
+#: page-guide.php:14
+msgid "تصفّح المتجر أو ابحث عن المنتج، واختر الوزن أو المقاس والكمية."
+msgstr ""
+
+#: page-guide.php:15
+msgid "٢. السلة"
+msgstr ""
+
+#: page-guide.php:15
+msgid "أضف المنتج إلى السلة وراجع المنتجات والمجموع."
+msgstr ""
+
+#: page-guide.php:16
+msgid "٣. إدخال البيانات"
+msgstr ""
+
+#: page-guide.php:16
+msgid "أدخل الاسم ورقم الجوال وعنوان الشحن داخل إيران."
+msgstr ""
+
+#: page-guide.php:17
+msgid "٤. الدفع"
+msgstr ""
+
+#: page-guide.php:17
+msgid "راجع تكلفة الشحن والمبلغ الإجمالي، ثم ادفع عبر بوابة الدفع البنكية."
+msgstr ""
+
+#: page-guide.php:18
+msgid "٥. التأكيد والتتبع"
+msgstr ""
+
+#: page-guide.php:18
+msgid "يظهر رقم الطلب بحالة بانتظار الدفع، ويتأكد الطلب فور إتمام الدفع، ثم يصلك رمز التتبع بعد الشحن."
+msgstr ""
+
+#: page-privacy.php:11
+msgid "كيف نجمع بياناتك ونستخدمها ونحميها."
+msgstr ""
+
+#: page-privacy.php:14
+msgid "البيانات التي نجمعها"
+msgstr ""
+
+#: page-privacy.php:14
+msgid "الاسم، ورقم الجوال، وعنوان الشحن، وتفاصيل الطلب."
+msgstr ""
+
+#: page-privacy.php:15
+msgid "لماذا نجمعها"
+msgstr ""
+
+#: page-privacy.php:15
+msgid "لتسجيل الطلب وشحنه، والتواصل معك بشأنه، وتسجيل الدخول برمز التحقق."
+msgstr ""
+
+#: page-privacy.php:16
+msgid "مدة الاحتفاظ"
+msgstr ""
+
+#: page-privacy.php:16
+msgid "نحتفظ بالبيانات طوال مدة نشاط الحساب وبالقدر الذي تفرضه القوانين المحاسبية، ويمكنك طلب حذفها عبر الدعم."
+msgstr ""
+
+#: page-privacy.php:17
+msgid "مشاركة البيانات"
+msgstr ""
+
+#: page-privacy.php:17
+msgid "لا نبيع بياناتك ولا نشاركها مع أي جهة، إلا شركة الشحن بالقدر اللازم لتوصيل الطلب أو عند طلب جهة قانونية مختصة."
+msgstr ""
+
+#: page-returns.php:11
+#: page-support.php:38
+msgid "شروط الإلغاء والإرجاع"
+msgstr ""
+
+#: page-returns.php:11
+msgid "متى وكيف تلغي طلبك أو ترجعه."
+msgstr ""
+
+#: page-returns.php:14
+msgid "المهلة"
+msgstr ""
+
+#: page-returns.php:14
+msgid "يمكن طلب الإرجاع خلال ٧ أيام عمل من تاريخ الاستلام."
+msgstr ""
+
+#: page-returns.php:15
+msgid "شروط المنتج"
+msgstr ""
+
+#: page-returns.php:15
+msgid "أن يكون المنتج سليماً وغير مستخدم ومع تغليفه الأصلي. المأكولات المعبأة تُقبل فقط إذا لم تُفتح."
+msgstr ""
+
+#: page-returns.php:16
+msgid "خطوات الإرجاع"
+msgstr ""
+
+#: page-returns.php:16
+msgid "١) تواصل مع الدعم واذكر رقم الطلب. ٢) أرسل المنتج إلى العنوان الذي نرسله لك. ٣) بعد فحص المنتج نعيد المبلغ إلى بطاقتك البنكية خلال أيام عمل قليلة."
+msgstr ""
+
+#: page-returns.php:17
+msgid "إلغاء الطلب"
+msgstr ""
+
+#: page-returns.php:17
+msgid "يمكن إلغاء الطلب قبل شحنه مجاناً عبر الدعم، ويُعاد المبلغ كاملاً."
+msgstr ""
+
+#: page-rules.php:11
+msgid "الشروط التي تنظّم الشراء من متجر الشارع."
+msgstr ""
+
+#: page-rules.php:14
+msgid "الطلب"
+msgstr ""
+
+#: page-rules.php:14
+msgid "باستخدامك المتجر وتسجيل طلب فإنك توافق على هذه الشروط. يُسجّل الطلب مبدئياً بحالة بانتظار الدفع، ويُعدّ مؤكّداً بعد إتمام الدفع بنجاح."
+msgstr ""
+
+#: page-rules.php:15
+msgid "الأسعار والدفع"
+msgstr ""
+
+#: page-rules.php:15
+msgid "جميع الأسعار بالتومان وتشمل ما يُذكر في صفحة المنتج. تظهر تكلفة الشحن والمبلغ الإجمالي قبل الدفع، ويتم الدفع عبر بوابة دفع بنكية مرخّصة."
+msgstr ""
+
+#: page-rules.php:16
+msgid "التزامات المتجر"
+msgstr ""
+
+#: page-rules.php:16
+msgid "تسليم المنتج المطابق للوصف وفي حالة سليمة، وإبلاغ المشتري بأي تأخير، وحماية بياناته وفق سياسة الخصوصية."
+msgstr ""
+
+#: page-rules.php:17
+msgid "التزامات المشتري"
+msgstr ""
+
+#: page-rules.php:17
+msgid "إدخال بيانات صحيحة (الاسم ورقم الجوال والعنوان)، واستلام الطلب في العنوان المسجّل."
+msgstr ""
+
+#: page-rules.php:18
+msgid "حق الانصراف"
+msgstr ""
+
+#: page-rules.php:18
+msgid "يحق للمشتري الانصراف عن الشراء خلال ٧ أيام عمل من تاريخ الاستلام وفق قانون التجارة الإلكترونية الإيراني، مع مراعاة شروط الإلغاء والإرجاع."
+msgstr ""
+
+#: page-rules.php:19
+msgid "حل الخلافات"
+msgstr ""
+
+#: page-rules.php:19
+msgid "نحاول حل أي خلاف ودياً عبر الدعم أولاً، وإن تعذّر ذلك فالمرجع هو القوانين النافذة في جمهورية إيران الإسلامية."
+msgstr ""
+
+#: page-services.php:11
+msgid "الهدايا والتذكارات تُطلب من المتجر، وباقي الخدمات عبر بوت الشارع على تلغرام. لا يتم الحجز أو الدفع تلقائياً؛ المختص ينسّق معك."
+msgstr ""
+
+#: page-services.php:16
+msgid "افتح في بوت الشارع"
+msgstr ""
+
+#: page-services.php:19
+msgid "لأي سؤال آخر:"
+msgstr ""
+
+#: page-services.php:19
+msgid "صفحة الدعم"
+msgstr ""
+
+#: page-shipping.php:11
+msgid "أين نشحن، وكم يستغرق، وكم يكلّف."
+msgstr ""
+
+#: page-shipping.php:14
+msgid "نطاق الشحن"
+msgstr ""
+
+#: page-shipping.php:14
+msgid "نشحن إلى جميع المدن الإيرانية فقط. لا يوجد شحن إلى خارج إيران حالياً."
+msgstr ""
+
+#: page-shipping.php:15
+msgid "مدة الشحن"
+msgstr ""
+
+#: page-shipping.php:15
+msgid "من ٢ إلى ٥ أيام عمل تقريباً بعد تأكيد الطلب، حسب المدينة."
+msgstr ""
+
+#: page-shipping.php:16
+msgid "تكلفة الشحن"
+msgstr ""
+
+#: page-shipping.php:16
+msgid "تظهر تكلفة الشحن بوضوح مع المبلغ الإجمالي قبل الدفع."
+msgstr ""
+
+#: page-shipping.php:17
+msgid "التتبع"
+msgstr ""
+
+#: page-shipping.php:17
+msgid "يصلك رمز التتبع برسالة نصية بعد تسليم الطلب لشركة الشحن."
+msgstr ""
+
+#. translators: %s: support hours text.
+#: page-support.php:11
+#, php-format
+msgid "فريقنا يجيبك بالعربية، %s"
+msgstr ""
+
+#: page-support.php:16
+msgid "بوت الشارع"
+msgstr ""
+
+#: page-support.php:25
+msgid "إنستغرام"
+msgstr ""
+
+#: page-support.php:28
+msgid "اتصال هاتفي"
+msgstr ""
+
+#: page-support.php:31
+msgid "الهاتف الثابت"
+msgstr ""
+
+#: page-support.php:34
+msgid "هل المنتجات أصلية؟"
+msgstr ""
+
+#: page-support.php:34
+msgid "نعم، نختار كل منتج بأنفسنا من مصادر موثوقة في مختلف المدن الإيرانية."
+msgstr ""
+
+#: page-support.php:35
+msgid "إلى أين تشحنون؟"
+msgstr ""
+
+#: page-support.php:35
+msgid "إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران حالياً."
+msgstr ""
+
+#: page-support.php:36
+msgid "كم يستغرق الشحن؟"
+msgstr ""
+
+#: page-support.php:36
+msgid "عادةً من ٢ إلى ٥ أيام عمل، وتظهر تكلفة الشحن قبل الدفع."
+msgstr ""
+
+#: page-support.php:37
+msgid "كيف أدفع؟"
+msgstr ""
+
+#: page-support.php:37
+msgid "بالبطاقة البنكية الإيرانية عبر بوابة دفع آمنة."
+msgstr ""
+
+#: page-support.php:38
+msgid "هل يمكنني إرجاع الطلب؟"
+msgstr ""
+
+#: page-support.php:38
+msgid "نعم خلال ٧ أيام عمل وفق"
+msgstr ""
+
+#: page-support.php:48
+msgid "الأسئلة الشائعة"
+msgstr ""
+
+#: page.php:23
+msgid "سلة المشتريات"
+msgstr ""
+
+#: page.php:28
+msgid "تم استلام طلبك"
+msgstr ""
+
+#: page.php:30
+#: woocommerce/checkout/form-checkout.php:34
+#: woocommerce/myaccount/view-order.php:55
+msgid "الدفع"
+msgstr ""
+
+#: page.php:32
+msgid "إتمام الطلب"
+msgstr ""
+
+#: woocommerce/archive-product.php:48
+msgid "مأكولات وتذكارات وملابس مختارة من كل إيران."
+msgstr ""
+
+#: woocommerce/archive-product.php:54
+msgid "ابحث باسم المنتج أو الوصف أو الرمز…"
+msgstr ""
+
+#: woocommerce/archive-product.php:54
+msgid "ابحث في المتجر"
+msgstr ""
+
+#: woocommerce/archive-product.php:60
+msgid "الأقسام"
+msgstr ""
+
+#: woocommerce/archive-product.php:61
+msgid "الكل"
+msgstr ""
+
+#: woocommerce/archive-product.php:73
+msgid "إلغاء فلتر العروض"
+msgstr ""
+
+#: woocommerce/archive-product.php:73
+msgid "عروض"
+msgstr ""
+
+#: woocommerce/archive-product.php:92
+#: woocommerce/myaccount/view-order.php:52
+msgid "المنتجات"
+msgstr ""
+
+#: woocommerce/cart/cart-empty.php:22
+msgid "سلتك فارغة"
+msgstr ""
+
+#: woocommerce/cart/cart-empty.php:23
+msgid "لم تضف أي منتج بعد. تصفّح المتجر واختر ما يعجبك."
+msgstr ""
+
+#: woocommerce/cart/cart.php:22
+msgid "المنتجات في السلة"
+msgstr ""
+
+#. translators: %s is the product name
+#: woocommerce/cart/cart.php:88
+#, php-format
+msgid "حذف %s"
+msgstr ""
+
+#: woocommerce/cart/cart.php:133
+#: woocommerce/checkout/form-coupon.php:39
+msgid "رمز الخصم"
+msgstr ""
+
+#: woocommerce/cart/cart.php:135
+#: woocommerce/checkout/form-coupon.php:31
+msgid "أدخل رمز الخصم"
+msgstr ""
+
+#: woocommerce/cart/cart.php:136
+#: woocommerce/checkout/form-coupon.php:43
+msgid "تطبيق"
+msgstr ""
+
+#: woocommerce/cart/cart.php:142
+msgid "تحديث السلة"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:32
+msgid "مراحل الطلب"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:33
+msgid "البيانات"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:35
+msgid "التأكيد"
+msgstr ""
+
+#: woocommerce/checkout/form-checkout.php:61
+#: woocommerce/myaccount/view-order.php:17
+msgid "ملخص الطلب"
+msgstr ""
+
+#: woocommerce/checkout/form-coupon.php:31
+msgid "لديك رمز خصم؟"
+msgstr ""
+
+#: woocommerce/checkout/form-coupon.php:31
+msgid "أدخل الرمز"
+msgstr ""
+
+#: woocommerce/checkout/form-coupon.php:38
+msgid "رمز الخصم:"
+msgstr ""
+
+#: woocommerce/checkout/form-login.php:25
+msgid "لديك حساب في الشارع؟"
+msgstr ""
+
+#: woocommerce/checkout/form-login.php:26
+msgid "سجّل الدخول"
+msgstr ""
+
+#: woocommerce/checkout/form-login.php:39
+msgid "إذا اشتريت منا من قبل، أدخل بياناتك هنا. وإن كنت عميلاً جديداً فتابع إلى قسم البيانات."
+msgstr ""
+
+#: woocommerce/checkout/order-received.php:26
+msgid "تم تسجيل طلبك بنجاح. احتفظ برقم الطلب لمتابعته مع فريق الدعم."
+msgstr ""
+
+#: woocommerce/checkout/payment.php:22
+#: woocommerce/checkout/thankyou.php:99
+msgid "طريقة الدفع"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:17
+#: woocommerce/order/order-details.php:54
+msgid "المنتج"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:18
+#: woocommerce/order/order-details.php:55
+msgid "المجموع"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:79
+msgid "المجموع الفرعي"
+msgstr ""
+
+#: woocommerce/checkout/review-order.php:126
+#: woocommerce/checkout/thankyou.php:93
+#: woocommerce/myaccount/view-order.php:53
+msgid "الإجمالي"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:29
+msgid "للأسف لم تتم عملية الدفع، فقد رفض البنك أو بوابة الدفع المعاملة. يمكنك المحاولة مرة أخرى."
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:45
+msgid "لم يكتمل الدفع"
+msgstr ""
+
+#. translators: %s: order number.
+#: woocommerce/checkout/thankyou.php:52
+#, php-format
+msgid "رقم الطلب: %s"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:57
+msgid "إعادة الدفع"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:69
+msgid "شكراً لك! تم استلام طلبك"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:76
+msgid "رقم الطلب"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:81
+msgid "التاريخ"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:87
+#: woocommerce/myaccount/form-edit-account.php:54
+#: woocommerce/myaccount/form-login.php:102
+msgid "البريد الإلكتروني"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:105
+msgid "الحالة"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:113
+#: woocommerce/myaccount/dashboard.php:90
+msgid "عرض الطلب"
+msgstr ""
+
+#: woocommerce/checkout/thankyou.php:115
+#: woocommerce/checkout/thankyou.php:132
+msgid "العودة للمتجر"
+msgstr ""
+
+#: woocommerce/content-single-product.php:58
+msgid "رمز المنتج"
+msgstr ""
+
+#: woocommerce/content-single-product.php:102
+msgid "الشحن داخل إيران فقط."
+msgstr ""
+
+#: woocommerce/content-single-product.php:105
+msgid "الوصف"
+msgstr ""
+
+#: woocommerce/content-single-product.php:108
+msgid "معلومات إضافية"
+msgstr ""
+
+#: woocommerce/content-single-product.php:117
+msgid "الشحن والتوصيل"
+msgstr ""
+
+#: woocommerce/content-single-product.php:127
+#: woocommerce/order/order-details-customer.php:28
+#: woocommerce/order/order-details-customer.php:57
+msgid "غير متوفر"
+msgstr ""
+
+#: woocommerce/content-single-product.php:129
+msgid "أضف إلى السلة"
+msgstr ""
+
+#: woocommerce/loop/no-products-found.php:13
+msgid "لم نجد نتائج"
+msgstr ""
+
+#: woocommerce/loop/no-products-found.php:14
+msgid "جرّب كلمة أخرى أو اختر قسماً آخر."
+msgstr ""
+
+#: woocommerce/loop/no-products-found.php:15
+msgid "عرض كل المنتجات"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:24
+#: woocommerce/myaccount/form-edit-address.php:14
+#: woocommerce/myaccount/my-address.php:21
+#: woocommerce/order/order-details-customer.php:55
+msgid "عنوان الشحن"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:35
+msgid "أكمل بياناتك ليصبح الشراء أسرع"
+msgstr ""
+
+#. translators: %s: missing details, e.g. «رقم الجوال و عنوان الشحن».
+#: woocommerce/myaccount/dashboard.php:39
+#, php-format
+msgid "أضف %s مرة واحدة، وسيتم إتمام طلباتك القادمة خلال ثوانٍ."
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:44
+msgid "إضافة رقم الجوال"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:47
+#: woocommerce/myaccount/my-address.php:86
+msgid "إضافة العنوان"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:58
+msgid "إجمالي الطلبات"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:63
+msgid "الطلبات الجارية"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:67
+msgid "لم يُضف بعد"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:68
+msgid "المدينة / العنوان المحفوظ"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:75
+msgid "آخر طلب"
+msgstr ""
+
+#. translators: %s: order number.
+#: woocommerce/myaccount/dashboard.php:83
+#: woocommerce/myaccount/view-order.php:22
+#, php-format
+msgid "طلب رقم %s"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:94
+msgid "اختصارات"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:95
+msgid "تصفح المتجر"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:96
+msgid "تتبع طلباتي"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:97
+msgid "تعديل العناوين"
+msgstr ""
+
+#: woocommerce/myaccount/dashboard.php:99
+msgid "تواصل مع الدعم"
+msgstr ""
+
+#. translators: %s: customer display name.
+#: woocommerce/myaccount/dashboard.php:105
+#, php-format
+msgid "لست %s؟"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:33
+msgid "البيانات الشخصية"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:37
+msgid "الاسم"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:41
+msgid "اسم العائلة"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:47
+msgid "الاسم الظاهر"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:49
+msgid "هكذا سيظهر اسمك في حسابك وفي التقييمات."
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:49
+msgid "هكذا سيظهر اسمك في حسابك."
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:71
+msgid "اختر رمز الدولة (العراق +964 أو إيران +98) واكتب الرقم بدون الصفر في البداية. يُستخدم للتواصل بشأن طلباتك ويُملأ تلقائياً عند إتمام الطلب."
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:87
+msgid "تغيير كلمة المرور"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:88
+msgid "اختياري: اترك الحقول فارغة إن لم ترد التغيير. إذا كنت تدخل بحساب Google يمكنك تركها فارغة، أو تعيين كلمة مرور في أي وقت."
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:91
+msgid "كلمة المرور الحالية"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:95
+#: woocommerce/myaccount/form-reset-password.php:28
+msgid "كلمة المرور الجديدة"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:99
+msgid "تأكيد كلمة المرور الجديدة"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-account.php:117
+msgid "حفظ التغييرات"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-address.php:14
+#: woocommerce/myaccount/my-address.php:20
+#: woocommerce/myaccount/my-address.php:29
+#: woocommerce/order/order-details-customer.php:25
+msgid "عنوان الفوترة"
+msgstr ""
+
+#: woocommerce/myaccount/form-edit-address.php:43
+msgid "حفظ العنوان"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:30
+msgid "سجّل دخولك لمتابعة طلباتك وحفظ عناوينك لشراء أسرع."
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:34
+msgid "الدخول أو إنشاء حساب"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:35
+#: woocommerce/myaccount/form-login.php:43
+msgid "تسجيل الدخول"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:36
+#: woocommerce/myaccount/form-login.php:85
+msgid "إنشاء حساب جديد"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:44
+msgid "لديك حساب؟ أدخل بريدك الإلكتروني وكلمة المرور"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:51
+#: woocommerce/myaccount/form-lost-password.php:27
+msgid "البريد الإلكتروني أو اسم المستخدم"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:55
+#: woocommerce/myaccount/form-login.php:109
+msgid "كلمة المرور"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:63
+msgid "تذكّرني"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:66
+#: woocommerce/myaccount/form-lost-password.php:19
+msgid "نسيت كلمة المرور؟"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:72
+msgid "دخول"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:86
+msgid "جديد في الشارع؟ أنشئ حسابك بالبريد الإلكتروني، ورقم الجوال اختياري."
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:95
+msgid "اسم المستخدم"
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:115
+msgid "سنرسل إلى بريدك رابطاً لتعيين كلمة المرور."
+msgstr ""
+
+#: woocommerce/myaccount/form-login.php:123
+msgid "إنشاء الحساب"
+msgstr ""
+
+#: woocommerce/myaccount/form-lost-password.php:24
+msgid "أدخل بريدك الإلكتروني أو اسم المستخدم، وسنرسل إليك رابطاً لتعيين كلمة مرور جديدة."
+msgstr ""
+
+#: woocommerce/myaccount/form-lost-password.php:37
+msgid "إرسال رابط الاستعادة"
+msgstr ""
+
+#: woocommerce/myaccount/form-lost-password.php:44
+#: woocommerce/myaccount/lost-password-confirmation.php:29
+msgid "العودة لتسجيل الدخول"
+msgstr ""
+
+#: woocommerce/myaccount/form-reset-password.php:20
+msgid "تعيين كلمة مرور جديدة"
+msgstr ""
+
+#: woocommerce/myaccount/form-reset-password.php:25
+msgid "اكتب كلمة المرور الجديدة مرتين ثم احفظها."
+msgstr ""
+
+#: woocommerce/myaccount/form-reset-password.php:32
+msgid "أعد كتابة كلمة المرور"
+msgstr ""
+
+#: woocommerce/myaccount/form-reset-password.php:45
+msgid "حفظ كلمة المرور"
+msgstr ""
+
+#: woocommerce/myaccount/lost-password-confirmation.php:14
+msgid "تم إرسال رسالة استعادة كلمة المرور."
+msgstr ""
+
+#: woocommerce/myaccount/lost-password-confirmation.php:20
+msgid "تفقّد بريدك الإلكتروني"
+msgstr ""
+
+#: woocommerce/myaccount/lost-password-confirmation.php:25
+msgid "أرسلنا رابط استعادة كلمة المرور إلى البريد المسجّل في حسابك، وقد يستغرق وصوله عدة دقائق. يُرجى الانتظار ١٠ دقائق على الأقل قبل طلب رابط جديد، وتفقّد مجلد الرسائل غير المرغوب فيها."
+msgstr ""
+
+#: woocommerce/myaccount/my-address.php:40
+msgid "تُستخدم هذه العناوين تلقائياً في صفحة إتمام الطلب."
+msgstr ""
+
+#: woocommerce/myaccount/my-address.php:72
+msgid "لم تُضف هذا العنوان بعد."
+msgstr ""
+
+#: woocommerce/myaccount/my-address.php:86
+msgid "تعديل"
+msgstr ""
+
+#. translators: %s: Address title of the address being copied
+#: woocommerce/myaccount/my-address.php:94
+#, php-format
+msgid "نسخ من %s"
+msgstr ""
+
+#. translators: %s: customer display name.
+#: woocommerce/myaccount/navigation.php:28
+#, php-format
+msgid "أهلًا، %s"
+msgstr ""
+
+#. translators: %s: month and year.
+#: woocommerce/myaccount/navigation.php:35
+#, php-format
+msgid "عضو منذ %s"
+msgstr ""
+
+#: woocommerce/myaccount/navigation.php:52
+msgid "صفحات الحساب"
+msgstr ""
+
+#. translators: %s: the order number, usually accompanied by a leading
+#: woocommerce/myaccount/orders.php:53
+#, php-format
+msgid "عرض الطلب رقم %s"
+msgstr ""
+
+#: woocommerce/myaccount/orders.php:81
+msgid "عرض"
+msgstr ""
+
+#: woocommerce/myaccount/orders.php:119
+msgid "لا توجد طلبات بعد"
+msgstr ""
+
+#: woocommerce/myaccount/orders.php:120
+msgid "عندما تطلب من الشارع ستظهر طلباتك وحالتها هنا."
+msgstr ""
+
+#. translators: 1: order number 2: order date 3: order status
+#: woocommerce/myaccount/view-order.php:41
+#, php-format
+msgid "الطلب رقم %1$s تم بتاريخ %2$s وحالته الآن: %3$s."
+msgstr ""
+
+#: woocommerce/myaccount/view-order.php:55
+msgid "مدفوع"
+msgstr ""
+
+#: woocommerce/myaccount/view-order.php:55
+msgid "غير مدفوع بعد"
+msgstr ""
+
+#: woocommerce/myaccount/view-order.php:62
+msgid "تحديثات الطلب"
+msgstr ""
+
+#: woocommerce/order/order-details.php:96
+msgid "ملاحظة:"
+msgstr ""
+
+#: woocommerce/order/order-details.php:109
+msgid "إجراءات:"
+msgstr ""
