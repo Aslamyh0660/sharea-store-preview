@@ -145,7 +145,7 @@ function steppers(root) {
 	(root || document).querySelectorAll('.quantity').forEach(function (q) {
 		var inp = q.querySelector('input.qty'); if (!inp || q.dataset.stepper || inp.type === 'hidden') return;
 		q.dataset.stepper = '1'; q.classList.add('stepper');
-		var mk = function (ic, lbl) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', lbl); b.innerHTML = '<span class="ms" aria-hidden="true">' + ic + '</span>'; return b; };
+		var mk = function (ic, lbl) { var b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', lbl); b.innerHTML = '<span class="ms notranslate" translate="no" data-no-translation aria-hidden="true">' + ic + '</span>'; return b; };
 		var minus = mk('remove', T.decrease || ''), plus = mk('add', T.increase || '');
 		q.insertBefore(minus, q.firstChild); q.appendChild(plus);
 		var num = function (v, d) { v = parseFloat(v); return isNaN(v) ? d : v; };
@@ -305,6 +305,44 @@ function productPage() {
 	}
 }
 
+
+/* ---- v2: account — login / register switch (both forms stay in the page; no-JS shows them stacked) ---- */
+function authTabs() {
+	var card = document.querySelector('.auth-card.has-tabs'); if (!card) return;
+	var seg = card.querySelector('.auth-seg'), tabs = [].slice.call(card.querySelectorAll('.auth-seg [data-tab]')), panes = [].slice.call(card.querySelectorAll('.auth-pane[data-pane]'));
+	if (!seg || !tabs.length) return;
+	var show = function (name, focus) {
+		tabs.forEach(function (t) { var on = t.dataset.tab === name; t.classList.toggle('on', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; });
+		panes.forEach(function (p) { p.classList.toggle('is-on', p.dataset.pane === name); });
+		seg.setAttribute('data-on', name);
+		if (focus) { var f = card.querySelector('.auth-pane.is-on input:not([type=hidden])'); if (f) f.focus({preventScroll: true}); }
+	};
+	var start = /register/.test(location.hash) ? 'register' : (card.dataset.start || 'login');
+	show(start, false);
+	tabs.forEach(function (t, i) {
+		t.addEventListener('click', function (e) { e.preventDefault(); show(t.dataset.tab, true); try { history.replaceState(null, '', t.dataset.tab === 'register' ? '#register' : location.pathname + location.search); } catch (x) {} });
+		t.addEventListener('keydown', function (e) {
+			if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return; e.preventDefault();
+			var n = tabs[(i + 1) % tabs.length]; show(n.dataset.tab, false); n.focus();
+		});
+	});
+}
+
+/* ---- v2: account nav strip on phones — keep the active pill in view; checkout login toggle aria ---- */
+function accountBits() {
+	var act = document.querySelector('.acct-nav li.is-active a');
+	if (act && matchMedia('(max-width:899px)').matches) { var ul = act.closest('ul'); if (ul && ul.scrollWidth > ul.clientWidth) { var r = act.getBoundingClientRect(), u = ul.getBoundingClientRect(); ul.scrollLeft += (r.left + r.width / 2) - (u.left + u.width / 2); } }
+	/* phone fields: example number follows the chosen country code */
+	document.querySelectorAll('.ph-field select.ph-cc').forEach(function (sel) {
+		var inp = sel.parentNode.querySelector('input.ph-num'); if (!inp) return;
+		sel.addEventListener('change', function () { var o = sel.options[sel.selectedIndex]; if (o && o.dataset.example) inp.placeholder = o.dataset.example; });
+	});
+	document.querySelectorAll('a.showlogin').forEach(function (a) {
+		a.setAttribute('aria-expanded', 'false');
+		a.addEventListener('click', function () { setTimeout(function () { var f = document.querySelector('form.woocommerce-form-login'); a.setAttribute('aria-expanded', f && f.offsetParent !== null ? 'true' : 'false'); }, 450); });
+	});
+}
+
 document.addEventListener('DOMContentLoaded', function () {
 	var body = document.body;
 	/* back button: history when coming from this site, else the shop */
@@ -365,7 +403,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	var sk = document.querySelector('.skip');
 	if (sk) sk.addEventListener('click', function (e) { var m = document.getElementById('main'); if (m) { e.preventDefault(); if (!m.hasAttribute('tabindex')) m.tabIndex = -1; m.focus(); m.scrollIntoView({behavior: 'auto'}); } });
 
-	try { featured(); steppers(document); cartAutoUpdate(); variationChips(); productPage(); }
+	try { featured(); steppers(document); cartAutoUpdate(); variationChips(); productPage(); authTabs(); accountBits(); }
 	finally { observeReveal(document); accordions(); }
 });
 })();
