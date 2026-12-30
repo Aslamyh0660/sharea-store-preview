@@ -106,7 +106,10 @@ add_action( 'wp_enqueue_scripts', 'sharea_assets', 20 );
  * Early <head> output: js class (reveal animations only when JS runs), font + hero preloads, favicon fallback.
  */
 function sharea_head_early(): void {
-	echo "<meta name=\"theme-color\" content=\"#091423\">\n";
+	$sharea_tc = (string) apply_filters( 'sharea_theme_color', '#0B1B30' ); // single theme-color tag; return '' to let a plugin print it instead.
+	if ( '' !== $sharea_tc ) {
+		printf( "<meta name=\"theme-color\" content=\"%s\">\n", esc_attr( $sharea_tc ) );
+	}
 	wp_print_inline_script_tag( "document.documentElement.classList.add('js');setTimeout(function(){if(!window.SHAREA_OK)document.documentElement.classList.remove('js')},2000);" );
 	echo "<noscript><style>.rv{opacity:1;transform:none}</style></noscript>\n";
 	printf( "<link rel=\"preload\" href=\"%s\" as=\"font\" type=\"font/woff2\" crossorigin>\n", esc_url( sharea_asset( 'fonts/NotoKufiArabic-VF-arabic.woff2' ) ) );
@@ -250,3 +253,29 @@ add_action( 'login_enqueue_scripts', 'sharea_login_styles' );
  */
 add_filter( 'login_headerurl', static fn() => home_url( '/' ) );
 add_filter( 'login_headertext', static fn() => get_bloginfo( 'name', 'display' ) );
+
+/**
+ * v2.0.3: keep exactly one <meta name="theme-color"> in <head>, even when a plugin or a header snippet prints its own.
+ * Buffers wp_head output only and drops every theme-color tag after the first one.
+ */
+function sharea_theme_color_buffer_start(): void {
+	ob_start();
+}
+function sharea_theme_color_buffer_end(): void {
+	$html = (string) ob_get_clean();
+	$seen = false;
+	$html = (string) preg_replace_callback(
+		'/<meta\b[^>]*name=["\']theme-color["\'][^>]*>\s*/i',
+		static function ( array $m ) use ( &$seen ): string {
+			if ( $seen ) {
+				return '';
+			}
+			$seen = true;
+			return $m[0];
+		},
+		$html
+	);
+	echo $html; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- already-rendered head markup.
+}
+add_action( 'wp_head', 'sharea_theme_color_buffer_start', -PHP_INT_MAX );
+add_action( 'wp_head', 'sharea_theme_color_buffer_end', PHP_INT_MAX );
