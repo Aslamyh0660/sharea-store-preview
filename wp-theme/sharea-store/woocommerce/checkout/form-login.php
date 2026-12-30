@@ -22,7 +22,7 @@ if ( is_user_logged_in() ) {
 if ( $login_reminder_at_checkout ) : ?>
 	<div class="woocommerce-form-login-toggle co-toggle">
 		<span class="co-t-ic" aria-hidden="true"><?php echo sharea_ms( 'person' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
-		<span class="co-t-tx"><?php echo wp_kses_post( apply_filters( 'woocommerce_checkout_login_message', esc_html__( 'لديك حساب في الشارع؟', 'sharea-store' ) ) ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment ?></span>
+		<span class="co-t-tx"><?php echo sharea_protect_brand( wp_kses_post( apply_filters( 'woocommerce_checkout_login_message', esc_html__( 'لديك حساب في الشارع؟', 'sharea-store' ) ) ) ); // phpcs:ignore WooCommerce.Commenting.CommentHooks.MissingHookComment, WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		<a href="#" class="showlogin co-t-btn" role="button" aria-controls="sharea-co-login"><?php esc_html_e( 'سجّل الدخول', 'sharea-store' ); ?><?php echo sharea_ms( 'expand_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 	</div>
 	<?php

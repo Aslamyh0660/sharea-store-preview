@@ -34,7 +34,7 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 			<li><span>٢</span><b><?php esc_html_e( 'الدفع', 'sharea-store' ); ?></b></li>
 			<li><span>٣</span><b><?php esc_html_e( 'التأكيد', 'sharea-store' ); ?></b></li>
 		</ol>
-		<p class="ship-note"><?php echo sharea_ms( 'local_shipping' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( sharea_opt( 'ship_note' ) ); ?></p>
+		<p class="ship-note"><?php echo sharea_ms( 'local_shipping' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo sharea_protect_brand( esc_html( sharea_opt( 'ship_note' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 
 		<?php if ( $checkout->get_checkout_fields() ) : ?>
 
