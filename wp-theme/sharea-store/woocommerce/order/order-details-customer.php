@@ -28,7 +28,7 @@ $show_shipping = ! wc_ship_to_billing_address_only() && $order->needs_shipping_a
 		<?php echo wp_kses_post( $order->get_formatted_billing_address( esc_html__( 'غير متوفر', 'sharea-store' ) ) ); ?>
 
 		<?php if ( $order->get_billing_phone() ) : ?>
-			<p class="woocommerce-customer-details--phone"><?php echo esc_html( $order->get_billing_phone() ); ?></p>
+			<p class="woocommerce-customer-details--phone"><bdi dir="ltr"><?php echo esc_html( $order->get_billing_phone() ); ?></bdi></p>
 		<?php endif; ?>
 
 		<?php if ( $order->get_billing_email() ) : ?>
