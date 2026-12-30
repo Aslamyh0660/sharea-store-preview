@@ -1047,3 +1047,9 @@ html[lang="fa"]{--ff-body:"Vazirmatn","Noto Kufi Arabic",system-ui,sans-serif;--
  body.woocommerce-account .acct-main>:last-child{margin-bottom:0}
  body.woocommerce-account footer{padding-bottom:var(--sharea-nav-clear)}
 }
+
+/* ===================== v2.0.2: calm scroll collapse (no spring, no bounce) ===================== */
+.topbar{transition:transform 260ms cubic-bezier(.2,0,0,1),background var(--t-med) var(--m-std),backdrop-filter var(--t-med) var(--m-std);will-change:transform}
+.navpill{transition:height 220ms cubic-bezier(.2,0,0,1),max-width 220ms cubic-bezier(.2,0,0,1),bottom 220ms cubic-bezier(.2,0,0,1)}
+.navpill a .lbl{transition:opacity 160ms cubic-bezier(.2,0,0,1),max-height 220ms cubic-bezier(.2,0,0,1)}
+@media (prefers-reduced-motion:reduce){.topbar,.navpill,.navpill a .lbl{transition:none}}
