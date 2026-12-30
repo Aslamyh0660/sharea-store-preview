@@ -30,9 +30,9 @@ if ( ! $checkout->is_registration_enabled() && $checkout->is_registration_requir
 
 	<div class="co-main">
 		<ol class="flow-steps" aria-label="<?php esc_attr_e( 'مراحل الطلب', 'sharea-store' ); ?>">
-			<li class="on cur" aria-current="step"><span>١</span><b><?php esc_html_e( 'البيانات', 'sharea-store' ); ?></b></li>
-			<li><span>٢</span><b><?php esc_html_e( 'الدفع', 'sharea-store' ); ?></b></li>
-			<li><span>٣</span><b><?php esc_html_e( 'التأكيد', 'sharea-store' ); ?></b></li>
+			<li class="on cur" aria-current="step"><span><?php echo esc_html( sharea_ar_digits( '1' ) ); ?></span><b><?php esc_html_e( 'البيانات', 'sharea-store' ); ?></b></li>
+			<li><span><?php echo esc_html( sharea_ar_digits( '2' ) ); ?></span><b><?php esc_html_e( 'الدفع', 'sharea-store' ); ?></b></li>
+			<li><span><?php echo esc_html( sharea_ar_digits( '3' ) ); ?></span><b><?php esc_html_e( 'التأكيد', 'sharea-store' ); ?></b></li>
 		</ol>
 		<p class="ship-note"><?php echo sharea_ms( 'local_shipping' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo sharea_protect_brand( esc_html( sharea_opt( 'ship_note' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p>
 
