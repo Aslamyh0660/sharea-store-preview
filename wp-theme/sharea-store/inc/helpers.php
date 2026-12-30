@@ -45,7 +45,28 @@ function sharea_defaults(): array {
 function sharea_opt( string $key ): string {
 	$defaults = sharea_defaults();
 	$value    = get_theme_mod( 'sharea_' . $key, $defaults[ $key ] ?? '' );
-	return is_string( $value ) ? trim( $value ) : '';
+	$value    = is_string( $value ) ? trim( $value ) : '';
+	// Untouched default texts go through gettext so the bundled translations (e.g. fa_IR) apply; customized values stay as typed.
+	if ( isset( $defaults[ $key ] ) && $value === $defaults[ $key ] ) {
+		$i18n = sharea_default_texts();
+		if ( isset( $i18n[ $key ] ) ) {
+			return $i18n[ $key ];
+		}
+	}
+	return $value;
+}
+
+/**
+ * Translatable copies of the default option texts (same Arabic source as sharea_defaults()).
+ *
+ * @return array<string,string>
+ */
+function sharea_default_texts(): array {
+	return array(
+		'hours'         => __( 'كل يوم من ٩ صباحاً حتى ١١ مساءً (بتوقيت طهران).', 'sharea-store' ),
+		'ship_note'     => __( 'الشحن حالياً إلى جميع المدن الإيرانية فقط، ولا يوجد شحن إلى خارج إيران.', 'sharea-store' ),
+		'shipping_text' => __( 'نشحن إلى جميع المدن الإيرانية خلال ٢ إلى ٥ أيام عمل، وتظهر تكلفة الشحن قبل الدفع. لا يوجد شحن إلى خارج إيران حالياً.', 'sharea-store' ),
+	);
 }
 
 /**
@@ -64,11 +85,15 @@ function sharea_latin_digits( string $s ): string {
 }
 
 /**
- * Latin digits to Arabic-Indic (as the v21 design shows prices: ١٬٤٥٠٬٠٠٠).
+ * Latin digits to Arabic-Indic (as the v21 design shows prices: ١٬٤٥٠٬٠٠٠); Persian digits (۱۴۵۰۰۰۰) when the
+ * current language is Persian (e.g. TranslatePress /fa/), so Persian pages never mix in Arabic-only digit shapes.
  *
  * @param string $s Input.
  */
 function sharea_ar_digits( string $s ): string {
+	if ( function_exists( 'determine_locale' ) && str_starts_with( (string) determine_locale(), 'fa' ) ) {
+		return strtr( $s, array( '0' => '۰', '1' => '۱', '2' => '۲', '3' => '۳', '4' => '۴', '5' => '۵', '6' => '۶', '7' => '۷', '8' => '۸', '9' => '۹' ) );
+	}
 	return strtr( $s, array( '0' => '٠', '1' => '١', '2' => '٢', '3' => '٣', '4' => '٤', '5' => '٥', '6' => '٦', '7' => '٧', '8' => '٨', '9' => '٩' ) );
 }
 
@@ -94,7 +119,7 @@ function sharea_currency_label(): string {
 		return 'تومان';
 	}
 	if ( 'IRR' === $code ) {
-		return 'ريال';
+		return __( 'ريال', 'sharea-store' );
 	}
 	return html_entity_decode( get_woocommerce_currency_symbol( $code ), ENT_QUOTES, 'UTF-8' );
 }
