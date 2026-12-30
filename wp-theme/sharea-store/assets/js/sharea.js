@@ -102,7 +102,7 @@ function featured() {
 	var kicker = tx.querySelector('.kicker') ? tx.querySelector('.kicker').outerHTML : '';
 	var cta = tx.querySelector('.f-row .btn') ? tx.querySelector('.f-row .btn').innerHTML : '';
 	var ftx = function (f) {
-		return kicker + '<h2>' + esc(f.n) + '</h2><p>' + esc(f.short) + '</p><div class="f-row"><span class="price">' + (f.was ? '<s class="was">' + esc(f.was) + '</s> ' : '') + (f.from ? '<small class="from">من </small>' : '') + esc(f.price) + '<small>' + esc(cur) + '</small></span><a class="btn btn-gold" href="' + esc(f.url) + '">' + cta + '</a></div>';
+		return kicker + '<h2>' + esc(f.n) + '</h2><p>' + esc(f.short) + '</p><div class="f-row"><span class="price">' + (f.was ? '<s class="was">' + esc(f.was) + '</s> ' : '') + (f.from ? '<small class="from">' + esc(T.from || 'من') + ' </small>' : '') + esc(f.price) + '<small>' + esc(cur) + '</small></span><a class="btn btn-gold" href="' + esc(f.url) + '">' + cta + '</a></div>';
 	};
 	var restart = function () { if (!bar) return; bar.style.animation = 'none'; void bar.offsetWidth; bar.style.animation = ''; };
 	var show = function (d) {
@@ -349,7 +349,7 @@ document.addEventListener('DOMContentLoaded', function () {
 	var back = document.getElementById('backBtn');
 	if (back) back.addEventListener('click', function () {
 		var same = false; try { same = !!document.referrer && new URL(document.referrer).origin === location.origin; } catch (e) {}
-		if (same && history.length > 1) history.back(); else location.href = back.dataset.fallback || '/';
+		if (same && history.length > 1) history.back(); else location.href = back.dataset.fallback || CFG.shopUrl || CFG.homeUrl || location.href;
 	});
 	/* header search: on the shop page focus the field instead of reloading */
 	var sb = document.getElementById('searchBtn'), q = document.getElementById('q');
