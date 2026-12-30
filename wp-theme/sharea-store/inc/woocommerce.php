@@ -67,6 +67,20 @@ add_filter(
 		return $args;
 	}
 );
+/**
+ * My Account: no «التنزيلات / دانلودها» tab — the store sells physical goods and services, not files (v2.0.1).
+ *
+ * @param array<string,string> $items Endpoint => label.
+ * @return array<string,string>
+ */
+function sharea_remove_downloads_tab( $items ) {
+	if ( is_array( $items ) ) {
+		unset( $items['downloads'] );
+	}
+	return $items;
+}
+add_filter( 'woocommerce_account_menu_items', 'sharea_remove_downloads_tab', 30 );
+
 add_filter( 'woocommerce_product_related_products_heading', static fn() => __( 'قد يعجبك أيضاً', 'sharea-store' ) );
 add_filter( 'woocommerce_product_upsells_products_heading', static fn() => __( 'قد يعجبك أيضاً', 'sharea-store' ) );
 
@@ -151,7 +165,7 @@ function sharea_cart_fragment( $fragments ) {
 add_filter( 'woocommerce_add_to_cart_fragments', 'sharea_cart_fragment' );
 
 /* ---------------------------------------------------------------------------
- * Checkout: Iranian (09xxxxxxxxx / +989…) or Iraqi (+9647…) mobile, Arabic error, required phone.
+ * Checkout: Iranian (09xxxxxxxxx / +989…) or Iraqi (+9647…) mobile, saved as E.164, Arabic error, required phone.
  * ------------------------------------------------------------------------- */
 
 /**
@@ -164,6 +178,7 @@ function sharea_billing_fields( $fields ) {
 		$fields['billing_phone']['required']          = true;
 		$fields['billing_phone']['type']              = 'tel';
 		$fields['billing_phone']['placeholder']       = '09xxxxxxxxx / +9647xxxxxxxxx';
+		$fields['billing_phone']['autocomplete']      = 'tel';
 		$fields['billing_phone']['custom_attributes'] = array_merge(
 			(array) ( $fields['billing_phone']['custom_attributes'] ?? array() ),
 			array(
@@ -234,18 +249,16 @@ function sharea_country_locales_phone( $locales ) {
 add_filter( 'woocommerce_get_country_locale', 'sharea_country_locales_phone', 20 );
 
 /**
- * Store the phone normalised: Iranian mobiles as 09xxxxxxxxx (unchanged from v1), Iraqi mobiles in E.164
- * (+9647xxxxxxxxx). Persian / Arabic digits, spaces, +98 / 0098 / +964 / 00964 are understood.
+ * Store the phone normalised in E.164 (v2.0.1), exactly like registration / account settings, so every customer
+ * billing_phone (order + user meta) has one format for SMS login: Iran +989xxxxxxxxx, Iraq +9647xxxxxxxxx.
+ * Accepted input: 09… / 9… / +98… / 0098… / +964… / 00964…, with Persian / Arabic digits, spaces and dashes.
+ * Anything that is not a valid Iranian / Iraqi mobile is returned unchanged (sharea_validate_phone() rejects it).
  *
  * @param string $value Posted value.
  */
 function sharea_process_phone( $value ) {
 	$parsed = sharea_parse_phone( (string) $value );
-	if ( ! $parsed ) {
-		$clean = sharea_clean_mobile( (string) $value );
-		return '' !== $clean ? $clean : $value;
-	}
-	return '98' === $parsed['cc'] ? '0' . $parsed['national'] : $parsed['e164'];
+	return $parsed ? $parsed['e164'] : $value;
 }
 add_filter( 'woocommerce_process_checkout_field_billing_phone', 'sharea_process_phone' );
 

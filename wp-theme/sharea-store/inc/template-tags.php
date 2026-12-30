@@ -45,6 +45,77 @@ function sharea_brand( string $text = '', string $class = '' ): string {
 }
 
 /**
+ * Words that are the brand and must never be translated (TranslatePress turned «الشارع» into «خیابانی»).
+ *
+ * @return string[]
+ */
+function sharea_brand_words(): array {
+	return (array) apply_filters( 'sharea_brand_words', array( 'الشارع', 'SHAREA' ) );
+}
+
+/**
+ * Wrap every visible occurrence of the brand («الشارع», «SHAREA») in already-escaped HTML with
+ * <span class="notranslate" translate="no" data-no-translation>…</span>, so TranslatePress / browser translators
+ * keep the name while the rest of the sentence is still translated.
+ *
+ * Escape FIRST, then call this (e.g. sharea_protect_brand( esc_html__( '…' ) )). Only text between tags is touched:
+ * attributes, tags, and text that is already inside a notranslate / translate="no" / data-no-translation element
+ * (or inside <script>, <style>, <textarea>, <title>, <option>) are left as they are, so it never double-wraps.
+ *
+ * @param string $html Escaped text or trusted HTML.
+ */
+function sharea_protect_brand( $html ): string {
+	$html  = (string) $html;
+	$words = array_filter( array_map( 'strval', sharea_brand_words() ) );
+	if ( '' === $html || ! $words ) {
+		return $html;
+	}
+	$re = '/(' . implode( '|', array_map( static fn( $w ) => preg_quote( $w, '/' ), $words ) ) . ')/u';
+	if ( ! preg_match( $re, $html ) ) {
+		return $html;
+	}
+	$parts = preg_split( '/(<!--.*?-->|<[^>]*>)/su', $html, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! is_array( $parts ) ) {
+		return $html;
+	}
+	$void  = array( 'area', 'base', 'br', 'col', 'embed', 'hr', 'img', 'input', 'link', 'meta', 'source', 'track', 'wbr' );
+	$raw   = array( 'script', 'style', 'textarea', 'title', 'option' );
+	$stack = array(); // One bool per open element: is the text inside it protected?
+	$out   = '';
+	foreach ( $parts as $part ) {
+		if ( '' === $part ) {
+			continue;
+		}
+		if ( '<' === $part[0] ) {
+			$out .= $part;
+			if ( str_starts_with( $part, '<!--' ) || str_starts_with( $part, '<!' ) || str_starts_with( $part, '<?' ) ) {
+				continue;
+			}
+			if ( preg_match( '#^</\s*([a-z0-9-]+)#i', $part ) ) {
+				array_pop( $stack );
+				continue;
+			}
+			if ( ! preg_match( '#^<\s*([a-z0-9-]+)#i', $part, $m ) ) {
+				continue;
+			}
+			$tag = strtolower( $m[1] );
+			if ( in_array( $tag, $void, true ) || str_ends_with( rtrim( $part, " \t\n>" ) . '>', '/>' ) ) {
+				continue;
+			}
+			$inside  = $stack ? (bool) end( $stack ) : false;
+			$stack[] = $inside || in_array( $tag, $raw, true ) || (bool) preg_match( '/\bnotranslate\b|\btranslate\s*=\s*["\']?no\b|\bdata-no-translation\b/i', $part );
+			continue;
+		}
+		if ( $stack && end( $stack ) ) {
+			$out .= $part;
+			continue;
+		}
+		$out .= preg_replace( $re, '<span class="notranslate" translate="no" data-no-translation>$1</span>', $part );
+	}
+	return $out;
+}
+
+/**
  * Brand lockup «SHAREA / الشارع» (never translated).
  */
 function sharea_lockup(): string {
@@ -180,10 +251,10 @@ function sharea_page_head( string $title, string $intro = '', array $trail = arr
 	foreach ( $trail as $label => $url ) {
 		echo sharea_ms( 'chevron_left' ) . '<a href="' . esc_url( $url ) . '">' . esc_html( $label ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
-	echo sharea_ms( 'chevron_left' ) . '<span aria-current="page">' . esc_html( $title ) . '</span></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
-	echo '<h1>' . esc_html( $title ) . '</h1>';
+	echo sharea_ms( 'chevron_left' ) . '<span aria-current="page">' . sharea_protect_brand( esc_html( $title ) ) . '</span></nav>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+	echo '<h1>' . sharea_protect_brand( esc_html( $title ) ) . '</h1>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first, then brand-wrapped.
 	if ( '' !== $intro ) {
-		echo '<p>' . esc_html( $intro ) . '</p>';
+		echo '<p>' . sharea_protect_brand( esc_html( $intro ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first, then brand-wrapped.
 	}
 	echo '</section>';
 }
@@ -483,7 +554,7 @@ function sharea_products( array $ids ): array {
  * @param string $cta   Optional button HTML.
  */
 function sharea_empty_state( string $title, string $text, string $icon = 'inventory_2', string $cta = '' ): string {
-	return '<div class="empty">' . sharea_ms( $icon ) . '<h2>' . esc_html( $title ) . '</h2><p>' . esc_html( $text ) . '</p>' . $cta . '</div>';
+	return '<div class="empty">' . sharea_ms( $icon ) . '<h2>' . sharea_protect_brand( esc_html( $title ) ) . '</h2><p>' . sharea_protect_brand( esc_html( $text ) ) . '</p>' . sharea_protect_brand( $cta ) . '</div>';
 }
 
 /**
@@ -495,9 +566,9 @@ function sharea_empty_state( string $title, string $text, string $icon = 'invent
 function sharea_legal_body( array $sections ): void {
 	echo '<section class="wrap narrow prose legal" style="padding-bottom:48px">';
 	foreach ( $sections as $section ) {
-		echo '<h2>' . esc_html( $section[0] ) . '</h2>';
+		echo '<h2>' . sharea_protect_brand( esc_html( $section[0] ) ) . '</h2>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 		foreach ( (array) $section[1] as $p ) {
-			echo '<p>' . wp_kses_post( $p ) . '</p>';
+			echo '<p>' . sharea_protect_brand( wp_kses_post( $p ) ) . '</p>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- kses first, then brand-wrapped.
 		}
 	}
 	echo '</section>';

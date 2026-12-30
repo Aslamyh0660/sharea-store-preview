@@ -77,6 +77,7 @@ function sharea_assets(): void {
 		'sharea-app',
 		'SHAREA_CFG',
 		array(
+			'homeUrl' => home_url( '/' ),
 			'shopUrl' => sharea_shop_url(),
 			'i18n'    => array(
 				'changed'     => __( 'تم تغيير', 'sharea-store' ),
@@ -90,6 +91,7 @@ function sharea_assets(): void {
 				'increase'    => __( 'زيادة', 'sharea-store' ),
 				'pause'       => __( 'إيقاف العرض التلقائي', 'sharea-store' ),
 				'play'        => __( 'تشغيل العرض التلقائي', 'sharea-store' ),
+				'from'        => __( 'من', 'sharea-store' ),
 			),
 		)
 	);
