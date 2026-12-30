@@ -38,7 +38,7 @@ $sharea_i   = $sharea_map[ $sharea_page ] ?? -1;
 ?>
 </main>
 <footer><div class="wrap">
-	<div class="f-top"><?php echo sharea_lockup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="slog"><?php echo esc_html( '' !== sharea_tagline() ? sharea_tagline() : __( 'كل احتياجاتك في مكان واحد', 'sharea-store' ) ); ?></span></div>
+	<div class="f-top"><?php echo sharea_lockup(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span class="slog"><?php echo sharea_protect_brand( esc_html( '' !== sharea_tagline() ? sharea_tagline() : __( 'كل احتياجاتك في مكان واحد', 'sharea-store' ) ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escaped first, then brand-wrapped. ?></span></div>
 	<nav class="f-links" aria-label="<?php esc_attr_e( 'الصفحات القانونية', 'sharea-store' ); ?>">
 		<?php foreach ( sharea_footer_links() as $sharea_link ) : ?>
 			<a href="<?php echo esc_url( $sharea_link['url'] ); ?>"<?php echo $sharea_link['active'] ? ' aria-current="page"' : ''; ?>><?php echo esc_html( $sharea_link['label'] ); ?></a>
@@ -63,7 +63,7 @@ $sharea_i   = $sharea_map[ $sharea_page ] ?? -1;
 			<a href="<?php echo esc_url( sharea_tel_href( $sharea_landline ), array( 'tel' ) ); ?>"><?php echo sharea_ms( 'phone_in_talk' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><span dir="ltr" lang="en"><?php echo esc_html( $sharea_landline ); ?></span></a>
 		<?php endif; ?>
 		<?php if ( $sharea_address ) : ?>
-			<span><?php echo sharea_ms( 'location_on' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo esc_html( $sharea_address ); ?></span>
+			<span><?php echo sharea_ms( 'location_on' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo sharea_protect_brand( esc_html( $sharea_address ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		<?php endif; ?>
 		<?php if ( $sharea_postcode ) : ?>
 			<span><?php echo sharea_ms( 'inventory_2' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php esc_html_e( 'الرمز البريدي:', 'sharea-store' ); ?>&nbsp;<span dir="ltr" lang="en"><?php echo esc_html( $sharea_postcode ); ?></span></span>

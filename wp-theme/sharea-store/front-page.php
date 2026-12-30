@@ -98,7 +98,7 @@ $sharea_shapes = array( 'sh-scallop', 'sh-clover', 'sh-arch' );
 	<div class="bg"></div>
 	<?php get_template_part( 'parts/hero-star' ); ?>
 	<div class="wrap content">
-		<span class="eyebrow rv in"><span class="ms notranslate fill" translate="no" data-no-translation aria-hidden="true">redeem</span><?php esc_html_e( 'متجر الشارع للهدايا والتذكارات', 'sharea-store' ); ?></span>
+		<span class="eyebrow rv in"><span class="ms notranslate fill" translate="no" data-no-translation aria-hidden="true">redeem</span><?php echo sharea_protect_brand( esc_html__( 'متجر الشارع للهدايا والتذكارات', 'sharea-store' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
 		<h1 class="big rv in"><?php esc_html_e( 'كل احتياجاتك', 'sharea-store' ); ?> <span class="l2"><?php esc_html_e( 'في مكان واحد', 'sharea-store' ); ?></span></h1>
 		<span class="wm rv in notranslate" translate="no" data-no-translation aria-hidden="true">SHAREA</span>
 		<p class="intro rv in"><?php esc_html_e( 'مأكولات وتذكارات وملابس مختارة من كل إيران، نشحنها إلى أي مدينة إيرانية.', 'sharea-store' ); ?></p>
@@ -202,7 +202,7 @@ if ( $sharea_feats ) :
 <!-- 6 · six brand benefits -->
 <section class="sec">
 	<div class="wrap">
-		<div class="sec-head rv"><h2><?php esc_html_e( 'لماذا تشتري من الشارع؟', 'sharea-store' ); ?></h2></div>
+		<div class="sec-head rv"><h2><?php echo sharea_protect_brand( esc_html__( 'لماذا تشتري من الشارع؟', 'sharea-store' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></h2></div>
 		<ul class="perk-grid rv">
 			<?php
 			$sharea_perks = array(
@@ -215,7 +215,7 @@ if ( $sharea_feats ) :
 			);
 			foreach ( $sharea_perks as $sharea_perk ) :
 				?>
-				<li class="perk"><span class="pi <?php echo esc_attr( $sharea_perk[0] ); ?>"><?php echo sharea_ms( $sharea_perk[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><b><?php echo esc_html( $sharea_perk[2] ); ?></b><span><?php echo esc_html( $sharea_perk[3] ); ?></span></li>
+				<li class="perk"><span class="pi <?php echo esc_attr( $sharea_perk[0] ); ?>"><?php echo sharea_ms( $sharea_perk[1] ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><b><?php echo sharea_protect_brand( esc_html( $sharea_perk[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></b><span><?php echo sharea_protect_brand( esc_html( $sharea_perk[3] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span></li>
 			<?php endforeach; ?>
 		</ul>
 	</div>

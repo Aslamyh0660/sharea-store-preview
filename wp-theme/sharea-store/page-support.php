@@ -43,13 +43,13 @@ $sharea_faq = array(
 	<div>
 		<div class="channels">
 			<?php foreach ( $sharea_chan as $sharea_c ) : ?>
-				<a class="channel rv" href="<?php echo esc_url( $sharea_c[0], array( 'http', 'https', 'tel' ) ); ?>"<?php echo $sharea_c[4] ? ' target="_blank" rel="noopener"' : ''; ?>><span class="ic"><?php echo $sharea_c[1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><span><b><?php echo esc_html( $sharea_c[2] ); ?></b><small dir="ltr"><?php echo esc_html( $sharea_c[3] ); ?></small></span><?php echo sharea_ms( 'chevron_left', 'go' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
+				<a class="channel rv" href="<?php echo esc_url( $sharea_c[0], array( 'http', 'https', 'tel' ) ); ?>"<?php echo $sharea_c[4] ? ' target="_blank" rel="noopener"' : ''; ?>><span class="ic"><?php echo $sharea_c[1]; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span><span><b><?php echo sharea_protect_brand( esc_html( $sharea_c[2] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></b><small dir="ltr"><?php echo esc_html( $sharea_c[3] ); ?></small></span><?php echo sharea_ms( 'chevron_left', 'go' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></a>
 			<?php endforeach; ?>
 		</div>
 		<div class="sec-head" style="margin-top:32px" id="faq"><h2><?php esc_html_e( 'الأسئلة الشائعة', 'sharea-store' ); ?></h2></div>
 		<div class="acc">
 			<?php foreach ( $sharea_faq as $sharea_q ) : ?>
-				<details><summary><?php echo esc_html( $sharea_q[0] ); ?><?php echo sharea_ms( 'expand_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary><p><?php echo wp_kses_post( $sharea_q[1] ); ?></p></details>
+				<details><summary><?php echo sharea_protect_brand( esc_html( $sharea_q[0] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?><?php echo sharea_ms( 'expand_more' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></summary><p><?php echo sharea_protect_brand( wp_kses_post( $sharea_q[1] ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></p></details>
 			<?php endforeach; ?>
 		</div>
 	</div>
